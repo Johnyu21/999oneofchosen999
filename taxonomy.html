@@ -196,88 +196,97 @@
             href: "./relics.html"
           };
         });
-        const articles = (data.articles || []).map((a) => {
-          const t = legacyTopic[String(a.topic || "").trim()] || String(a.topic || "").trim() || "未分类";
-          return {
-            catKey: `article:${t}`,
-            catName: t,
-            source: "IV. 铭文",
-            catLabel: `铭文 // ${t}`,
-            title: a.title,
-            tags: a.tags || [],
-            href: `./oracle.html#${encodeURIComponent(a.id || "")}`
-          };
-        });
-        items = [...projects, ...articles];
+        const wide = window.matchMedia("(min-width: 901px)");
+        const render = () => {
+          const articles = (data.articles || []).filter(a => !a.desktopOnly || wide.matches).map((a) => {
+            const t = legacyTopic[String(a.topic || "").trim()] || String(a.topic || "").trim() || "未分类";
+            return {
+              catKey: `article:${t}`,
+              catName: t,
+              source: "IV. 铭文",
+              catLabel: `铭文 // ${t}`,
+              title: a.title,
+              tags: a.tags || [],
+              href: `./oracle.html#${encodeURIComponent(a.id || "")}`
+            };
+          });
+          items = [...projects, ...articles];
+          renderIndex();
+        };
+        render();
+        wide.addEventListener("change", render);
       } catch (err) {
         entryList.innerHTML = '<div class="glass-panel">暂未加载到卷宗数据（请通过 HTTP/GitHub Pages 访问）。</div>';
         return;
       }
 
-      // Dynamically discover all custom categories from III. 造物志 & IV. 铭文
-      const catMap = new Map();
-      items.forEach((it) => {
-        if (!catMap.has(it.catKey)) {
-          catMap.set(it.catKey, { key: it.catKey, name: it.catName, source: it.source, count: 0 });
+      function renderIndex() {
+        currentCat = currentTag = "all";
+        // Dynamically discover all custom categories from III. 造物志 & IV. 铭文
+        const catMap = new Map();
+        items.forEach((it) => {
+          if (!catMap.has(it.catKey)) {
+            catMap.set(it.catKey, { key: it.catKey, name: it.catName, source: it.source, count: 0 });
+          }
+          catMap.get(it.catKey).count++;
+        });
+        const categories = Array.from(catMap.values());
+
+        pillarGrid.innerHTML = `
+          <button class="glass-panel pillar-card interactive-card is-selected" data-cat="all" type="button">
+            <div class="pillar-num"><span>OMNIA</span><span>${String(items.length).padStart(2, "0")}</span></div>
+            <h3>全部卷宗</h3>
+            <p>自动汇聚「造物志」与「铭文」所有自定义分类。</p>
+          </button>
+        ` + categories.map((c, idx) => `
+          <button class="glass-panel pillar-card interactive-card" data-cat="${esc(c.key)}" type="button">
+            <div class="pillar-num"><span>SPHERE ${romans[idx] || (idx + 1)} · ${esc(c.source)}</span><span>${String(c.count).padStart(2, "0")}</span></div>
+            <h3>${esc(c.name)}</h3>
+            <p>归属于 ${esc(c.source)} 的「${esc(c.name)}」条目。</p>
+          </button>
+        `).join("");
+
+        const allTags = Array.from(new Set(items.flatMap((it) => it.tags)));
+        tagCloud.innerHTML = `<button class="tag-btn is-active" data-tag="all" type="button">✦ ALL</button>` +
+          allTags.map((t) => `<button class="tag-btn" data-tag="${esc(t)}" type="button">#${esc(t)}</button>`).join("");
+
+        entryList.innerHTML = items.map((it) => `
+          <a class="glass-panel entry-row" href="${esc(it.href)}" data-cat="${esc(it.catKey)}" data-tags="${esc(it.tags.join("|"))}">
+            <span class="entry-cat">${esc(it.catLabel)}</span>
+            <span class="entry-title">${esc(it.title)}</span>
+            <span class="entry-tags">${it.tags.map((t) => `<span class="tag-chip">#${esc(t)}</span>`).join("")}</span>
+          </a>
+        `).join("");
+
+        const pillars = pillarGrid.querySelectorAll(".pillar-card");
+        const rows = entryList.querySelectorAll(".entry-row");
+        const tagBtns = tagCloud.querySelectorAll(".tag-btn");
+
+        function applyFilter() {
+          rows.forEach((row) => {
+            const catMatch = currentCat === "all" || row.dataset.cat === currentCat;
+            const tags = (row.dataset.tags || "").split("|").filter(Boolean);
+            const tagMatch = currentTag === "all" || tags.includes(currentTag);
+            row.classList.toggle("is-hidden", !(catMatch && tagMatch));
+          });
         }
-        catMap.get(it.catKey).count++;
-      });
-      const categories = Array.from(catMap.values());
 
-      pillarGrid.innerHTML = `
-        <button class="glass-panel pillar-card interactive-card is-selected" data-cat="all" type="button">
-          <div class="pillar-num"><span>OMNIA</span><span>${String(items.length).padStart(2, "0")}</span></div>
-          <h3>全部卷宗</h3>
-          <p>自动汇聚「造物志」与「铭文」所有自定义分类。</p>
-        </button>
-      ` + categories.map((c, idx) => `
-        <button class="glass-panel pillar-card interactive-card" data-cat="${esc(c.key)}" type="button">
-          <div class="pillar-num"><span>SPHERE ${romans[idx] || (idx + 1)} · ${esc(c.source)}</span><span>${String(c.count).padStart(2, "0")}</span></div>
-          <h3>${esc(c.name)}</h3>
-          <p>归属于 ${esc(c.source)} 的「${esc(c.name)}」条目。</p>
-        </button>
-      `).join("");
+        pillars.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentCat = btn.dataset.cat;
+            pillars.forEach((p) => p.classList.toggle("is-selected", p === btn));
+            applyFilter();
+          });
+        });
 
-      const allTags = Array.from(new Set(items.flatMap((it) => it.tags)));
-      tagCloud.innerHTML = `<button class="tag-btn is-active" data-tag="all" type="button">✦ ALL</button>` +
-        allTags.map((t) => `<button class="tag-btn" data-tag="${esc(t)}" type="button">#${esc(t)}</button>`).join("");
-
-      entryList.innerHTML = items.map((it) => `
-        <a class="glass-panel entry-row" href="${esc(it.href)}" data-cat="${esc(it.catKey)}" data-tags="${esc(it.tags.join("|"))}">
-          <span class="entry-cat">${esc(it.catLabel)}</span>
-          <span class="entry-title">${esc(it.title)}</span>
-          <span class="entry-tags">${it.tags.map((t) => `<span class="tag-chip">#${esc(t)}</span>`).join("")}</span>
-        </a>
-      `).join("");
-
-      const pillars = pillarGrid.querySelectorAll(".pillar-card");
-      const rows = entryList.querySelectorAll(".entry-row");
-      const tagBtns = tagCloud.querySelectorAll(".tag-btn");
-
-      function applyFilter() {
-        rows.forEach((row) => {
-          const catMatch = currentCat === "all" || row.dataset.cat === currentCat;
-          const tags = (row.dataset.tags || "").split("|").filter(Boolean);
-          const tagMatch = currentTag === "all" || tags.includes(currentTag);
-          row.classList.toggle("is-hidden", !(catMatch && tagMatch));
+        tagBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentTag = btn.dataset.tag;
+            tagBtns.forEach((t) => t.classList.toggle("is-active", t === btn));
+            applyFilter();
+          });
         });
       }
-
-      pillars.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentCat = btn.dataset.cat;
-          pillars.forEach((p) => p.classList.toggle("is-selected", p === btn));
-          applyFilter();
-        });
-      });
-
-      tagBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentTag = btn.dataset.tag;
-          tagBtns.forEach((t) => t.classList.toggle("is-active", t === btn));
-          applyFilter();
-        });
-      });
     })();
   </script>
 </body>

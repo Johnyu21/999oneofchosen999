@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>FDE 现场实验室 · 铭文 | 999one of chosen999</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{--ink:#152746;--blue:#2f52d4;--text:#334969;--muted:#596c87;--line:#d7dfec;--sea:#087565;--gold:#ffce50;--pale:#edf3ff;margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.72 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;transition:background .13s,box-shadow .13s,transform .13s}button:hover{color:#214ad1}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5277f8;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:#254bc5;text-underline-offset:4px}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.36;font-weight:750;letter-spacing:-.02em}h2{font-size:23px}h3{font-size:18px}h4{font-size:16px}p{color:var(--text)}b,strong{font-weight:700}small,.sub{font-size:13px;color:var(--muted)}svg.ico{height:20px;width:20px;vertical-align:middle;flex:none}.flex,.between,.brand,.navItem,.tool,.score,.action,.btn,.row,.icoBox{display:flex;align-items:center;gap:10px}.between{justify-content:space-between;flex-wrap:wrap}.flex{flex-wrap:wrap}.wrap{width:min(1280px,94%);margin:auto}.bar{height:76px;background:white;border-bottom:1px solid var(--line)}.bar .wrap{height:100%}.brand{font-size:21px;font-weight:850;letter-spacing:-.6px}.brand svg{width:41px;height:41px}.brand i{font-size:13px;font-style:normal;font-weight:500;padding-left:17px;margin-left:8px;color:var(--muted);border-left:1px solid var(--line);letter-spacing:0}.tool,.score{font-size:14px;font-weight:600;gap:7px;border-radius:10px;padding:9px 12px}.tool:hover{background:var(--pale)}.score{background:#fff4d8;color:#814616;margin-left:6px;font-variant-numeric:tabular-nums}.score svg{width:21px;height:21px}.layout{display:grid;grid-template-columns:233px minmax(0,1fr);gap:36px;padding:32px 0 65px}aside{align-self:start;position:sticky;top:20px}.progress{padding:6px 12px 20px}.progress b{font-size:16px}.progress .count{font-weight:700;color:var(--blue);font-size:14px}.track{height:8px;background:#dde5f1;border-radius:12px;overflow:hidden;margin-top:12px}.track i{display:block;height:100%;background:var(--blue);transition:width .25s;border-radius:12px}.navItem{width:100%;padding:14px 12px;gap:12px;border:1px solid transparent;text-align:left;border-radius:13px;margin:3px 0;font-weight:650}.navItem:not(.here):hover{background:#eaf0f9}.navItem.here{background:#e5ecff;color:#224ecb;border-color:#c1d3ff}.navItem small{display:block;font-weight:450;line-height:1.6;font-size:12px}.navItem.here small{color:#3d5fbc}.navItem .num{margin-left:auto;font-size:12px;color:#697d99}.num.done{color:#087565}.navItem.here .num{color:var(--blue)}.navItem .ico{width:22px;height:22px}.navItem .num .ico{width:17px;height:17px}.railbottom{border-top:1px solid var(--line);padding:18px 4px 0;margin:19px 5px}.railbottom .tool{width:100%;justify-content:flex-start;margin:3px 0}.railbottom small{display:block;margin:10px 11px 0}.hero{border:1px solid #c4d5f6;background:#e6eeff;border-radius:23px;position:relative;overflow:hidden;display:flex;align-items:center;isolation:isolate;min-height:287px}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#86a6f225 1px,transparent 1px),linear-gradient(90deg,#86a6f225 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 75%)}.hero .intro{width:58%;padding:32px 0 34px 36px}.hero h1{font-size:clamp(27px,2.5vw,38px);letter-spacing:-1.35px;line-height:1.25;margin:15px 0 14px}.hero p{font-size:15px;line-height:1.85;max-width:490px}.hero .art{position:absolute;right:.5%;width:43%;height:98%;top:1%;z-index:-1}.tag,.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.5;font-weight:700;border-radius:8px;padding:5px 9px}.tag{background:#3356d5;color:white}.chip{background:var(--pale);color:#294cba}.hero .chip{background:#ffffffad}.miniHero{margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;gap:18px}.miniHero h1{font-size:30px;margin:10px 0 6px}.miniHero p{max-width:690px}.stepFig{width:88px;height:88px;flex:none;background:#e3ecff;border:1px solid #c8d8ff;border-radius:25px;display:grid;place-items:center;color:var(--blue);transform:rotate(4deg)}.stepFig svg.ico{width:44px;height:44px}.paper,.question{margin-top:21px;background:white;border:1px solid var(--line);border-radius:19px;padding:25px 29px;box-shadow:0 3px 4px #23375803}.paper>p,.question>p{margin-top:11px}.paper h3{margin:19px 0 7px}.paper h3:first-child{margin-top:0}.question h3{margin:16px 0 8px}.client{display:flex;align-items:flex-start;gap:15px;margin:21px 0 18px}.avatar{width:48px;flex:none}.bubble{background:#f1f5fc;padding:14px 19px;border-radius:3px 16px 16px 16px;flex:1}.bubble b{display:block;font-size:13px;color:#375697;margin-bottom:3px}.bubble p{font-size:16px;color:#1e3456}.opts{display:grid;gap:10px;margin:15px 0 0}.opt{border:1.4px solid #d6dfec;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:13px;text-align:left;background:white;font-weight:500}.opt span:first-child{font-size:14px;display:grid;place-items:center;width:30px;height:30px;background:#f0f3fa;border-radius:8px;font-weight:750;flex:none}.opt:hover{border-color:#809af1;background:#f6f9ff}.opt.good,.good{background:#edf9f4;color:#086958;border-color:#75cbb5}.opt.bad,.bad{background:#fff2e9;color:#9e4219;border-color:#f2bc90}.opt.good span:first-child{background:#0c896f;color:white}.opt.bad span:first-child{background:#c1591d;color:white}.feedback,.notice,.formula{padding:14px 17px;border-radius:12px;font-size:14px;margin-top:16px;line-height:1.8}.feedback:empty{display:none}.feedback b{display:block}.notice{background:#edf3ff;color:#294473}.formula{background:#f4f6fa;font-variant-numeric:tabular-nums;color:#3a4a68}.amber{background:#fff6dc;color:#7b4a12}.answer{display:flex;gap:9px;align-items:center;color:var(--sea);font-size:14px;font-weight:700}.action{justify-content:space-between;flex-wrap:wrap;margin-top:21px}.btn{display:inline-flex;background:#3055d9;border:1px solid #2448c7;box-shadow:0 2px 1px #1436ae;color:#fff;font-weight:650;padding:10px 17px;justify-content:center;border-radius:10px;font-size:14px;gap:8px}.btn:hover{background:#2148cf;color:white}.btn .ico{width:17px;height:17px}.outline{box-shadow:none;background:#fff;border-color:var(--line);color:var(--ink)}.outline:hover{color:var(--blue);background:var(--pale)}.btn.done{background:#087565;border-color:#087565;box-shadow:none}.link{font-size:14px;color:var(--blue);font-weight:600}.secnum{color:var(--blue);font-size:13px;font-weight:700}.notebook{margin-top:22px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:670;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-weight:500;margin-left:auto;color:#3657bc;font-size:17px}details[open] summary:after{content:'−'}details>div{padding-bottom:17px}details p+p{margin-top:10px}details:last-child{border:0}.notebook h3{margin-bottom:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:21px}.grid>*,.layout main{min-width:0}
+.control{display:block;margin:0 0 17px}.control:last-child{margin:0}.control>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;margin-bottom:6px}.control small{display:block;line-height:1.55;margin-top:4px}.control output{color:var(--blue);font-variant-numeric:tabular-nums}.control select,.search{padding:8px 11px;border:1px solid #bfcde1;background:white;border-radius:9px;width:100%;min-height:40px;font-size:14px}input[type=range]{accent-color:var(--blue);width:100%;cursor:grab;vertical-align:middle;margin:4px 0;height:19px}input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px}.toggle{display:flex;gap:7px;align-items:center;margin:10px 0;cursor:pointer}.live{background:#f2f6fe;border-radius:16px;padding:21px;min-width:0;align-self:start;border:1px solid #dbe5f5}.live h3{font-size:17px}.metric{font-size:29px;line-height:1.3;font-weight:760;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin:7px 0}.positive{color:#087565}.negative{color:#b24121}.mono{font-family:Consolas,'Microsoft YaHei UI',monospace;font-variant-numeric:tabular-nums}.stack{display:flex;height:34px;border-radius:7px;overflow:hidden;background:#d9e2f4;margin:19px 0 14px}.stack i{transition:width .18s;display:block}.kv{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}.kv i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.kv span{color:#465574}.note{border-top:1px solid #d8e0ef;margin-top:14px;padding-top:13px;font-size:14px;color:#364d70}.task{background:#fff8df;border:1px solid #f1df9d;padding:15px 18px;border-radius:13px;margin:20px 0 0;font-size:14px}.task b{color:#7a480b}.task p{margin:5px 0 9px}.task .btn{margin-right:10px}.hint{font-size:14px;margin-top:10px;font-weight:550}.grid .notice,.live .notice{background:#fff}.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:#e9effa;padding:4px;border-radius:11px}.seg button{font-size:14px;padding:7px 12px;border-radius:8px;font-weight:600}.seg .active{background:white;box-shadow:0 1px 4px #233d7420;color:#284acf}.bits{display:flex;gap:3px;margin:14px 0 9px;height:41px}.bits i{color:white;font-weight:700;display:grid;place-items:center;min-width:0;font-size:12px;border-radius:5px;font-style:normal}.tableBox{overflow:auto;margin:13px 0 5px}table{width:100%;border-spacing:0;border-collapse:collapse;text-align:left;font-size:14px;min-width:460px}td,th{padding:10px 12px;border-bottom:1px solid #e0e6ef;vertical-align:top}th{background:#eef3ff;color:#2d4785;white-space:nowrap}td:first-child{font-weight:650}tr:last-child td{border:0}.seg+.tableBox{margin-top:13px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.cmd{background:#192c4c;color:#eaf2ff;border-radius:12px;padding:15px 18px;line-height:1.9;font-family:Consolas,monospace;font-size:14px;white-space:normal;overflow-wrap:anywhere;margin:15px 0 9px;user-select:all}.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.axis{width:100%;display:block;margin-top:16px}.batch{display:flex;gap:2px;background:#dbe4f4;padding:3px;height:25px;border-radius:7px;overflow:hidden}.batch i{background:#2f54d5;border-radius:3px;min-width:2px}.batch i:last-child{background:#0c8f81}.capsule{display:flex;align-items:center;gap:10px;margin:13px 0 9px}.capsule b{background:#e8f0ff;padding:6px 10px;border-radius:8px}.capsule .ico{width:16px;color:#7385a4}.pill{padding:5px 9px;border-radius:7px;font-size:12px;font-weight:600}
+dialog{padding:0;border:1px solid #ccd9ef;border-radius:20px;width:min(705px,94vw);max-height:87dvh;color:var(--ink);box-shadow:0 22px 90px #1b315c33}dialog::backdrop{background:#11224472;backdrop-filter:blur(3px)}.modalTop{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:18px 23px;z-index:1}.modalTop h2{font-size:20px}.modalBody{padding:20px 24px 24px}.modalBody h3{margin:16px 0 9px}.modalBody h3:first-child{margin-top:0}.modalBody p{margin:8px 0}.dictItem{padding:10px 0;border-bottom:1px solid #e3e9f3}.dictItem p{font-size:14px;margin:3px 0}.search{margin-top:13px}.modalBody a{display:block;margin:12px 0}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:15;padding:10px 18px;border-radius:12px;background:#142a50;color:#fff;box-shadow:0 6px 23px #0002;max-width:92vw;text-align:center;font-size:14px}.cardFace{display:flex;text-align:left;flex-direction:column;justify-content:center;width:100%;gap:17px;padding:28px 26px;background:#ebf1ff;min-height:218px;border:1px solid #cfddfd;border-radius:15px;line-height:1.6;font-size:18px}.cardFace.back{background:#e5f7f3;border-color:#97d9cc}.cardFace:focus{outline-offset:1px}.dots{display:flex;gap:5px}.dots i{display:block;height:6px;width:24px;background:#dfe5f1;border-radius:4px}.dots .on{background:var(--blue)}.dots .pass{background:#0a987b}.blank{color:#5a6e91;margin-top:9px}.xpTip{color:#80520f;background:#fff4d5}.end{background:#e6f7ef;border:1px solid #a9e2ca}.mobile{display:none}.steps{padding:0;list-style:none;margin:12px 0 0;counter-reset:s}.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;margin:14px 0;line-height:1.75;color:#354b6b}.steps li:before{counter-increment:s;content:counter(s);background:#e7eeff;color:#2b4ec7;border-radius:9px;height:26px;display:grid;place-items:center;font-weight:700;font-size:13px}.steps strong{color:#1d3457}
+@media(max-width:1060px){.layout{grid-template-columns:202px minmax(0,1fr);gap:18px}.hero .intro{padding-left:23px;width:58%}.hero .art{width:41%}.hero p{font-size:14px}.navItem{padding:11px 8px;gap:8px}.grid{gap:16px}.live{padding:16px}.paper,.question{padding:21px}.hero h1{font-size:28px}.hero{min-height:248px}}
+@media(max-width:840px){.layout{display:block;padding-top:17px}aside{position:static}.bar{height:65px}.brand i,.railbottom,.navItem small,.navItem .num,.progress b,.hideSm{display:none}.progress{display:none}.mobile{display:flex}.bar .flex{gap:3px}.chapters{display:flex;overflow:auto;gap:6px;scrollbar-width:none;margin:0 0 16px}.navItem{flex:none;width:auto;padding:9px 12px;border-radius:10px;font-size:14px}.navItem .ico{width:18px;height:18px}.hero .intro{padding:24px}.hero h1{font-size:27px}.brand{font-size:18px}.brand svg{width:34px;height:34px}.tool,.score{padding:8px;gap:5px;margin-left:0}.tool span{display:none}.stepFig{width:65px;height:65px}.stepFig svg.ico{width:35px;height:35px}}
+@media(max-width:640px){body{font-size:14px}.wrap{width:92%}.bar .wrap{gap:2px}.bar{height:60px}.brand{gap:6px;font-size:16px}.brand svg{width:30px;height:30px}.tool{padding:6px}.tool .ico{width:18px}.score{font-size:12px;padding:6px 7px}.score svg{width:16px;height:16px}.hero{display:flex;flex-direction:column;align-items:stretch}.hero .intro{width:100%;padding:20px 20px 0}.hero h1{font-size:26px;margin:11px 0 9px}.hero p{font-size:14px;line-height:1.7}.hero .art{position:relative;width:93%;height:179px;align-self:center;margin:-3px 0 4px}.paper,.question{padding:17px;margin-top:15px;border-radius:15px}h2{font-size:20px}h3{font-size:17px}.miniHero{margin-bottom:0}.miniHero h1{font-size:25px}.stepFig{display:none}.grid{grid-template-columns:1fr;gap:18px}.client{gap:9px;margin:15px 0}.avatar{width:35px}.bubble{padding:11px 13px}.bubble p{font-size:14px}.opt{padding:11px 10px;gap:9px}.opt span:first-child{width:26px;height:26px}.action{gap:12px}.metric{font-size:27px}.modalBody,.modalTop{padding:15px 17px}.bits{gap:2px}.bits i{font-size:10px}.capsule{flex-wrap:wrap}.seg button{padding:6px 8px}.task{padding:13px}.control{margin-bottom:13px}.btn{padding:9px 13px}.tag,.chip{font-size:11px}.hero .chip{display:none}.cardFace{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.turns{display:flex;align-items:center;gap:14px;margin-top:15px;font-size:14px}.turns>div{display:flex;gap:4px;flex:1}.turns i{flex:1;border-radius:4px;height:24px;animation:flip .2s ease-out}.turns small{width:61px;text-align:right}.opt.picked{background:#e9efff;color:#1744b8;border-color:#7191ed}.opt.picked span:first-child{background:var(--blue);color:white}.opt.picked .ico{width:17px;height:17px}@keyframes flip{from{transform:scaleY(.4)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.turns i{animation:none}}.hero p{text-wrap:pretty}.hero h1{letter-spacing:-.85px}.hero .intro{width:57%}.steps p{margin:0}.row+.steps{margin-top:12px}@media(max-width:640px){.hero .intro{width:100%}.turns{gap:7px}.turns>div{gap:2px}.turns i{height:17px}.bits i{font-size:9px}.bits{gap:1px}.brand{letter-spacing:-.45px}.hero .art{height:165px}.railbottom{display:none}#stepsF .btn{font-size:13px;padding:7px 9px}}@media(max-width:360px){.brand{font-size:14px;gap:3px}.brand svg{width:25px;height:25px}.tool{padding:4px}.score{font-size:11px}.tool .ico{width:16px}.bar .flex{gap:2px}.hero h1{font-size:23px}.hero p{font-size:13px}}
+
+.to-oracle{display:none}
+@media(min-width:901px){
+  body{--ink:#162d3b;--blue:#315f78;--text:#365264;--muted:#556f7c;--line:#cddbe2;--pale:#e7f0f5;background:#edf3f6}
+  .bar{background:#f8fbfc;border-bottom-color:#bfced6}
+  .brand .to-oracle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;margin-right:9px;padding-right:20px;border-right:1px solid #b9ccd6;color:#365c70;font:500 15px/1.8 Georgia,"SimSun",serif;letter-spacing:.08em}
+  .to-oracle:hover{color:#826834;text-decoration:underline}
+  .brand>svg{display:none}
+  .brand{font-family:Georgia,"SimSun",serif;font-size:22px;letter-spacing:.04em}
+  .brand i{font-family:"Microsoft YaHei UI",sans-serif;letter-spacing:0}
+  .hero,.paper,.question{border-radius:6px;border-color:#c7d6de;box-shadow:0 5px 18px #182f4508}
+  .paper,.question{background:rgba(252,254,255,.93)}
+  .hero{background:linear-gradient(114deg,#fbfdfe 8%,#e3eff4);border-left:3px solid #aa9465}
+  .hero:before{background-image:linear-gradient(#658fa426 1px,transparent 1px),linear-gradient(90deg,#658fa426 1px,transparent 1px)}
+  .hero h1,.miniHero h1,.paper h2,.question h2{font-family:Georgia,"SimSun",serif;letter-spacing:.035em}
+  .hero .art{filter:saturate(.65)}
+  .navItem,.bubble,.opt,.btn,.chip,.tag,.score{border-radius:5px}
+  .tag,.btn:not(.outline){background:#315e75;border-color:#264f63;box-shadow:none}
+  .btn:not(.outline):hover{background:#25495d}
+  .chip,.link,.navItem.here small{color:#355f76}
+  .navItem.here{color:#24556e;background:#dfeaf0;border-color:#cbdae2;border-left:3px solid #a48a52}
+  .score,.xpTip{background:#faf2df;color:#7a5622}
+  .bubble{background:#edf3f6}
+  .bar .wrap{height:100%}
+}
+@media(min-width:901px) and (max-width:1080px){.brand i{display:none}}
+</style></head><body>
+<header class="bar"><div class="wrap between"><div class="brand"><a class="to-oracle" href="./oracle.html" aria-label="返回铭文技术博客">← IV. 铭文</a><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 12 22 2l18 10v20L22 42 4 32Z" fill="#3259df" stroke="#173572" stroke-width="2" stroke-linejoin="round"/><path d="m4 12 18 10 18-10M22 22v20" fill="none" stroke="#122f73" stroke-width="2"/><path d="m5 12 17 9 17-9-17-9" fill="#80b5ff"/><path d="m12 8 17 9v8l5-3v-8L17 6" fill="#ffda66"/><path d="m9 22 7 4m-7 1 5 3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>FDE 现场实验室<i>大模型部署实战</i></div><div class="flex" id="tools"></div></div></header>
+<div class="wrap layout"><aside><div class="progress" id="progress"></div><nav class="chapters" id="chapters" aria-label="学习章节"></nav><div id="rail" class="railbottom"></div></aside><main id="page"></main></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div role="status" id="toast" class="toast" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={book:'M12 6C8 3 4 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-2-1-6-2-10 1v14',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15',chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',tune:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m-5-17 9 5',learn:'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7',flag:'M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0',check:'M4 12l5 5 11-11',arrow:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',x:'M5 5l14 14M5 19 19 5',cards:'M7 6h14v15H7zM3 16V2h14m-6 10h6m-6 4h4',reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',copy:'M9 9h12v12H9zM4 15H3V3h12v1',star:'M12 2l3 6.5 7 .9-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-.9z',link:'M13 4h7v7m0-7L9 15m0-11H4v16h16v-5',bolt:'M13 2 4 14h7l-1 8 10-13h-8z',save:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'};
+const ic=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="'+(n==='star'?'#ffcb3e':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>';
+function artwork(){
+let slots=Array.from({length:3},(_,j)=>{let y=44+j*37;return '<g transform="translate(0 '+y+')"><path d="M198 72 300 23 406 69 304 120Z" fill="#c2e1ff"/><path d="M198 72v28l106 48v-28z" fill="#fbfdff"/><path d="M304 120l102-51v28l-102 51z" fill="#77a5fe"/><path d="M312 123l86-43v12l-86 43z" fill="#243d79"/><path d="M321 124l24-12m8-4 4-2" stroke="#61fae2" stroke-width="4"/><path d="M381 94l3-1.5" stroke="#ffdb46" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(212+i*8)+' '+(87+i*3.6)+'v8" stroke="#486cb7" stroke-width="3"/>').join('')+'</g>'}).reverse().join('');
+return '<svg class="art" viewBox="0 0 455 308" role="img" aria-label="正在给推理服务器接线的机器人"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c9e2ff"/></linearGradient><linearGradient id="face" x2="1" y2="1"><stop stop-color="#284780"/><stop offset="1" stop-color="#0c204e"/></linearGradient></defs><g stroke="#132e64" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M28 244 175 178l65 17 92-29 106 42-140 78-45-14-99 31Z" fill="#c4d9ff" stroke="none"/><path d="m23 188 81-40 31 15 88-44M329 264l66-31 22 10m-195-10 38 18-60 30" stroke="#94b8fa" fill="none"/><path d="M200 188v17l106 52 101-53v-16" fill="#3963c7"/>'+slots+'<path d="M198 117v-12l101-50 107 48v11L304 165Z" fill="#406ad1"/><path d="M198 105l101-50 107 48-102 51Z" fill="url(#metal)"/><g transform="translate(302 99) scale(1 .51) rotate(45)"><rect x="-46" y="-46" width="92" height="92" rx="12" fill="#517cf5" stroke-width="4"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(-35+i*12)+' -55v9m0 92v9M-55 '+(-35+i*12)+'h9m92 0h9" stroke-width="4"/>').join('')+'<rect x="-30" y="-30" width="60" height="60" rx="7" fill="#183871" stroke-width="3"/><text x="0" y="8" font-size="23" text-anchor="middle" font-weight="bold" fill="white" stroke="none">GPU</text></g><g transform="translate(334 26) rotate(9)"><rect width="84" height="38" rx="8" fill="#ffcd44"/><path d="M12 38 10 49 29 38" fill="#ffcd44"/><text x="42" y="25" font-size="17" text-anchor="middle" font-weight="800" stroke="none" fill="#173267">24 GiB</text></g><path d="M245 211c26 18 47 44 4 56s-67-4-70-28" fill="none" stroke-width="9"/><path d="M245 211c26 18 47 44 4 56s-67-4-70-28" fill="none" stroke="#ffb829" stroke-width="4.5"/><g transform="translate(0 1)"><path d="M77 222q-16 31 9 36l36 6 7-24m13 2q-4 39 28 36l22-4q12-8-6-25" fill="#2e54ba"/><path d="M95 226l1 17 25 5 2-24m26 13 4 22 27-4-2-27" fill="#90b9ff"/><path d="M75 178q-20-6-19 26l6 14q6 6 20-1" fill="#ffa638"/><path d="M95 170l75 9 10 21-1 35q-8 13-44 8l-47-12q-11-3-8-33Z" fill="url(#metal)"/><path d="M130 187v54l-39-9q-12-3-11-18l1-21z" fill="#709bf1"/><path d="M141 207l27-3v17l-27 4z" fill="#2c57b9"/><path d="m148 213 10-2" stroke="#62edcb" stroke-width="4"/><path d="M176 200q12 24 31 4l11-10" stroke-width="21" fill="none"/><path d="M176 200q12 24 31 4l11-10" stroke-width="15" stroke="#e9f3ff" fill="none"/><path d="M211 202q-12-12 0-22l11-8 6 8 9-4 7 8-6 9-8 7q-11 11-19 2Z" fill="#ffc84a"/><g transform="rotate(-7 118 145)"><path d="M79 102V72" stroke-width="5"/><circle cx="79" cy="66" r="8" fill="#ffbc36"/><rect x="43" y="87" width="152" height="105" rx="43" fill="url(#metal)"/><path d="M55 108q-23 72 49 71l12 13h-31q-47-5-42-56z" stroke="none" fill="#80aaf7"/><rect x="73" y="102" width="118" height="75" rx="31" fill="url(#face)"/><path d="M97 116q-7 2-10 12" fill="none" stroke="#6b94e3" stroke-width="4"/><path d="M112 133v12m51-12v12" stroke="#76ffed" stroke-width="9"/><path d="M130 151q7 7 15 0" stroke="#76ffed" stroke-width="3" fill="none"/><rect x="33" y="122" width="29" height="42" rx="11" fill="#ffb936"/><path d="M41 134v15" stroke="#fff6ad" stroke-width="4"/></g><path d="M79 196q-22 20 6 36l26 2 7-20-21-4" fill="url(#metal)"/><path d="M104 219q8-10 21-4l11 8-8 12-14 3-12-6Z" fill="#ffc84a"/></g><g stroke-width="2" fill="#ffc746"><path d="M224 28q1 15 15 16-14 1-15 16-2-15-16-16 14-1 16-16Z"/><path d="M408 230q1 11 12 13-11 1-12 12-2-11-12-12 10-1 12-13Z"/></g><path d="M49 85 35 75m27 2-5-13m-17 38-18-4" stroke="#3675e9" stroke-width="4"/></g></svg>'}
+const face='<svg class="avatar" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#ffdfa2"/><path d="M11 31q-5-24 15-24t15 30H11" fill="#263959"/><path d="M8 44q15-17 36 0a26 26 0 0 1-36 0" fill="#345ada"/><path d="M21 28v9q5 6 10 0v-9" fill="#ef9c70"/><path d="M14 19q0 16 12 16t12-17q-9 1-16-6-3 6-8 7" fill="#ffc195"/><path d="M20 21v2m12-2v2m-8 5q2 2 4 0" fill="none" stroke="#182e4f" stroke-linecap="round" stroke-width="2"/></svg>';
+const chapters=[['map','认识 FDE','需求与交付'],['chip','本地部署','显存与 KV 缓存'],['tune','vLLM 调参','调度与延迟'],['box','浮点与量化','精度与误差'],['learn','SFT 微调','数据与 LoRA'],['flag','上线验收','压测与故障演练']];
+const key='fde.study.local.1';let progress={},saved=true;try{progress=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){saved=false}
+const state={level:0,mission:0,fp:1,trainQ:0,finalQ:0,extra:0};
+const xp=()=>Object.keys(progress).filter(x=>progress[x]===true&&/^win/.test(x)).length*100;
+let flashTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(flashTimer);flashTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){saved=false}}
+function btn(label,a,second=false,icon='arrow'){return '<button class="btn '+(second?'outline':'')+'" data-a="'+a+'">'+label+(icon?ic(icon):'')+'</button>'}
+function tool(n,l,a,x=''){return '<button class="tool '+x+'" title="'+l+'" aria-label="'+l+'" data-a="'+a+'">'+ic(n)+'<span>'+l+'</span></button>'}
+function nav(){
+let n=xp()/100;
+$('progress').innerHTML='<div class="between"><b>学习路线</b><span class="count">'+n+' / 6 关</span></div><div class="track"><i style="width:'+n/6*100+'%"></i></div>';
+$('chapters').innerHTML=chapters.map(([i,l,t],j)=>'<button class="navItem '+(j===state.level?'here':'')+'" data-a="go'+j+'" '+(j===state.level?'aria-current="step"':'')+'>'+ic(i)+'<span>'+l+'<small>'+t+'</small></span><span class="num '+(progress['win'+j]?'done':'')+'">'+(progress['win'+j]?ic('check'):'0'+(j+1))+'</span></button>').join('');
+$('tools').innerHTML=tool('search','术语速查','dict')+tool('book','学习资料','refs')+tool('cards','面试闪卡','flash','mobile')+'<button class="score" data-a="record" aria-label="学习记录">'+ic('star')+xp()+' XP</button>';
+$('rail').innerHTML=tool('cards','面试闪卡','flash')+tool('flag','交付笔记','report')+'<small>'+(saved?'单机练习 · 进度保存在本机':'本次浏览器只保留当前进度')+'</small>';
+let tabs=$('chapters'),now=tabs.children[state.level];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=now.offsetLeft-tabs.offsetLeft-23
+}
+function win(i){if(!progress['win'+i]){progress['win'+i]=true;save();nav();toast('第 '+(i+1)+' 关通过  +100 XP')}}
+function topBlock(i,title,sub){return '<section class="miniHero"><div><span class="tag">第 0'+(i+1)+' 关</span> <span class="chip">'+chapters[i][1]+'</span><h1>'+title+'</h1><p>'+sub+'</p></div><div class="stepFig">'+ic(chapters[i][0])+'</div></section>'}
+function notebook(rows,title='现场笔记'){return '<section class="paper notebook"><h3 class="row">'+ic('book')+title+'</h3>'+rows.map(([h,...p])=>'<details><summary>'+h+'</summary><div>'+p.map(t=>'<p>'+t+'</p>').join('')+'</div></details>').join('')+'</section>'}
+function table(head,rows){return '<div class="tableBox"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const line=(a,b,c)=>'<div class="kv"><span>'+(c?'<i style="background:'+c+'"></i>':'')+a+'</span><b>'+b+'</b></div>';
+function choose(id,name,opts,v,info=''){return '<label class="control"><span>'+name+'</span><select id="'+id+'">'+opts.map(([x,t])=>'<option value="'+x+'" '+(v==x?'selected':'')+'>'+t+'</option>').join('')+'</select>'+(info?'<small>'+info+'</small>':'')+'</label>'}
+function slider(id,name,min,max,step,v,info=''){return '<label class="control"><span>'+name+'<output id="'+id+'O"></output></span><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'">'+(info?'<small>'+info+'</small>':'')+'</label>'}
+const num=id=>Number($(id).value),val=id=>$(id).value,fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),fix=n=>Number(n).toFixed(2),Gi=n=>fix(n)+' GiB',setO=(id,v)=>$(id+'O').textContent=v;
+function challenge(title,t){return '<section class="task"><b>'+title+'</b><p>'+t+'</p>'+btn('检查方案','verify',false,'check')+'<button class="link" data-a="hint">给我提示</button><div class="hint" id="hint" role="status"></div></section>'}
+function tail(i){return '<div class="action"><button class="link" data-a="go'+(i-1)+'">‹ 上一关</button>'+btn(i<5?'去学'+chapters[i+1][1]:'整理交付笔记',i<5?'go'+(i+1):'report',true)+'</div>'}
+const op0=[
+['小林 · 客服主管','我们有一张 24 GiB 显卡，8 位客服想在内网生成英文回复。两周后要试用，你会先问什么？','你在第一次需求会上怎么回答？',[
+['先把 32B 模型装上去，参数多，效果应该更好。','还不知道能否装下，更不清楚客服最在意哪些错误。先把业务难点和硬件约束拆开。'],
+['先看几笔脱敏工单，确认峰值并发、最长输入和验收标准。','好开局。8 名员工不等于 8 路同时生成。还要确认硬件型号、数据边界、验收人员和可接受的等待时间。'],
+['直接拿历史邮件做 SFT，再考虑怎么上线。','先看错误属于知识缺失、流程问题还是表达不稳定。历史邮件还要确认授权、脱敏和审核。']],1],
+['小林 · 客服主管','买家在问腰带有没有寄出。现在每天都会新增出库记录，我希望模型能记住它们。','哪条方案更容易长期维护？',[
+['按店铺调用只读查单接口，核对出库回执后再拟稿。','履约状态属于动态事实。接口查事实，模型组织英文，员工确认发送。把这条边界写进验收题。'],
+['每天把最新的订单都微调进模型，客服直接问。','订单随时变化。更新模型很难及时纠错，也无法自然保证店铺隔离。'],
+['用昨天最相似的一封回复，替换掉订单号。','相似历史只能参考语气。另一笔订单已出库，无法证明当前这单也出库。']],0],
+['陈工 · 客户 IT','现场跑通一封邮件了，周五能不能直接全量开放自动发送？','你准备怎样交付第一版？',[
+['平均耗时达标，直接开放自动发送。','平均值会掩盖高峰尾部等待，发信还涉及权限、审批与真实回执。'],
+['发一份模型接口说明，让客户自己处理上线问题。','FDE 还要交付验收依据、失败处理、回退方法和可接手的操作说明。'],
+['先做只读拟稿试点，用代表工单验收，保留人工确认和回退。','第一期只交付拟稿。把跨店隔离、无依据承诺、P95 等待和人工改稿纳入试点，约定负责人和回滚条件。']],2]];
+function game(list,i,level,title){let [who,msg,prompt,opts,correct]=list[i];return '<section class="question" id="qbox"><div class="between"><h2>'+title+'</h2><div class="flex"><span class="sub">'+(i+1)+' / '+list.length+'</span><div class="dots">'+list.map((x,k)=>'<i class="'+(k===i?'on':k<i?'pass':'')+'"></i>').join('')+'</div></div></div><div class="client">'+face+'<div class="bubble"><b>'+who+'</b><p>'+msg+'</p></div></div><h3>'+prompt+'</h3><div class="opts">'+opts.map(([t],k)=>'<button class="opt" data-a="answer'+k+'"><span>'+String.fromCharCode(65+k)+'</span><span>'+t+'</span></button>').join('')+'</div><div id="feedback" class="feedback" aria-live="polite"></div><div id="after" class="between" style="margin-top:15px"><small>选一个答案，即时查看客户反馈</small><span class="chip xpTip">本关 +100 XP</span></div></section>'}
+function intro(){return '<section class="hero"><div class="intro"><div class="flex"><span class="tag">第 01 关</span><span class="chip">跨境电商 · 客户现场</span></div><h1>你的第一单模型部署</h1><p>一张显卡，8 位客服，买家数据不能出内网。作为前沿部署工程师（FDE），你能在两周内交付一套客服助手吗？</p><div style="margin-top:17px"><button class="link row" data-a="role">'+ic('map')+' 先了解 FDE 的工作</button></div></div>'+artwork()+'</section>'+game(op0,state.mission,0,'第一次客户会')+notebook([
+['FDE 到底交付什么？','Forward Deployed Engineer，常译为前沿部署工程师或前线部署工程师。各家公司分工不同。典型工作包括跟客户拆解业务、联调数据、搭原型、做评测、灰度部署、培训与复盘。模型本地化是其中一种交付场景。','客户说“AI 没用”时，先确认是拉错订单、回信不合适，还是等待时间太久。把模糊抱怨改写成可验证的任务。'],
+['从 Python 后端转 FDE，你有哪些可迁移的能力？','FastAPI、ERP 只读工具、数据库权限、幂等提交和回执核对可以沿用。重点补 GPU 容量、模型服务、量化后回归，以及与业务负责人共同定义验收。','如果过去主要通过云端 API 调用生成模型，可以从这一单开始练习容量规划。内网部署、量化与微调均为浏览器里的教学推演，不会读取实际显卡或发起训练。'],
+['客户提出“数据不出内网”，需要追问哪几项？','先确认原始数据、提示词、输出、日志、备份及远程支持的边界。检查模型许可证、下载来源、依赖镜像、遥测、出口访问和审计要求。测试使用脱敏或合成工单。'],
+['两周试点怎样安排？','第 1～2 天确认工单口径、硬件、网络和验收人。第 3～5 天跑通最小模型服务和一条只读接口。第 6～8 天对比并发、质量与失败回退。第 9～10 个工作日小范围试用，交付版本记录与操作手册。只是排期示例，硬件和数据尚未到位时要重新估期。']
+],'FDE 入门笔记')}
+const chipsets=[{p:7.61,l:28,k:4,d:128,name:'Qwen2.5-7B-Instruct'},{p:14,l:48,k:8,d:128,name:'14B 教学模型'},{p:32,l:64,k:8,d:128,name:'32B 教学模型'}];
+function memory(){return topBlock(1,'这张显卡到底装得下吗？','先搬进模型权重，再给正在对话的用户预留空间。拖动参数，看看哪一块最先超支。')+
+'<section class="paper"><div class="between"><h2>显存装箱实验</h2><span class="chip">单卡推理 · 估算</span></div><div class="grid"><div>'+
+choose('model','模型规模',chipsets.map((m,i)=>[i,m.name]),0)+
+choose('gpu','单卡物理显存',[16,24,48,80].map(x=>[x,x+' GiB']),24)+
+choose('precision','权重表示',[[16,'BF16 / FP16 · 16 位'],[8,'8 位权重 · 理论值'],[4,'4 位权重 · 理论值']],16)+
+choose('cache','KV 缓存精度',[[2,'BF16 / FP16 · 每元素 2 字节'],[1,'FP8 · 每元素 1 字节']],2,'权重量化不会自动压缩 KV 缓存。')+
+slider('len','每条序列已占用长度',1024,32768,1024,16384,'包括输入和已经生成的内容。')+slider('seq','同时驻留的序列',1,32,1,8)+slider('util','实例显存预算比例',.7,.96,.01,.90)+slider('other','运行开销预留',1,8,.5,3,'教学假设，用于激活峰值、图捕获、临时空间等。')+'</div><div class="live" id="memLive" aria-live="polite"></div></div>'+
+challenge('现场任务 · 留出安全余量','保持 7B 模型、单卡 24 GiB、预算 90%、开销 3 GiB。让 8 条序列各容纳至少 8,192 个 Token，预算内仍剩至少 2 GiB。')+'</section>'+
+notebook([
+['装模型前如何检查机器？','确认 Linux 环境、显卡型号和可用显存、驱动与 CUDA 兼容性、目标 vLLM 与 PyTorch 版本、权重格式、磁盘空间、下载权限和许可证。先用 nvidia-smi 看已有进程占用与驱动，再在隔离环境验证支持的计算精度。卡上显示的 CUDA 版本不能代替运行库检查。'],
+['为什么 7B 不等于 7 GB？','B 表示十亿个参数。示例模型约 76.1 亿参数。BF16 每个参数 2 字节，理想权重为 15.22 GB，约 14.17 GiB。1 GiB 等于 2³⁰ 字节。实际还要看词嵌入共享、混合精度和文件格式。'],
+['KV Cache 存的是什么？','生成下一个词时，模型会复用前面 Token 在各层产生的 Key 和 Value，避免把历史全部重算。标准全注意力下，每个 Token 的 KV 字节数约等于 2 × 层数 × KV 头数 × 每头维度 × 单元素字节数。2 代表 K 与 V 两份。','这个 7B 模型有 28 层、28 个查询头、4 个 KV 头，每头维度 128。BF16 每 Token 的 KV 为 57,344 字节，即 56 KiB。8 路 × 8,192 Token 一共约占 3.50 GiB。用查询头数代替 KV 头数会多算 7 倍。'],
+['模型明明能加载，为什么一忙就出问题？','加载成功只说明一部分内存条件满足。请求变长或并发上升会增加 KV 需求，可能导致排队、抢占或重算。临时激活峰值、图捕获、其他进程也可能导致显存不足。先分清启动时和运行时发生的错误。','实验按标准 GQA、各序列等长、无前缀共享计算。没有模拟滑窗注意力、MLA、多模态、分块舍入和实际碎片。量化元数据、未量化层及额外缓冲需另留空间。容量结论要以引擎启动日志和目标硬件压测为准。'],
+['一个本地服务如何接上 FastAPI？','员工请求先到应用，完成鉴权、店铺过滤和只读查单。业务服务挑选所需字段，调用内网 vLLM 推理服务，再校验模型回复、存草稿、交人工确认。模型服务只负责推理。','先在本机回环地址验证模型加载、健康检查和最小请求，再通过受控内网入口接应用，配置访问控制、限流和审计。离线环境应事先准备好批准的模型和依赖。']
+])+tail(1)}
+function memData(){
+let m=chipsets[num('model')],p=num('precision'),l=num('len'),s=num('seq'),b=num('cache'),g=num('gpu'),a=num('util'),o=num('other'),w=m.p*1e9*p/8/2**30,k=2*m.l*m.k*m.d*b,kv=k*l*s/2**30,total=w+kv+o,limit=g*a,rem=limit-total;
+return {m,p,l,s,b,g,a,o,w,k,kv,total,limit,rem}}
+function drawMem(){let {m,p,l,s,b,g,a,o,w,k,kv,total,limit,rem}=memData();
+setO('len',fmt(l));setO('seq',s+' 路');setO('util',Math.round(100*a)+'%');setO('other',o+' GiB');
+let segs=[['权重',w,'#365ae2'],['KV 缓存',kv,'#08a38e'],['运行开销',o,'#f1b332'],['预算内剩余',Math.max(rem,0),'#c9d6ed']];
+$('memLive').innerHTML='<div class="between"><h3>预计使用量</h3><span class="pill '+(rem<0?'bad':rem<2?'amber':'good')+'">'+(rem<0?'超过预算':rem<2?'余量偏紧':'账面可容纳')+'</span></div><div class="metric">'+fix(total)+' <small>/ '+fix(limit)+' GiB</small></div><div class="stack">'+segs.map(x=>'<i style="width:'+100*x[1]/Math.max(total,limit)+'%;background:'+x[2]+'"></i>').join('')+'</div>'+segs.map(x=>line(x[0],Gi(x[1]),x[2])).join('')+'<hr>'+line('每 Token 的 KV',fmt(k/1024)+' KiB')+line('每条序列 KV',Gi(kv/s))+line('理论可容纳同长序列',Math.max(0,Math.floor((limit-w-o)*2**30/(l*k)))+' 路')+'<div class="note"><b class="'+(rem>=0?'positive':'negative')+'">'+(rem<0?'还差 '+Gi(-rem):'预算内剩 '+Gi(rem))+'</b><br>'+(rem<0?(w+o>limit?'仅权重与运行开销已超过预算。先试更小的模型或兼容的量化权重。':'试试缩短每路长度，或比较权重量化与 KV 量化。'):'本结果只回答容量。速度、质量、显卡与内核兼容性仍需实测。')+'</div><div class="formula">'+m.p+'B × '+p+' 位 ÷ 8 → '+Gi(w)+'<br>2 × '+m.l+' 层 × '+m.k+' 个 KV 头 × '+m.d+' 维 × '+b+' B × '+fmt(l)+' × '+s+' 路 → '+Gi(kv)+'</div>'+(p<16||b<2?'<p class="sub">低位宽按理想存储计算。量化比例因子、零点和高精度保留层未计入。</p>':'')}
+function engine(){return topBlock(2,'把有限的算力分给用户','vLLM 是大模型推理与服务引擎。它把多个请求放在一起调度，让已经生成到一半的对话和新来的长文档共享 GPU。')+
+'<section class="paper"><div class="between"><h2>vLLM 调度台</h2><span class="chip">分块预填充 · 简化模型</span></div><p>单卡 24 GiB，7B BF16。现有 8 路正在逐字生成，又来了 1 条长工单。先给每条活跃序列分 1 个 Token，再把剩余预算交给新工单。</p><div class="grid"><div>'+
+choose('vlen','单条上下文上限',[[4096,'4,096'],[8192,'8,192'],[16384,'16,384'],[32768,'32,768']],8192,'--max-model-len 包含提示词和输出。')+slider('vseq','每轮最多调度的序列',4,32,1,8,'--max-num-seqs 控制单轮可处理的序列上限。')+
+choose('batch','每轮 Token 预算',[512,1024,2048,4096,8192,16384].map(x=>[x,fmt(x)]),1024,'--max-num-batched-tokens 是调度预算，和单条上下文上限不同。')+
+slider('vu','实例显存预算比例',.7,.96,.01,.9,'--gpu-memory-utilization 是单实例预算比例。')+slider('vin','新工单输入长度',1024,12288,512,6144)+slider('vout','本次请求输出上限',128,2048,128,512,'max_tokens 是请求参数，单独交给应用。')+
+'<label class="toggle"><input type="checkbox" id="apc">启用前缀缓存，假设命中 1,024 Token</label></div><div id="engineLive" class="live" aria-live="polite"></div></div>'+
+challenge('现场任务 · 长文档插队','保持新请求为 6,144 输入、512 输出。先关前缀缓存，允许 8 路解码和 1 路预填充共存。选择能在 4 轮内读完新输入的最小可选批次预算，且不超出示例显存预算。')+
+'<details style="margin-top:15px"><summary>查看本机启动参数与压测方法</summary><div><p>下面是单卡 BF16 的命令预览，独立于上一关。按当前旋钮更新，未运行命令。示例假设 Linux、受支持的 GPU、模型文件已就位，路径需换成你有权使用的本地模型目录。</p><p id="cmd" class="cmd" dir="ltr"></p><button class="btn outline" data-a="copy">'+ic('copy')+'复制启动命令</button><div id="copymsg" class="hint"></div><p class="note">先核对 vllm --version 和 vllm serve --help，再看启动日志、KV 容量以及模型实际支持的长度。先单请求检查模板和中文输出，再压 1、4、8 路，比较短请求、长请求和混合流量。</p><p class="cmd">vllm bench serve --backend vllm --model /models/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000 --dataset-name random --random-input-len 1024 --random-output-len 128 --num-prompts 64 --max-concurrency 8</p><small>压测示例固定输入和输出长度，与旋钮独立。确认 vllm bench serve --help 支持对应选项。只在自己的测试实例上使用。随机文本不用于验收事实正确率。</small></div></details></section>'+
+notebook([
+['调度和 KV 缓存是怎么配合的？','Prefill 一次读入提示并产生初始 KV。Decode 利用已保存的 KV，逐步生成后续 Token。连续批处理允许请求完成后把位置让给新请求。PagedAttention 把缓存分块管理，减少连续大块预留的浪费，但每个有效 Token 依然占空间。'],
+['批次预算越大，客户就一定觉得越快吗？','调大预算可以减少处理长输入的轮数，有机会降低首字延迟 TTFT，也可能让已有对话的字间延迟 ITL 增大。预算调小，交互可能更平滑，但长输入要分更多轮。必须在相同输入分布、并发和输出长度下做对照。','调度轮次不等于毫秒数。真实引擎还受可用 KV 块、切块边界、抢占和调度策略影响。这里启用分块预填充，不模拟推测解码和复杂队列。'],
+['--gpu-memory-utilization 和 --max-model-len','前者影响实例使用的显存预算，不能理解成只给 KV 的比例，更不会替其他程序隔离显存。后者约束每个请求的总上下文。增大长度并不会自动分配更多显存。超长输入应先裁减冗余证据。','如果显式指定 --kv-cache-memory-bytes，KV 容量会按指定值配置，不再由比例自动推算。不同版本和后端默认值会变，本实验选择 0.90 作为可调起点。'],
+['--dtype、--quantization 与 --kv-cache-dtype','--dtype 影响权重和激活等计算数据类型，--quantization 选择与模型文件、硬件兼容的量化方案，--kv-cache-dtype 单独设置缓存精度。不能把普通权重改一个字符串就当作经过校准的 AWQ 模型。'],
+['--tensor-parallel-size、流水线和多副本怎么选？','TP 把同一层的计算分到多张卡，适合单卡装不下的模型，要核对头数、切分约束与卡间通信。PP 按层切成多段，要关注流水线空闲。单卡已经装得下且吞吐不足时，可比较增加独立副本。','两张卡不是一块无损的大显存。权重和 KV 的切分方式可能不同，某些 KV 头可能复制，通信和各卡运行空间也有成本。'],
+['前缀缓存能不能让逐字生成也快一倍？','重复的系统提示、同一长文档开头有机会复用已计算的 KV 块，主要减少重复预填充。前面变了一个 Token，后续匹配就可能失效。命中前缀不会放宽上下文长度上限。多租户要考虑隔离策略，不能靠缓存做授权。'],
+['如何排查启动即 OOM、首字慢、输出断断续续？','启动失败先看剩余显存、精度、模型结构、最大长度和图捕获。诊断图捕获开销可评估 --enforce-eager 并比较性能。首字慢先拆排队、分词与预填充。生成卡顿重点看 ITL、同时解码数量和大段预填充竞争。','temperature、top_p 和 max_tokens 属于生成请求控制。温度不能替你解决显存不足或排队问题。固定采样设置便于对照，但不保证所有环境逐字一致。']
+],'调参手册')+tail(2)}
+function ve(){let L=num('vlen'),N=num('vseq'),B=num('batch'),U=num('vu'),I=num('vin'),O=num('vout'),A=$('apc').checked,H=A?Math.min(1024,I-1):0,P=B-8,R=Math.ceil((I-H)/P),used=(8*2048+I+O)*57344/2**30+7.61e9*2/2**30+3,free=24*U-used,blocked=N<9||L<I+O||free<0;return {L,N,B,U,I,O,A,H,P,R,used,free,blocked}}
+function drawV(){let {L,N,B,U,I,O,A,H,P,R,used,free,blocked}=ve();
+setO('vseq',N);setO('vu',Math.round(100*U)+'%');setO('vin',fmt(I));setO('vout',fmt(O));let problems=[];
+if(N<9)problems.push('序列位置不足，新工单要等活跃请求让出位置。');if(L<I+O)problems.push('输入和输出预算之和超过单条长度限制。');if(free<0)problems.push('九路同时驻留的估算超过预算，先检查显存。');
+$('engineLive').innerHTML='<h3>这轮能接下新工单吗？</h3><div class="metric '+(blocked?'negative':'positive')+'">'+(blocked?'暂不能同轮接入':R+' 轮预填充')+'</div>'+line('所需序列位置','9 / '+N)+line('新请求总长度',fmt(I+O)+' / '+fmt(L))+line('假设可复用前缀',fmt(H))+line('每轮可读新输入',fmt(P))+'<div class="note">'+(blocked?problems.join('<br>'):'新输入还需处理 '+fmt(I-H)+' 个 Token。每轮可用 '+fmt(B)+' − 8 = '+fmt(P)+' 个，除完向上取整。')+'</div>'+(!blocked?'<div style="margin-top:14px" class="batch">'+Array.from({length:R},(_,j)=>'<i style="flex:'+Math.min(P,I-H-j*P)+'"></i>').join('')+'</div><small>每段代表一轮，绿色为最后一轮。</small>':'')+'<hr>'+line('示例工作集',Gi(used))+line('预算内余量',Gi(free))+'<p class="sub">假设 8 条活跃序列各占 2,048 Token，另计新请求的完整上限与 3 GiB 开销。保守忽略共享块节省。真实 KV 池由引擎配置决定。</p>';
+$('cmd').textContent='vllm serve /models/Qwen2.5-7B-Instruct --host 127.0.0.1 --port 8000 --dtype bfloat16 --tensor-parallel-size 1 --gpu-memory-utilization '+U.toFixed(2)+' --max-model-len '+L+' --max-num-seqs '+N+' --max-num-batched-tokens '+B+' --enable-chunked-prefill '+(A?'--enable-prefix-caching':'--no-enable-prefix-caching');$('copymsg').textContent=blocked?'当前组合未满足场景目标，先看右侧原因。':''}
+const formats=[['FP32',8,23,127,3.4028234663852886e38],['FP16',5,10,15,65504],['BF16',8,7,127,3.3895313892515355e38],['FP8 E4M3',4,3,7,448],['FP8 E5M2',5,2,15,57344]];
+function quant(){return topBlock(3,'同一个数，能有几种写法？','浮点数用符号位表示正负，指数决定范围，尾数的小数位决定间隔。先动手写一个数，再试试把一组权重装进更少的位。')+
+'<section class="paper"><h2>浮点显微镜</h2><p>选中一种格式，观察 0.1、1.003 和 70,000 会被存成什么数。蓝色表示指数，绿色表示小数位。</p><div class="flex" style="margin:18px 0"><div class="seg" id="fpTabs"></div></div><div class="flex"><label>输入十进制数 <input class="search" id="floatN" type="number" step="any" value="1.003" style="width:137px"></label>'+['0.1','1.003','70000','-0.000001'].map(n=>'<button class="btn outline" data-a="sample'+n+'">'+n+'</button>').join('')+'</div><div id="floatLive" aria-live="polite"></div></section>'+
+'<section class="paper"><h2>权重量化实验</h2><p>把下面 6 个权重映射到有限个整数刻度，再还原成小数。试试拖低裁剪上限，看小数和离群值哪个先吃亏。</p><div class="grid"><div>'+
+choose('ibit','整数位宽',[[4,'INT4 · 对称 15 级'],[8,'INT8 · 对称 255 级']],4)+slider('clip','正负裁剪上限',.5,8,.1,2,'权重落在范围外时，直接使用最靠近的端点。')+'<div class="formula" id="scaleMath"></div></div><div id="quantLive" class="live" aria-live="polite"></div></div><div id="quantChart"></div><div id="quantRows"></div>'+
+challenge('现场任务 · 找到精度平衡','使用 INT4 对称量化。调整裁剪上限，让 6 个数都没有被截断，同时最大绝对误差不超过 0.30。')+'</section>'+
+notebook([
+['FP16 和 BF16 都用 16 位，为什么结果不同？','FP16 有 5 位指数和 10 位小数，BF16 有 8 位指数和 7 位小数。BF16 覆盖更大的动态范围，FP16 在 1 附近的刻度更细。两者理论权重存储一样大。选择还要看 GPU 和算子支持。'],
+['FP8 是不是 INT8？','FP8 有指数和小数位。E4M3 把 4 位给指数、3 位给小数，E5M2 让出一位小数换取更大的范围。均匀 INT8 使用整数刻度，借助比例因子和可选零点映射回实数。两者都能用 8 位存一个值，但误差不同。','显微镜用 E4M3FN 与 E5M2，采用最近偶数舍入、溢出饱和到有限最大值。它展示一种明确的教学转换方式。真实硬件、内核和缩放会影响溢出处理。'],
+['量化到底怎么做？为什么出现零点？','本实验按整组、对称、零点为 0 处理。INT4 使用 −7 到 7，对称地留出一个编码不用。非对称方案可使用零点 z，通过 round(x/s)+z 得到整数，再用 (q−z)×s 还原。实际可按张量、通道或分组使用不同尺度。','离群值会把刻度撑宽。分组量化有机会更细致地保留小权重，但要多存比例因子等元数据。表格的绝对误差只说明这几个数变化了多少，不能直接推断业务准确率。'],
+['AWQ、GPTQ、FP8 和 GGUF 如何区分？','AWQ 用激活信息辅助选择缩放方式，保护敏感权重。GPTQ 借助校准样本及近似二阶信息逐步补偿量化误差。两者常见于低位权重量化。FP8 是数值格式，可以用在不同张量上。GGUF 是模型文件格式，需结合具体编码和后端判断。','W4A16 表示权重 4 位、激活 16 位，不等于 KV 缓存也降到了 4 位。FP8 KV 需要核对硬件与注意力后端、缩放因子及长上下文质量。'],
+['低位宽一定更快吗？','不保证。模型占用会减少，但解量化、内核和访存模式都影响速度。用相同 GPU、相同提示、采样配置和压力分别测原版与量化版。重点对比订单号、金额、否定词、长上下文和格式正确性。'],
+['量化和训练的顺序怎么定？','PTQ 在训练完成后对模型做量化。QLoRA 在低位冻结基座上训练小型适配器。训练产物要按实际部署路径重新验收，特别是合并适配器或重新量化之后。不能假设不同格式的权重和推理内核可以随意拼接。']
+],'精度与量化笔记')+tail(3)}
+function floatCast(n,idx){
+let [name,e,m,b,max]=formats[idx],neg=n<0||Object.is(n,-0),a=Math.min(Math.abs(n),max),pow=a?Math.max(1-b,Math.floor(Math.log2(a))):1-b,step=2**(pow-m),q=a/step,k=Math.floor(q),up=q-k>.5||(q-k===.5&&k%2===1),v=Math.min(max,(k+Number(up))*step),exp=v===0||v<2**(1-b)?0:Math.floor(Math.log2(v))+b,frac=exp===0?Math.round(v/2**(1-b-m)):Math.round((v/2**(exp-b)-1)*2**m);
+return {name,e,m,v:neg?-v:v,max,clamp:Math.abs(n)>max,parts:[neg?'1':'0',exp.toString(2).padStart(e,'0'),frac.toString(2).padStart(m,'0')]}}
+const precise=n=>Number(n.toPrecision(10)).toString();
+function drawFP(){
+$('fpTabs').innerHTML=formats.map(([s],i)=>'<button data-a="fp'+i+'" aria-pressed="'+(state.fp===i)+'" class="'+(state.fp===i?'active':'')+'">'+s+'</button>').join('');
+let n=$('floatN').valueAsNumber;
+if(!Number.isFinite(n)){ $('floatLive').innerHTML='<p class="notice">请先输入一个可表示的数字。</p>';return }
+let d=floatCast(n,state.fp),c=['#d15462','#3c61d8','#088979'];
+$('floatLive').innerHTML='<div class="bits">'+d.parts.map((s,i)=>s.split('').map(x=>'<i style="flex:1;background:'+c[i]+'">'+x+'</i>').join('')).join('')+'</div><div class="legend">'+['符号 1 位','指数 '+d.e+' 位','小数 '+d.m+' 位'].map((x,i)=>'<span><i style="background:'+c[i]+'"></i>'+x+'</span>').join('')+'</div><div class="notice '+(d.clamp?'amber':'')+'">'+d.name+' 存为 <b>'+precise(d.v)+'</b>，绝对误差 '+precise(Math.abs(d.v-n))+'。'+(d.clamp?'已超过范围，按本实验规则截到最大有限值。':d.v===0&&n!==0?'输入太小，舍入成了零。':'切换同为 16 位的 FP16 与 BF16 比一比。')+'</div>'+table(['表示','总位数','最大有限值','当前存值'],formats.map((r,i)=>[r[0],1+r[1]+r[2],precise(r[4]),precise(floatCast(n,i).v)]))}
+function quantData(){let bits=num('ibit'),cap=num('clip'),lim=2**(bits-1)-1,scale=cap/lim,dat=[-1.42,-.24,.08,.58,1.63,5.6].map(x=>{let q=Math.max(-lim,Math.min(lim,Math.round(x/scale))),v=q*scale;return {x,q,v,err:Math.abs(x-v),cut:Math.abs(x)>cap+1e-9}});
+return {bits,cap,lim,scale,dat,mae:dat.reduce((a,b)=>a+b.err,0)/dat.length,worst:Math.max(...dat.map(r=>r.err)),trunc:dat.filter(r=>r.cut).length}}
+function drawQuant(){let {bits,cap,lim,scale,dat,mae,worst,trunc}=quantData();setO('clip','±'+cap.toFixed(1));$('scaleMath').innerHTML='步长 = '+cap+' ÷ '+lim+' ≈ '+scale.toFixed(4)+'<br>量化值 = 原值 ÷ 步长，取整后限制到 ±'+lim+'<br>还原值 = 整数值 × 步长';
+$('quantLive').innerHTML=line('被裁剪的权重',trunc+' / 6')+line('平均绝对误差',mae.toFixed(4))+line('最大绝对误差',worst.toFixed(4))+line('仅权重位数相对 16 位',bits/16*100+'%')+'<div class="note">'+(trunc?'离群值超出范围。拉大上限再观察其余小权重。':'所有权重都在范围内，但仍有舍入误差。试试切换位宽。')+'</div>';
+let cx=x=>50+(x+2)*87;
+$('quantChart').innerHTML='<svg class="axis" viewBox="0 0 800 116" role="img" aria-label="蓝色原始权重与绿色还原值的距离"><path d="M50 58H746" stroke="#b6c7e1"/>'+Array.from({length:9},(_,i)=>'<path d="M'+cx(i-2)+' 53v10" stroke="#9ab0d4"/><text x="'+cx(i-2)+'" y="112" fill="#526782" font-size="15" text-anchor="middle">'+(i-2)+'</text>').join('')+dat.map(r=>'<path d="M'+cx(r.x)+' 24L'+cx(r.v)+' 83" stroke="'+(r.cut?'#d87735':'#9bb0d0')+'" stroke-width="2"/><circle cx="'+cx(r.x)+'" cy="24" r="6" fill="#3259df"/><circle cx="'+cx(r.v)+'" cy="83" r="6" fill="#049980"/>').join('')+'</svg><div class="legend"><span><i style="background:#3259df"></i>原值</span><span><i style="background:#049980"></i>还原值</span>斜线越长，误差越大。橙线表示裁剪。</div>';
+$('quantRows').innerHTML=table(['原始值','整数编码','还原值','绝对误差'],dat.map(r=>[r.x,r.q,r.v.toFixed(4),r.err.toFixed(4)]))}
+const trainChoices=[
+['工单 A · 数据清洗','买家称腰带没收到，未核实，无出库凭证。哪条可以作为拟稿训练目标？','挑选一条人工示范',[
+['“我们已补发，请等待收货。”','这会教模型凭空承诺履约。'],
+['“您提到未收到腰带。请提供收到物品的照片，方便我们核对。”','在本例要求补证的假设下，这是有依据的示范。还需清除个人信息。'],
+['“我记住了买家的真实电话和地址，下次直接使用。”','个人信息不能作为可跨工单复用的训练目标。']],1],
+['工单 B · 训练集切分','同一张工单有初稿、二次修订和最终稿。怎样安排训练和验证？','避免把答案提前放进训练集',[
+['三份记录随机打散，各放一个集合。','它们共享客户、事实与措辞，验证得分会虚高。'],
+['只留最简单的正常邮件做验证。','要保留缺证、拒答、跨店和反向条件等困难样本。'],
+['按工单或近重复组切分，保留较晚时间的独立测试集。','这样更接近未来没见过的新工单。仍要检查跨组近重复和模板泄漏。']],2],
+['工单 C · 是否值得微调','政策每周更新，但客服希望回答始终按统一结构表达。你怎么拆？','选一条维护成本合理的方案',[
+['事实用检索或工具维护。先试提示和模板，稳定的行为缺陷再考虑 SFT。','把高频变化的知识与相对稳定的行为模式分开，先评估更便宜的方案。'],
+['把每周的规则都写入模型，下一周再训练。','过期条款、事实更正和权限隔离难以靠反复训练及时处理。'],
+['把最新邮件全收集起来自动开训。','未经审核的回复、敏感信息和错例会污染训练数据。']],0]];
+function train(){return topBlock(4,'教模型学会一种回答方式','监督微调（SFT）让模型通过高质量输入和目标回答学习行为。先学会挑样本，再决定训练多少参数。')+
+game(trainChoices,state.trainQ,4,'训练样本分拣')+
+'<section class="paper"><h2>LoRA 训练计算器</h2><p>冻结原模型，在部分线性层旁加两块可训练的小矩阵。这里以 28 层、隐藏维度 3,584 的示例模型计算。</p><div class="grid"><div>'+
+choose('target','每层适配哪些投影',[['qv','Q、V 两个投影'],['all','Q、K、V、O 四个投影']],'qv','Q、O 输出维度为 3,584，K、V 为 512。')+
+choose('rnk','秩 r',[4,8,16,32,64].map(n=>[n,n]),16,'秩越大，适配器能表达的变化越丰富，训练参数也更多。')+
+choose('alpha','缩放系数 α',[8,16,32,64,128].map(n=>[n,n]),32)+
+slider('micro','单卡微批大小',1,8,1,2,'每张卡一次前向和反向处理多少条样本。')+
+slider('acc','梯度累积次数',1,16,1,8,'累计多个微批再更新一次权重。')+
+choose('cards','数据并行副本数',[[1,'1'],[2,'2'],[4,'4']],1)+slider('ep','训练轮数 epochs',1,6,1,3)+'</div><div class="live" id="trainLive" aria-live="polite"></div></div>'+
+'<div class="formula"><b>给模型看什么，计算谁的损失？</b><br>系统要求与脱敏工单作为输入，助手的理想回复作为学习目标。例如输入“买家自述少一条腰带，尚未核实”，目标是有条件地请求补证。若配置仅在助手回复上计算损失，要检查聊天模板能正确给出目标掩码，避免把买家原文也学成答案。</div></section>'+
+notebook([
+['SFT、LoRA、QLoRA 各在解决什么问题？','SFT 指训练目标与数据监督方式。全参数微调更新基座权重。LoRA 用低秩矩阵学习增量，常冻结基座，只优化适配器。两者都可以做 SFT。QLoRA 进一步让冻结的基座以低位存储，常见方案为 4 位 NF4 加高精度适配器训练。','训练时还需要梯度、优化器状态和激活，不能把推理时能装下 4 位模型理解成一定能训练。NF4 也不等同于上一关的均匀 INT4。'],
+['损失和学习率怎么理解？','模型在目标位置预测下一个 Token，给正确答案的概率越低，交叉熵损失越大。学习率决定每次沿优化方向走多远。过高可能震荡，过低可能进步慢。先看小样本能否学会，再比较不同学习率的验证结果。','训练集损失持续下降、验证集损失开始升高且业务表现变差时，考虑过拟合。优先回看较早检查点和样本覆盖，不能仅凭最后一轮的训练损失挑版本。'],
+['显存不够，调哪些训练参数？','先确认长序列与填充浪费。尝试减小单卡微批，再通过梯度累积调整有效批量。激活检查点通过重算换取内存。基座太大时再评估低位基座和 LoRA。缩短样本不能把真正要训练的助手回复截掉。','学习率、预热比例、最大序列长度、目标模块和 dropout 都需和基线做对照。把不同长度样本打包后，简单按条数估算步数可能失准。'],
+['训练完成后如何交付？','保存基座版本、分词器、聊天模板、适配器、训练配置和数据版本。决定由服务动态加载适配器还是合并导出。用实际部署的格式重跑独立验证，保留未微调版本和回滚路径。'],
+['从零到一次可检查的实验','先固定提示词和不训练的基线。经授权、脱敏、人工审核后整理消息角色和目标回复，按工单拆分数据。检查分词、结束符与损失掩码。先跑极小样本验证训练链路，再正式训练。比较旧版、候选版和最终量化版的事实、风格、延迟及高风险错误。']
+],'微调工程手册')+tail(4)}
+function drawTrain(){let r=num('rnk'),a=num('alpha'),m=num('micro'),g=num('acc'),d=num('cards'),e=num('ep'),n=r*28*(val('target')==='all'?2:1)*(7168+4096),batch=m*g*d,steps=Math.ceil(1200/batch)*e;
+setO('micro',m);setO('acc',g);setO('ep',e);$('trainLive').innerHTML='<h3>可训练增量参数</h3><div class="metric">'+fmt(n)+'</div>'+line('约占基座参数', (100*n/7.61e9).toFixed(3)+'%')+line('普通 LoRA 的 α / r',fmt(a/r))+line('仅 BF16 适配器权重',fix(n*2/2**20)+' MiB')+'<div class="formula">每个投影增加 r × (输入维度 + 输出维度)。Q 的增量是 '+r+' × 7,168，V 的增量是 '+r+' × 4,096。</div><hr><h3>1,200 条训练样本</h3>'+line('有效批量',m+' × '+g+' × '+d+' = '+batch)+line('每轮更新',Math.ceil(1200/batch)+' 步')+line('总更新次数',steps+' 步')+'<div class="note">按每轮结束时更新最后不足一批的梯度估算。仅计算所选投影，未计偏置、梯度、优化器、激活或额外可训练层。</div>'}
+const finals=[
+['运维 · 早高峰','单人问答正常，8 路同时来时，P95 首字变成了 6 秒。监控显示请求排队 4.8 秒，生成后字间延迟正常。','你先排查哪里？',[
+['检查排队、在途序列、KV 占用和同时运行的批任务。','先定位等待发生在哪一层。按业务优先级拆开在线与离线工作，评估并发、显存和副本容量。'],
+['马上把 temperature 调低到零。','温度改变采样分布，不能消除队列。'],
+['直接加大 max-model-len。','上下文上限不会让排队消失，还可能使启动时所需的 KV 容量更高。']],0],
+['小林 · 试用回访','量化后平均吞吐提高了，但把“不可退款”写成“可以退款”。旧版在同一张工单上回答正确。','如何判断可以上线？',[
+['吞吐高，平均分也比以前高，直接上线。','高风险错误需要单独验收，总分掩盖了否定词反转。'],
+['把这个问题从评测集删掉。','应保留错例，补上允许退款与不允许退款的成对案例。'],
+['暂停推广，固定输入和版本对照，核对事实、模板、量化与护栏。','同样输入下分别比较原版、量化版、适配器组合和最终部署版。先查证据是否一致，再讨论量化损失。']],2],
+['陈工 · 发版评审','同一批 100 道题，要求 P95 首字 ≤ 2 秒、P95 字间 ≤ 80 毫秒、答对至少 95 道、重大错误为零。甲：1.4 秒、64 毫秒、97 道、1 个重大错误。乙：1.8 秒、73 毫秒、96 道、0 个重大错误。','选哪一版进入小范围试用？',[
+['甲，速度更快且总分更高。','甲有一项重大错误，违反了明确约定。'],
+['乙，在相同测试条件下满足四项要求，逐步放量并保留回退。','门槛是这个客户的教学设定。零个已观察错误也不能保证未来不会再出现问题，要盯真实业务。'],
+['两版混用，取两者的平均结果。','平均后看不到具体版本的错误，且甲没有满足高风险约束。']],1],
+['主管 · 交付日','验收已通过，你明天就要离开现场。谁能在下周安全地换模型并回滚？','选择完整的交接方案',[
+['交付版本清单、复现步骤、基准报告、告警、责任人和回滚演练记录。','让客户按手册独立恢复一次服务，再确认版本、输入模板、权限和关键回归题。把共性问题带回产品团队。'],
+['只给启动命令和一张成功截图。','缺少环境、权重版本、业务验证与回滚证据。'],
+['把所有线上原文搬到个人电脑，出了事再查。','遵守数据边界，诊断资料留在授权环境，按最小必要原则处理。']],0]];
+function finalPage(){return topBlock(5,'交付日，能不能上线？','处理四个现场问题。每个选择都要解释对客户的影响。以下数据均为教学场景。')+game(finals,state.finalQ,5,'上线决策')+
+'<section class="paper"><h2>读一张压测报告</h2><p>固定模型、显卡、并发和采样，仅改变批次预算。下面是模拟的两组结果。调整客户的等待容忍度，看看判断怎么变。</p>'+
+table(['方案','批次预算','P95 首字','P95 字间','输出吞吐'],[['A','2,048','2.4 秒','39 ms','920 Token/s'],['B','8,192','1.3 秒','82 ms','1,170 Token/s']])+
+'<div class="grid"><div>'+slider('ttft','首字目标 P95',1,4,.1,2)+slider('itl','字间目标 P95',30,130,1,70)+'</div><div id="slatip" class="live" aria-live="polite"></div></div><p class="sub">P95 是某个指标的第 95 百分位。分别满足两条 P95，不代表 95% 的请求同时满足两条。还应统计逐请求达标率、超时和失败数。</p></section>'+
+notebook([
+['怎么定压测矩阵？','先确认卡型、驱动、模型文件、模板、vLLM 版本以及是否存在其他 GPU 负载。按短问答、长阅读和混合请求分组，每组先预热，再按真实并发与到达速率逐步增加压力。固定输入输出长度分布。','记录请求成功率、排队耗时、P50/P95 首字、字间延迟、端到端耗时、每秒完成请求数、输入输出 Token、KV 占用和抢占。压测报告应写清是否含失败、超时和冷启动。'],
+['低成本还是高吞吐？怎么跟客户算账？','假设每小时计算、存储与服务成本合计 18 元，完成 600 份草稿，只有 450 份通过验收。每份可用草稿分摊 0.04 元。若只按生成份数算会得到 0.03 元。需要另算人工修改、值守和日常维护。','小业务量下，内网闲置硬件也有机会成本。数据不能出网时优先满足约束，再在允许的方案之间比较。'],
+['现场出故障时怎么说？','先报影响范围、出现时间、当前能保留的功能和下次更新时间。暂停有风险的自动操作，保留查单与人工处理。恢复后对照版本变化、服务日志、队列和 GPU 统计做复盘，再补一条回归用例。'],
+['怎样向客户汇报这次演练？','“按这次单卡推演，我们能估算不同精度和上下文长度的显存成本。上线前还需要用目标 GPU 和实际负载做验证，核对首字延迟、关键错误与回退能力。”']
+],'交付与面试笔记')+tail(5)}
+function drawSLA(){let t=num('ttft'),v=num('itl');setO('ttft',t.toFixed(1)+' 秒');setO('itl',v+' ms');let a=t>=2.4&&v>=39,b=t>=1.3&&v>=82;$('slatip').innerHTML='<h3>'+(a&&b?'两版都达标':a?'A 达标':b?'B 达标':'两版均未达标')+'</h3>'+line('方案 A',a?'通过':[t<2.4?'首字慢':'',v<39?'字间慢':''].filter(Boolean).join('、'))+line('方案 B',b?'通过':[t<1.3?'首字慢':'',v<82?'字间慢':''].filter(Boolean).join('、'))+'<div class="note">'+(a&&b?'再比较吞吐、单位成本和质量。':!a&&!b?'保留原目标，测试中间预算、降低排队或增加资源。不要为了过关改验收条件。':'还要比较答案质量和高风险案例。')+'</div>'}
+const lex=[
+['FDE','Forward Deployed Engineer。走到客户业务一线，负责需求澄清、工程实现、部署验收与交接，也把重复需求反馈给产品团队。'],
+['Token / 分词器','模型读取和生成文本的单位。分词方式由模型对应的 tokenizer 决定。汉字数、字符数和 Token 数不能直接等同。'],
+['参数量 B','B 代表十亿。模型参数量乘每个参数的字节数，只给出理想权重大小。'],
+['GiB 和 GB','1 GiB 是 1,073,741,824 字节。1 GB 是 1,000,000,000 字节，1 GiB 约为 1.074 GB。'],
+['推理 / Inference','使用现有模型权重产生回答。微调会更新可训练参数，两者对显存的需求不同。'],
+['vLLM','服务大语言模型的推理引擎，支持调度请求、管理 KV 缓存和提供接口。'],
+['KV Cache','保存已处理 Token 在注意力层的 Key、Value。长度和同时驻留的序列会影响占用。'],
+['GQA','分组查询注意力。多个查询头共享一组 KV 头，计算缓存时使用 KV 头数。'],
+['PagedAttention','按块管理注意力缓存，减少预留和碎片浪费。常与连续批处理配合。'],
+['Prefill / 预填充','处理输入提示，建立用于后续生成的 KV。长输入往往增加首字等待。'],
+['Decode / 解码','利用已处理上下文继续生成。通常关注字间延迟与每秒输出的 Token。'],
+['TTFT / 首字延迟','从约定起点到收到第一个有效输出 Token。要写清是否包含网关、网络和排队。'],
+['ITL 与 TPOT','ITL 是相邻输出 Token 的时间间隔。TPOT 常按单条请求首字之后的耗时除以其余输出 Token 数。平均值与间隔分布不能混用。'],
+['P95','把一次次观测值从小到大排，约 95% 的观测不超过该值。要说明样本、超时和统计口径。'],
+['吞吐量','单位时间处理请求或生成 Token 的数量。总吞吐高，不代表每个用户等待都更短。'],
+['OOM / 显存不足','运行所需的内存超出可用容量。区分加载、图捕获、处理长输入、并发生成和训练阶段。'],
+['FP16 / BF16','两个 16 位浮点格式，前者小数位更多，后者指数范围更宽。'],
+['量化 / Quantization','把数值映射到更少的可表示取值。通常能省存储，可能带来舍入或裁剪误差。'],
+['FP8 与 INT8','前者有指数，后者是整数编码。使用它们时都需要考虑数值范围与缩放策略。'],
+['AWQ 与 GPTQ','两类用于模型权重低比特量化的方法。要核对校准数据、模型格式、GPU 和推理后端。'],
+['TP / PP / DP','张量并行切分层内计算，流水线并行切分层，数据并行让不同副本处理不同数据。'],
+['SFT','Supervised Fine-Tuning。通过示范样本学习在指定输入下生成目标回答。'],
+['LoRA','在选定的权重旁学习低秩更新。秩 r 越大，一般要训练的参数就越多。'],
+['QLoRA / NF4','在低位冻结基座上训练适配器。NF4 是常用的非均匀四位表示，与均匀整数刻度不同。'],
+['Epoch / Step','一个 epoch 通常表示完整经过一轮训练数据。一次优化器 step 可以累积多个微批梯度。'],
+['Loss / 过拟合','损失度量训练目标上的误差。只记住训练样本、没学会泛化时，训练损失可能下降而验证表现变差。'],
+['RAG','生成前按权限检索外部证据。常用于可追溯的政策、文档等知识。实时订单优先通过业务接口查询。'],
+['采样参数','temperature 调整分布尖锐程度，top_p 控制候选累积概率范围，max_tokens 控制生成上限。后者与服务端总上下文上限同时生效。'],
+['灰度与回滚','小范围启用候选版本，监控业务与系统变化。异常时恢复已验证的旧组合，单独核对外部动作。']
+];
+const refs=[
+['岗位职责 · OpenAI FDE 招聘案例','https://openai.com/careers/forward-deployed-engineer-%28fde%29-seattle-seattle/'],
+['容量公式 · Qwen2.5-7B-Instruct 模型卡','https://huggingface.co/Qwen/Qwen2.5-7B-Instruct'],
+['层数与 KV 头数 · 模型配置','https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json'],
+['vLLM 入门和本地服务','https://docs.vllm.ai/en/stable/getting_started/quickstart/'],
+['vLLM 引擎参数','https://docs.vllm.ai/en/stable/configuration/engine_args/'],
+['vLLM 启动命令','https://docs.vllm.ai/en/stable/cli/serve/'],
+['vLLM 调度和性能优化','https://docs.vllm.ai/en/stable/configuration/optimization/'],
+['vLLM 前缀缓存','https://docs.vllm.ai/en/stable/features/automatic_prefix_caching/'],
+['vLLM 量化 KV 缓存','https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/'],
+['vLLM 在线压测','https://docs.vllm.ai/en/stable/cli/bench/serve/'],
+['NVIDIA · FP8 与缩放','https://docs.nvidia.com/deeplearning/transformer-engine-releases/release-2.16/user-guide/features/low_precision_training/fp8_current_scaling/fp8_current_scaling.html'],
+['Hugging Face · SFT 训练与损失计算','https://huggingface.co/docs/trl/en/sft_trainer'],
+['Hugging Face · LoRA 参数','https://huggingface.co/docs/peft/en/developer_guides/lora'],
+['Hugging Face · bitsandbytes 与 NF4','https://huggingface.co/docs/transformers/en/quantization/bitsandbytes'],
+['QLoRA 原始论文','https://arxiv.org/abs/2305.14314']
+];
+const flash=[
+['刚到客户现场，先问哪五件事？','实际流程与痛点、权限与数据范围、硬件与环境、峰值负载和验收标准。最后确认谁对结果签字、谁负责运行。'],
+['7.61B 模型用 BF16，权重多大？','7.61 × 10⁹ × 2 字节，约 15.22 GB 或 14.17 GiB。还要为 KV 缓存和运行开销留空间。'],
+['为什么把并发翻倍可能爆显存？','相同长度下，标准注意力每条序列都要保留 KV。无共享时总需求约随驻留序列数线性增长，也可能先表现为排队或抢占。'],
+['max-model-len 与 max-num-batched-tokens 有什么区别？','前者管一条请求的总长度，后者管一轮调度能处理多少 Token。分块预填充允许长输入分多轮处理。'],
+['为什么调高 max-num-seqs 不一定提高吞吐？','它只放宽调度上限。显存、带宽、计算资源不够时，可能增加排队抖动、抢占或延迟。'],
+['FP16 和 BF16 谁更省显存？','同为 16 位，理想存储一样。BF16 指数位更多，FP16 在正常范围内通常有更细的相对精度。'],
+['4 位权重会让所有显存都缩到四分之一吗？','只对原来 16 位且能完全量化的权重有这一理论比例。还有比例因子、未量化层、KV 和激活。'],
+['选 RAG 还是微调？','更新频繁且需要出处的事实，优先检索或业务工具。稳定表达和行为经过提示优化仍有差距，才评估 SFT。'],
+['LoRA 的秩从 8 改成 16 有什么影响？','目标层相同，适配器参数量翻倍。普通 LoRA 若 α 不变，α/r 减半。效果是否提升要看独立验证。'],
+['模型训练损失下降，为什么不直接发布？','可能过拟合、测试泄漏或能力退化。要核对独立评测、长输入、高风险反例、实际部署速度和回滚。'],
+['压测结果只写了每秒 900 Token，缺什么？','缺模型版本、硬件、并发及流量分布、输入输出长度、冷暖状态、TTFT、ITL、成功率和吞吐口径。'],
+['回答质量出问题，你怎么写故障单？','记录脱敏案例、事实快照、实际送入的证据、模型和模板版本、复现条件、影响范围与回滚方案。修复后补正反回归题。']
+];
+const deliverySteps=[
+['盘点环境','先确认客户的“本地”指哪一台机器','登记 GPU 型号和张数、显存余量、驱动、CPU、磁盘、操作系统、能否联网、谁负责升级。确认支持的计算精度、模型许可和网络边界。','一张 24 GiB 显卡不一定支持实验中选的所有低位内核。先核对架构和软件支持，再选择模型。','资源清单、脱敏工单、并发与质量目标。'],
+['准备权重','搭建可复现的运行环境','以 Linux + NVIDIA 单卡为练习条件。选稳定兼容的 vLLM、PyTorch 与驱动组合，固定环境或镜像版本。按许可准备权重、配置、tokenizer 和聊天模板，核对文件哈希。','不能出网的服务器要提前在允许的环境准备好镜像和模型。先验证本地文件完整，不要在客户现场临时碰运气下载。','可追踪的版本组合、离线文件清单和校验值。'],
+['拉起服务','用最小输入跑通推理','先选较短上下文和低并发，在回环地址启动。第 3 关可生成 vllm serve 命令。查看启动日志，确认实际加载的权重、KV 块和模型长度。','访问 /health 只能检查服务健康。用 /v1/models 确认模型标识，再向 /v1/chat/completions 发送一条合成消息，核对模型名和完整回复。','启动日志、健康检查、中文或英文样例和失败恢复步骤。'],
+['接入应用','让后端掌握事实与权限','员工先通过 FastAPI 鉴权，按店铺找订单与适用政策。给模型传最少的脱敏上下文，读取回答后检查结构和承诺，再存为待审草稿。','请求时限要覆盖排队与生成。切换版本前验证模板和分词器。不要把内部模型端口直接向公网开放。','一条正常工单、一条跨店拒绝、一条模型不可用时的人工回退。'],
+['验收交接','让客户能自己恢复服务','按相同问题集比较模型、提示词和量化组合。压测后检查 GPU 峰值、排队、P95、可用稿比例和人工时间。小范围试用，保留已验证旧配置。','服务重启后再查健康和最小业务路径。检查未完成任务，避免重发邮件。让客户按手册走一次回退。','压测与质量报告、监控说明、回滚清单、责任人与签收记录。']
+];
+function rollout(){return '<section class="paper"><div class="between"><h2>走一遍现场部署</h2><span class="chip">5 个交付步骤</span></div><p>点选任一步，看看你到机房以后要做什么、怎么知道这步已经完成。</p><div id="stepsF" class="flex" style="margin:16px 0"></div><div id="deployContent"></div></section>'}
+function rollstep(i=0){let [label,h,danger,tip,finish]=deliverySteps[i];$('stepsF').innerHTML=deliverySteps.map((s,j)=>'<button class="btn '+(i===j?'':'outline')+'" aria-pressed="'+(i===j)+'" data-a="dstep'+j+'">'+(j+1)+' '+s[0]+'</button>').join('');
+$('deployContent').innerHTML='<h3>'+h+'</h3><p>'+danger+'</p><div class="formula">'+tip+'</div><div class="notice"><b>交付物</b>　'+finish+'</div>'}
+function tokenGame(){return '<section class="paper"><div class="between"><h2>一步步看调度器工作</h2><span class="chip">独立小实验</span></div><p>把调度预算缩小到每轮 12 个 Token。两位老用户正在生成回答，分别还要输出 3 个和 6 个 Token。新来的长工单有 32 个输入 Token，等着做预填充。</p><div class="flex" style="margin:15px 0">'+btn('推进一轮','pulse',false,'bolt')+btn('重开实验','restartPulse',true,'reset')+'</div><div id="pulses" aria-live="polite"></div></section>'}
+let pulseT=0;
+function pulseDraw(){
+let rows=[],left=32,a=3,b=6;
+for(let j=0;j<pulseT&&left>0;j++){
+let decode=Number(a>0)+Number(b>0),pre=Math.min(left,12-decode);left-=pre;a=Math.max(0,a-1);b=Math.max(0,b-1);
+rows.push('<div class="turns"><b>第 '+(j+1)+' 轮</b><div>'+Array.from({length:12},(_,x)=>'<i style="background:'+(x<decode?'#3154d9':x<decode+pre?'#0a9e8e':'#e1e6f2')+'"></i>').join('')+'</div><small>读 '+pre+' 个</small></div>')
+}
+$('pulses').innerHTML='<div class="legend"><span><i style="background:#3154d9"></i>解码</span><span><i style="background:#0a9e8e"></i>新输入</span><span><i style="background:#e1e6f2"></i>剩余预算</span></div>'+rows.join('')+'<div class="notice"><b>新工单还剩 '+left+' 个输入 Token。</b> '+(left===0?'预填充完成。第 4 轮第一位老用户已经结束，只消耗 1 个解码位置，剩余预算还能服务别的请求。':pulseT===3?'第一位老用户已结束。猜猜下一轮要给老用户几个位置？':'每位未完成的老用户本轮各取 1 个位置，余下位置处理新输入。')+'</div>';document.querySelector('[data-a=pulse]').disabled=!left
+}
+const masks=['系统 · 只允许核实后承诺补发。','员工 · 买家说两件风衣只收到一条腰带。','助手 · 请提供收到物品的照片，以便我们核对配件。'];
+let maskSet=new Set();
+function maskLab(){return '<section class="paper"><div class="between"><h2>哪一段参与训练？</h2><span class="chip">助手回复损失</span></div><p>假设本轮只希望模型学习客服怎么回答。点选需要计算损失的消息，其他部分仍作为上下文。</p><div class="opts" id="maskOptions"></div><div id="maskMessage" class="notice" role="status"></div><hr>'+slider('prob','模型给目标 Token 的概率',1,99,1,20,'其他条件固定，观察这一个目标位置的负对数似然。')+'<div id="lossVal" class="formula"></div></section>'}
+function drawLoss(){
+$('maskOptions').innerHTML=masks.map((x,i)=>'<button aria-pressed="'+maskSet.has(i)+'" class="opt '+(maskSet.has(i)?'picked':'')+'" data-a="mask'+i+'"><span>'+(maskSet.has(i)?ic('check'):String(i+1))+'</span><span>'+x+'</span></button>').join('');
+$('maskMessage').textContent=maskSet.size===0?'选中要学的答案。若整条样本都被遮掉，就没有可学习的目标。':maskSet.size===1&&maskSet.has(2)?'正确。保留前两段作为条件，让助手回复中的目标 Token 贡献损失。真实训练时要检查分词后的掩码和结束符。':'这是仅训练助手回复的任务。系统要求与员工问题会输入模型，但不需要模型在这些位置复述它们。';
+let p=num('prob')/100;setO('prob',num('prob')+'%');$('lossVal').innerHTML='单个目标的损失 = −ln('+p.toFixed(2)+') ≈ <b>'+(-Math.log(p)).toFixed(3)+'</b>。概率越接近 1，这一项损失越小。实际训练通常还会汇总许多有效目标位置。'}
+function quickParam(){return '<section class="paper"><h2>推理和训练别调混</h2>'+table(['参数','先想清的问题','调整时留意'],[
+['temperature','要稳定提取，还是要多样表达？','越低通常越集中。查单和字段提取先用低随机性，不能用它保证事实正确。'],
+['top_p','采样保留多少概率质量？','越低通常排除更多低概率候选。先固定温度，单独对比变化。'],
+['max_tokens','这一次最多允许生成多少？','值太小可能截断结构。它与输入一起受总上下文限制。'],
+['--max-num-seqs','每步允许处理几条序列？','比较吞吐和尾部延迟，检查是否有足够 KV 空间。'],
+['--max-num-batched-tokens','一次调度处理多少 Token？','在长短混合流量下平衡新请求与现有解码。'],
+['learning_rate','微调每一步的更新幅度？','属于训练阶段。不会通过修改 vLLM 推理参数改变权重。']])+'</section>'}
+function appendExtra(){
+let q=document.querySelector('#page .notebook'),i=state.level;
+if(i===1){q.insertAdjacentHTML('beforebegin',rollout());rollstep()}
+if(i===2){pulseT=0;q.insertAdjacentHTML('beforebegin',tokenGame()+quickParam());pulseDraw()}
+if(i===4){maskSet=new Set();q.insertAdjacentHTML('beforebegin',maskLab());drawLoss()}
+}
+let flip=false,fi=0,deck=[],levelState=['mission',null,null,null,'trainQ','finalQ'],sets=[op0,null,null,null,trainChoices,finals],qtitles=['第一次客户会','','','','训练样本分拣','上线决策'];
+function popup(title,content,search=false){
+let d=$('modal');d.innerHTML='<div class="modalTop"><div class="between"><h2 id="modalTitle">'+title+'</h2><button class="tool" data-a="close" aria-label="关闭">'+ic('x')+'</button></div>'+(search?'<input class="search" placeholder="例如 KV、精度、LoRA、首字…" aria-label="搜索术语" id="findterm">':'')+'</div><div class="modalBody">'+content+'</div>';
+if(!d.open)d.showModal();d.scrollTop=0;if(search)$('findterm').focus()
+}
+function dict(s=''){let matches=lex.filter(e=>e.join(' ').toLowerCase().includes(s.trim().toLowerCase()));$('terms').innerHTML=matches.map(([t,p])=>'<div class="dictItem"><b>'+t+'</b><p>'+p+'</p></div>').join('')||'<p>没有匹配的词条。换成简短的中文或英文再试。</p>'}
+function role(){popup('FDE 的一天','<p><b>Forward Deployed Engineer</b> 通常和客户一起明确问题、集成系统、部署模型、验证效果，再把共性需求反馈给产品研发。</p><ol class="steps">'+[
+['09:30 · 找客服主管看五张工单','把“希望回复更快”变成“减少重复查单时间，不能无依据承诺退款”。画出当前流程，确定验收人。'],
+['11:00 · 和 IT 一起看现场','确认网络边界、可用 GPU、身份认证、数据归属和部署许可。在云端还是内网推理，要按实际限制取舍。'],
+['14:00 · 写出能跑的最小方案','接一条只读查询和拟稿接口，基于小样本评估显存与延迟。控制工具权限、脱敏、审计和失败兜底。'],
+['16:30 · 和用户共同验收','准备正常、缺证、跨店和服务失败的例子。记录严重错误、P95 与人工改稿，讨论是否小范围试用。'],
+['17:30 · 交接和反馈','留下架构图、部署清单、压测报告、回滚手册和负责人。把可复用的改进反馈给产品团队。']
+].map(([t,s])=>'<li><div><strong>'+t+'</strong><br>'+s+'</div></li>').join('')+'</ol><div class="notice">不同公司的 FDE 可能偏客户工程、解决方案、应用开发或基础设施。求职时问清驻场出差、是否承担运维、写代码比例、首个交付目标与长期维护边界。</div>'.trim())}
+function showFlash(){let [q,a]=flash[deck[fi]];popup('面试闪卡 · '+(fi+1)+' / '+deck.length,'<p class="sub">先口述 30 秒，再点卡片翻面核对。</p><button class="cardFace '+(flip?'back':'')+'" data-a="flip"><span class="chip">'+(flip?'参考回答':'面试官问')+'</span><b>'+(flip?a:q)+'</b><small>点击翻面</small></button><div class="action">'+btn('上一张','prevcard',true,'left')+'<button class="link" data-a="shuffle">重新洗牌</button>'+btn('下一张','nextcard')+'</div>');$('modal').querySelector('.cardFace').focus()}
+const refsPage=()=>popup('资料与计算口径','<p>所有练习都能离线运行。打开以下资料需要联网。vLLM 参数与兼容性会随版本变化，请以安装版本的帮助信息和对应版本文档为准。</p><div class="notice">统一按单张卡的 GiB 算容量。7B 采用公开的 Qwen2.5 配置。14B 和 32B 是给定层数与 KV 头数的教学假设。显存、调度、量化和训练步数都在浏览器内计算。压测表是练习数据。</div>'+refs.map(([t,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+t+' '+ic('link')+'</a>').join(''));
+function reportText(){
+let lines=['FDE 现场实验室 · 我的交付笔记','内网客服拟稿试点 / 教学练习','学习进度 '+xp()/100+' / 6 · '+xp()+' XP','以下数据是浏览器估算和练习记录，不能替代真实客户验收。',''];
+chapters.forEach(([_,t],i)=>{lines.push((i+1)+'. '+t+'  '+(progress['win'+i]?'已通关':'待挑战'),progress['memo'+i]||['确认客户目标、权限和数据边界，先上线人工审核的拟稿流程。','拆开计算权重、KV 和运行峰值。','在相同负载下比较 TTFT、ITL、吞吐、失败和排队。','用原版与量化版比较同一批真实业务问题。','准备脱敏、独立切分的正反样本并保留基线。','逐项检查风险、性能和交接，再决定是否灰度。'][i],'')});
+let opt=progress.params4;if(opt&&opt.rnk){lines.push('最后一次 LoRA 参数练习','投影 '+(opt.target==='qv'?'Q/V':'Q/K/V/O')+'，秩 '+opt.rnk+'，α '+opt.alpha+'，每卡微批 '+opt.micro+'，梯度累积 '+opt.acc+'，数据并行副本 '+opt.cards+'，共 '+opt.ep+' 轮。','')}
+return lines.concat(['实际交付前仍需核实','□ GPU 型号、驱动、模型许可、权重与分词器版本','□ 业务目标、网络范围、脱敏策略与审批权限','□ 单人、峰值及长短混合请求的真实压测记录','□ 原版与候选版的质量、成本及故障演练','□ 值班负责人、可回滚版本与客户签收记录']).join('\n')}
+function report(){popup('交付笔记','<div class="notice">'+(xp()===600?'六关完成。你已经走完一次从客户需求到上线交接的桌面推演。':'通关后会记录你当时选择的方案。随时都可以返回某关再试一次。')+'</div><div style="white-space:pre-wrap;margin:17px 0;font-size:14px" id="notetxt"></div><div class="action">'+btn('保存为文本','download',false,'save')+btn('看学习记录','record',true,'flag')+'</div>');$('notetxt').textContent=reportText()}
+function record(){popup('我的学习记录','<div class="metric">'+xp()+' / 600 XP</div><p>每关完成一次获得 100 XP。可以自由切换章节，重复挑战不重复计分。</p>'+chapters.map(([icn,name,sub],i)=>'<button class="navItem" data-a="go'+i+'">'+ic(icn)+name+'<span class="num '+(progress['win'+i]?'done':'')+'">'+(progress['win'+i]?'已通关':'继续练习')+'</span></button>').join('')+'<div class="action">'+btn('交付笔记','report')+'<button class="link" data-a="reset">清除本机学习进度</button></div><p class="sub">'+(saved?'进度保存在当前浏览器。更换浏览器或移动文件后，进度可能不会同步。':'浏览器没有开放本地存储，本次进度仅在当前窗口有效。')+'</p>')}
+function actives(){return [...document.querySelectorAll('#page input,#page select')].filter(i=>i.id)}
+function keep(){let p={};for(let k of actives())p[k.id]=k.type==='checkbox'?k.checked:k.value;progress['params'+state.level]=p;save()}
+function restore(){let v=progress['params'+state.level]||{};for(let k of actives()){if(v[k.id]===undefined) continue;if(k.type==='checkbox')k.checked=v[k.id];else if(k.tagName==='SELECT'&&![...k.options].some(o=>o.value===v[k.id]))continue;else k.value=v[k.id]}}
+function live(){let i=state.level;if(i===1)drawMem();if(i===2)drawV();if(i===3){drawFP();drawQuant()}if(i===4)drawTrain();if(i===5)drawSLA()}
+function show(level,resetScroll=true){
+if($('modal').open)$('modal').close();state.level=level;progress.last=level;save();let k=levelState[level];
+if(k)state[k]=Math.max(0,Math.min(sets[level].length-1,progress['q'+level]||0));
+nav();$('page').innerHTML=[intro,memory,engine,quant,train,finalPage][level]();
+appendExtra();restore();live();if(level===4)drawLoss();
+if(k&&progress['win'+level]&&progress['q'+level]===sets[level].length)completeBox(level);
+if(resetScroll)window.scrollTo({top:0,behavior:'instant'})
+}
+function completeBox(i){
+let lab=i===0?'需求已确认':i===4?'训练样本分拣完成':'交付评审完成',txt=i===0?'客户同意先做内网拟稿试点。下一步，算一算这张卡能装下多少内容。':i===4?'下面可以调整 LoRA 秩与批量，估算训练规模。':'别忘了检查压测报告，整理交付笔记。';
+$('qbox').innerHTML='<div class="between"><h2 class="positive">'+ic('check')+' '+lab+'</h2><span class="chip xpTip">已获得 100 XP</span></div><p>'+txt+'</p><div class="action"><button class="link" data-a="again">重玩本关问答</button>'+btn(i===0?'进入显存实验':i===4?'试算 LoRA 参数':'打开交付笔记',i===0?'go1':i===4?'calc':'report')+'</div>';
+if(xp()===600)$('qbox').insertAdjacentHTML('beforeend','<div class="notice good">六关已全部完成！可以导出自己的交付笔记，或用面试闪卡做一次复盘。</div>')
+}
+function answer(which){
+let i=state.level,idx=state[levelState[i]],q=sets[i][idx],ok=which===q[4],choices=[...document.querySelectorAll('#qbox .opt')];
+choices.forEach((c,j)=>{c.classList.remove('good','bad');c.setAttribute('aria-pressed',which===j?'true':'false')});
+choices[which].classList.add(ok?'good':'bad');let feedback=$('feedback');feedback.className='feedback '+(ok?'good':'bad');feedback.innerHTML='<b>'+(ok?'判断正确':'换个角度再想想')+'</b>'+q[3][which][1];
+if(ok){choices.forEach(c=>{c.disabled=true;c.style.opacity=1});let last=idx+1===sets[i].length;
+progress['q'+i]=idx+1;
+if(last){
+if(i===0)progress.memo0='两周内交付只读查单与人工确认的拟稿试点，确认业务负载、授权、数据出口与验收人。';
+if(i===4)progress.memo4='选择经审核补证示范，按工单和近重复组切分，动态事实由服务读取。训练参数参见计算器。';
+if(i===5)progress.memo5='优先定位排队与高风险语义退化，选择示例乙方案进行小范围试用。交付版本、基准、告警与回滚记录。';
+win(i)}
+save();$('after').innerHTML='<span class="answer">'+ic('check')+(last?'本关通过':'本题完成')+'</span>'+btn(last?'查看关卡小结':'下一题','nextQ');
+}else{$('after').innerHTML='<small>可以直接改选，答错不扣分。</small>'}
+if(feedback.getBoundingClientRect().bottom>innerHeight-70)$('after').scrollIntoView({block:'end',behavior:'smooth'})
+}
+function verify(hintOnly=false){let i=state.level,msg='',ok=false,memo='';
+if(i===1){let {m,p,l,s,b,g,a,o,w,kv,rem}=memData();
+ok=m===chipsets[0]&&g===24&&a===.9&&o===3&&s===8&&l>=8192&&rem>=2;
+msg='先把长度调到 8,192。试试 8 位权重，或改用 FP8 KV。注意硬件兼容和额外开销。';
+memo=m.name+'，'+g+' GiB 单卡，权重 '+p+' 位，KV '+(b*8)+' 位。'+s+' 路 × '+fmt(l)+' Token，权重约 '+Gi(w)+'，KV 约 '+Gi(kv)+'，运行预留 '+o+' GiB，预算内余量 '+Gi(rem)+'。低位组合需校准并复测。'}
+if(i===2){let {L,N,B,U,I,O,A,H,P,R,used,free,blocked}=ve();ok=!blocked&&I===6144&&O===512&&!A&&B===2048&&N>=9;msg='给 8 条活跃请求以外再留 1 个位置。6,144 ÷ 4 + 8 = 1,544，找不小于它的最小预算选项。';memo='单独的 BF16 调度实验。上下文 '+fmt(L)+'，每轮最多 '+N+' 条序列，预算 '+fmt(B)+' Token，显存比例 '+U+'，不计前缀命中。长输入预计 '+R+' 轮读完，仍需实测延迟。'}
+if(i===3){let {bits,cap,worst,mae,trunc}=quantData();ok=bits===4&&trunc===0&&worst<=.3000001;msg='从最大绝对原值 5.6 出发，选 ±5.6 的上限，观察其他数被舍入到哪个刻度。';memo='6 个示例权重，INT4 对称量化，上限 ±'+cap+'，平均绝对误差 '+mae.toFixed(4)+'，最大绝对误差 '+worst.toFixed(4)+'。仍需独立验证业务效果。'}
+let el=$('hint');el.className='hint';if(hintOnly){el.textContent=msg;return}
+if(ok){progress['memo'+i]=memo;win(i);save();el.innerHTML='<div class="positive">方案满足本关条件，已记录到交付笔记。'+(xp()===600?' 六关全部通过！':'')+'</div><div style="margin-top:10px">'+btn(xp()===600?'查看交付笔记':'进入下一关',xp()===600?'report':'go'+(i+1))+'</div>'}
+else{el.classList.add('negative');el.textContent=i===1?'检查指定的卡、模型、预算、开销、8 路与每路长度，再看余量是否达到 2 GiB。':i===2?'检查同轮位置、输入和输出、前缀开关、批次预算与显存。要选刚好够用的最小一档。':'要同时满足 INT4、零裁剪、最大误差不超过 0.30。看表格的最后一列。'}
+}
+function handle(a){
+let i=state.level,k=levelState[i];if(a.startsWith('dstep')){rollstep(+a.slice(-1));return}
+if(a==='pulse'||a==='restartPulse'){pulseT=a==='pulse'?Math.min(4,pulseT+1):0;pulseDraw();return}
+if(a.startsWith('mask')){let n=+a.slice(-1);if(maskSet.has(n))maskSet.delete(n);else maskSet.add(n);drawLoss();return}
+if(/^go[0-5]$/.test(a)){show(+a.slice(-1));return}
+if(/^answer/.test(a)){answer(+a.slice(-1));return}
+if(/^fp\d/.test(a)){state.fp=+a.slice(-1);progress.fp=state.fp;save();drawFP();return}
+if(a.startsWith('sample')){$('floatN').value=a.slice(6);keep();drawFP();return}
+if(a==='nextQ'||a==='again'){
+if(a==='again'){progress['q'+i]=0;save()}
+if(progress['q'+i]===sets[i].length)completeBox(i);else{state[k]=progress['q'+i];$('qbox').outerHTML=game(sets[i],state[k],i,qtitles[i])}
+$('qbox').scrollIntoView({block:'nearest'});return}
+if(a==='calc'){$('trainLive').closest('section').scrollIntoView({block:'start'});return}
+if(a==='verify'||a==='hint'){verify(a==='hint');return}
+if(a==='copy'){
+let code=$('cmd').textContent;
+function select(){let r=document.createRange();r.selectNodeContents($('cmd'));let s=getSelection();s.removeAllRanges();s.addRange(r);$('copymsg').textContent='已选中命令，可按 Ctrl + C 或使用系统复制。'}
+if(navigator.clipboard?.writeText)navigator.clipboard.writeText(code).then(()=>toast('启动命令已复制')).catch(select);else select();return}
+if(a==='role')role();
+if(a==='refs')refsPage();
+if(a==='dict'){popup('随查术语 · '+lex.length+' 条','<div id="terms"></div>',true);dict()}
+if(a==='record')record();
+if(a==='report')report();
+if(a==='flash'||a==='shuffle'){deck=flash.map((_,j)=>j);if(a==='shuffle')for(let j=deck.length-1;j>0;j--){let n=Math.floor(Math.random()*(j+1));[deck[j],deck[n]]=[deck[n],deck[j]]}fi=0;flip=false;showFlash()}
+if(a==='flip'){flip=!flip;showFlash()}
+if(a==='nextcard'||a==='prevcard'){fi=(fi+deck.length+(a==='nextcard'?1:-1))%deck.length;flip=false;showFlash()}
+if(a==='close')$('modal').close();
+if(a==='download'){let file=new Blob(['\ufeff',reportText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='FDE-交付笔记.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+if(a==='reset')popup('重新开始？','<p>会清除这个浏览器里本实验室的进度、积分和旋钮设置。已经下载的交付笔记不受影响。</p><div class="action">'+btn('取消','record',true,'')+btn('清除并重新开始','resetAll',false,'reset')+'</div>');
+if(a==='resetAll'){progress={};state.fp=1;save();show(0)}
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)handle(b.dataset.a)});
+document.addEventListener('input',e=>{if(e.target.id==='findterm'){dict(e.target.value);return}if(!e.target.closest('#page'))return;if(e.target.id==='prob')drawLoss();else live();keep();if($('hint'))$('hint').textContent=''});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('modal').open&& !e.target.matches('input,select')){e.preventDefault();handle('dict')}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}});
+if(Number.isInteger(progress.fp)&&formats[progress.fp])state.fp=progress.fp;
+show(Number.isInteger(progress.last)&&chapters[progress.last]?progress.last:0,false);
+</script></body></html>
