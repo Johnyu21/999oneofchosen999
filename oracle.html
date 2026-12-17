@@ -369,40 +369,39 @@
       }
 
       const wide = window.matchMedia("(min-width: 901px)");
-      const isLab = (article) => article.id === "fde-lab";
-
-      function labLink() {
-        return '<a class="lab-link" href="./fde-lab.html"><span class="lab-verb" style="font:inherit;color:inherit">进入实验室</span><span aria-hidden="true">↗</span></a>';
+      const labs = new Map([
+        ["ontology-lab", { file: "./ontology-lab.html", key: "ontology.study.local.1", features: ["连线建图", "推理练习"] }],
+        ["fde-lab", { file: "./fde-lab.html", key: "fde.study.local.1", features: ["浏览器内模拟", "无需显卡"] }]
+      ]);
+      const isLab = a => labs.has(a.id);
+      function labLink(a) {
+        return `<a class="lab-link" data-lab="${esc(a.id)}" href="${labs.get(a.id).file}"><span class="lab-verb" style="font:inherit;color:inherit">进入实验室</span><span aria-hidden="true">↗</span></a>`;
       }
-
       function syncProgress() {
-        let count = 0;
-        try {
-          const saved = JSON.parse(localStorage.getItem("fde.study.local.1") || "{}");
-          for (let i = 0; i < 6; i++) if (saved?.["win" + i] === true) count++;
-        } catch {}
-        document.querySelectorAll(".lab-progress").forEach(el => {
-          el.textContent = count ? "已完成 " + count + " / 6 关" : "六关互动";
-        });
-        document.querySelectorAll(".lab-verb").forEach(el => {
-          el.textContent = count === 6 ? "重访实验室" : count ? "继续实验" : "进入实验室";
-        });
+        for (const [id, lab] of labs) {
+          let count = 0;
+          try {
+            const saved = JSON.parse(localStorage.getItem(lab.key) || "{}");
+            for (let i = 0; i < 6; i++) if (saved?.["win" + i] === true) count++;
+          } catch {}
+          document.querySelectorAll(`.lab-link[data-lab="${id}"]`).forEach(link => {
+            const parent = link.closest(".lab-card, .lab-callout");
+            parent.querySelector(".lab-progress").textContent = count ? "已完成 " + count + " / 6 关" : "六关互动";
+            link.querySelector(".lab-verb").textContent = count === 6 ? "重访实验室" : count ? "继续实验" : "进入实验室";
+          });
+        }
       }
 
-      function labArticle(a, idx) {
-        return `
-          <article class="glass-panel dispatch-card interactive-card lab-card" data-topic="${esc(getTopic(a))}" data-idx="${idx}">
-            <div class="dispatch-top">
-              <span class="dispatch-num">TABLET ${romans[idx] || (idx+1)} // ${esc(getTopic(a))}</span>
-              <span>${esc(a.date)}</span>
-            </div>
-            <div class="lab-main">
-              <div>
-                <h3>${esc(a.title)}</h3>
-                <p>${esc(a.summary)}</p>
-                <div class="lab-route"><span class="lab-progress">六关互动</span><i></i>浏览器内模拟<i></i>无需显卡</div>
-              </div>
-              <svg viewBox="0 0 148 118" class="lab-engraving" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      function labDrawing(id) {
+        if (id === "ontology-lab") return `<svg class="lab-engraving" viewBox="0 0 148 118" fill="none" aria-hidden="true" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="#a68c59"><circle cx="74" cy="59" r="51" stroke-width=".85"/><circle cx="74" cy="59" r="46" stroke-dasharray="1 5.02" stroke-width="2.5"/><path d="M74 0v15m0 88v15M10 59h19m90 0h19M34 19l9 9m62 62 9 9m0-80-9 9M34 99l9-9"/>
+ <path d="m74 3 4 5-4 5-4-5zM19 59l4-4 4 4-4 4zm102 0 4-4 4 4-4 4z" fill="#fffae9"/>
+ </g>
+ <g stroke="#426981"><path d="m74 31-22 18 22 16 22-16Zm0 0v34m-22-16h44" stroke-dasharray="3 3"/><circle cx="52" cy="49" r="6" fill="#bedce6"/><circle cx="96" cy="49" r="6" fill="#bedce6"/><circle cx="74" cy="31" r="8" fill="#fff9e5" stroke="#a88a50"/><path d="m74 26 1 4 4 1-4 1-1 4-1-4-4-1 4-1z" stroke="#a88a50" fill="#a88a50"/>
+ <path d="M37 63q22-2 37 10 15-12 37-10v23q-20-1-37 8-17-9-37-8Z" fill="#b2cedd"/><path d="M41 58q20-2 33 11 13-13 33-11v24q-20 0-33 9-13-9-33-9Z" fill="#fbfcfa"/><path d="M74 69v22M46 64q14-1 23 7m-23-1q14-1 23 6m-23 0q12-1 23 5m33-17q-14-1-23 7m23-1q-14-1-23 6m23 0q-12-1-23 5" stroke-width="1"/></g>
+ <g fill="#ac8948"><path d="M119 23q0 6 6 7-6 1-6 7 0-6-6-7 6-1 6-7M23 79q0 5 5 6-5 1-5 6 0-5-5-6 5-1 5-6"/></g>
+</svg>`;
+        return `<svg viewBox="0 0 148 118" class="lab-engraving" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
                 <g stroke="#a68c59" stroke-width=".85">
                   <circle cx="74" cy="59" r="51"/><circle cx="74" cy="59" r="45" stroke-dasharray="1 5.43" stroke-width="2.6"/>
                   <path d="M74 0v14m0 90v14M8 59h20m92 0h20M33 18l10 10m62 62 10 10m0-82-10 10M43 90l-10 10"/>
@@ -421,13 +420,29 @@
                 </g>
                 <path d="M74 37q1 8 10 9-9 1-10 9-1-8-10-9 9-1 10-9Z" fill="#fff7dc"/>
                 <path d="M123 20q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M20 80q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6" fill="#a78b51"/>
-              </svg>
+              </svg>`;
+      }
+
+      function labArticle(a, idx) {
+        return `
+          <article class="glass-panel dispatch-card interactive-card lab-card" data-topic="${esc(getTopic(a))}" data-idx="${idx}">
+            <div class="dispatch-top">
+              <span class="dispatch-num">TABLET ${romans[idx] || (idx+1)} // ${esc(getTopic(a))}</span>
+              <span>${esc(a.date)}</span>
+            </div>
+            <div class="lab-main">
+              <div>
+                <h3>${esc(a.title)}</h3>
+                <p>${esc(a.summary)}</p>
+                <div class="lab-route"><span class="lab-progress">六关互动</span><i></i>${labs.get(a.id).features.map(esc).join("<i></i>")}</div>
+              </div>
+              ${labDrawing(a.id)}
             </div>
             <div class="dispatch-foot">
               <div>${(a.tags || []).map(t => `<span class="tag-chip">#${esc(t)}</span>`).join(" ")}</div>
               <div class="lab-actions">
                 <button type="button" class="lab-intro" aria-haspopup="dialog">阅读导言</button>
-                ${labLink()}
+                ${labLink(a)}
               </div>
             </div>
           </article>`;
@@ -515,7 +530,7 @@
         titleEl.textContent = a.title;
         bodyEl.innerHTML = formatBody(a.body);
         if (isLab(a)) {
-          bodyEl.insertAdjacentHTML("afterbegin", '<div class="lab-callout"><div class="lab-route"><span class="lab-progress"></span><i></i>进度保存在当前浏览器</div>' + labLink() + '</div>');
+          bodyEl.insertAdjacentHTML("afterbegin", '<div class="lab-callout"><div class="lab-route"><span class="lab-progress"></span><i></i>进度保存在当前浏览器</div>' + labLink(a) + '</div>');
           syncProgress();
         }
         sheetEl.scrollTop = 0;
@@ -527,7 +542,8 @@
 
       function closeArticle() {
         if (overlay.classList.contains("is-open") && bodyEl.querySelector(".lab-callout")) {
-          listEl.querySelector(".lab-intro")?.focus({preventScroll:true});
+          const id = bodyEl.querySelector(".lab-link").dataset.lab;
+          listEl.querySelector(`.lab-link[data-lab="${id}"]`)?.closest(".lab-card")?.querySelector(".lab-intro")?.focus({preventScroll:true});
           bodyEl.querySelector(".lab-callout").remove();
         }
         overlay.classList.remove("is-open");
