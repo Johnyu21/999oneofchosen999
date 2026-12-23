@@ -1,6 +1,21 @@
 {
   "projects": [
     {
+      "id": "ai-infra-console",
+      "kind": "Demo 项目",
+      "title": "AI Infra Console · Kubernetes 统一编排",
+      "status": "LIVE",
+      "desc": "在 GPU 集群沙箱中部署、扩缩容模型，编排智能体工作流，追踪待调度、节点排空与故障恢复。支持导出 Kubernetes Deployment 清单。",
+      "tags": [
+        "AI Infra",
+        "Kubernetes",
+        "GPU 调度",
+        "智能体"
+      ],
+      "url": "./ai-infra.html",
+      "linkLabel": "打开控制台 ↗"
+    },
+    {
       "id": "sanctuary-core",
       "kind": "开源项目",
       "title": "999one of chosen999 · 圣殿母体",
