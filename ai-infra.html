@@ -1,311 +1,462 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>AI Infra Console · Kubernetes 统一编排</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>AI Infra 实验室 · 铭文 | 999one of chosen999</title>
 <style>
-:root{color-scheme:dark;--bg:#10151e;--nav:#141a24;--pane:#171f2b;--pane2:#1c2634;--border:#2b3949;--ink:#edf5fb;--sub:#9cacc0;--faint:#7e93aa;--teal:#61efd0;--blue:#83adff;--purple:#bcacff;--yellow:#f7cd82;--rose:#ff9b98;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;font-size:14px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-width:320px}h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none}a{color:#96baff;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}button:disabled{opacity:.47;cursor:default}:is(button,a,input,select){-webkit-tap-highlight-color:transparent}button .ico{pointer-events:none}.ico{width:18px;height:18px;vertical-align:middle;flex:none}.app{min-height:100vh;display:grid;grid-template-columns:226px minmax(0,1fr)}aside{display:flex;flex-direction:column;background:var(--nav);border-right:1px solid var(--border);position:sticky;top:0;height:100dvh;padding:23px 15px;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-size:17px;letter-spacing:.02em;font-weight:750}.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid #448b83;border-radius:8px;color:var(--teal);background:#1a383b}.brand-mark .ico{width:21px;height:21px}.aside-title{margin:0 10px 9px;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.1em}.navbtn{display:flex;align-items:center;gap:11px;width:100%;padding:13px 10px;margin:3px 0;color:var(--sub);border-radius:7px;text-align:left}.navbtn:hover,.navbtn:focus-visible{background:#233042}.navbtn[aria-current]{color:var(--teal);background:#1b343a;font-weight:650}.navbtn[aria-current] .ico{stroke:var(--teal)}.aside-end{margin-top:auto;border-top:1px solid var(--border);padding:14px 10px 0}.aside-end a{display:flex;align-items:center;gap:8px;margin-bottom:12px}.aside-end small{color:var(--sub);line-height:1.7}.main{min-width:0}.top{height:66px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(17px,3.1vw,44px);gap:15px}.top .scope{font-size:13px;color:var(--sub)}.top .scope b{color:var(--ink);margin-left:8px}.right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;color:var(--sub);background:#243246;padding:5px 9px;border-radius:5px;font-size:12px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.ok{color:var(--teal);background:#1d383a}.warn{color:var(--yellow);background:#3b3229}.err{color:var(--rose);background:#3d2932}.flat{display:inline-flex;align-items:center;gap:6px;padding:7px;color:var(--sub)}.flat:hover{color:var(--ink);background:#263345;border-radius:5px}main{padding:26px clamp(17px,3.1vw,44px) 54px;max-width:1560px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:25px}.kicker{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--teal);margin-bottom:7px}h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.025em;font-weight:750}h2{font-size:17px}h3{font-size:15px}.desc{color:var(--sub);line-height:1.65;margin-top:7px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#10372e;font-weight:740;padding:9px 14px;min-height:39px;border-radius:6px;border:1px solid transparent;white-space:nowrap}.btn:hover{background:#adffe9}.btn.alt{background:#1a2330;color:var(--ink);border-color:#394a5d;font-weight:600}.btn.alt:hover{background:#2b3949}.btn.small{padding:5px 10px;min-height:31px;font-size:12px}.btn .ico{width:16px;height:16px}.sub{font-size:12px;color:var(--sub)}.mono{font-family:Consolas,"Segoe UI",monospace;font-variant-numeric:tabular-nums}.num{font:700 28px/1.25 Consolas,"Segoe UI",monospace;letter-spacing:-.055em}.metric small{font-size:14px;font-family:"Segoe UI",sans-serif;color:var(--sub);font-weight:500;letter-spacing:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.metric,.panel{min-width:0;background:var(--pane);border:1px solid var(--border);border-radius:9px}.metric{padding:15px 16px;min-height:106px;display:grid;gap:4px}.metric-head,.panel-head,.row{display:flex;justify-content:space-between;align-items:center;gap:11px}.metric-head .ico{color:var(--blue)}.panel-head{padding:17px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}.panel-body{padding:17px 16px}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:16px;margin-bottom:17px}.node-list{display:grid;gap:15px}.node-line{display:grid;grid-template-columns:minmax(126px,auto) 1fr 48px;gap:12px;align-items:center}.nodename{display:flex;gap:9px;align-items:center}.nodename .ico{color:#8aacbc}.slotgrid{display:flex;gap:5px}.slot{flex:1;min-width:0;height:24px;background:#263445;border:1px solid #35465a;border-radius:4px}.slot.used{background:#315e59;border-color:#438b7c}.slot.drained{background:#514032;border-color:#7b6249}.slot.held{background:#755f9c;border-color:#9e88c5}.legend{border-top:1px solid var(--border);margin-top:17px;padding-top:12px;display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:12px}.legend i{margin-right:3px}.history{display:grid;gap:13px}.event{display:grid;grid-template-columns:9px 1fr auto;align-items:start;gap:8px;font-size:13px}.event .dot{margin-top:6px}.event p{line-height:1.45;color:#cedbea;overflow-wrap:anywhere}.event time{color:var(--sub);font-size:11px}.event .tag{display:block;color:var(--sub);font-size:11px;margin-top:3px}.scroll{overflow:auto}.table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.table th,.table td{padding:12px 15px;border-bottom:1px solid var(--border);vertical-align:middle;white-space:nowrap}.table th{font-size:12px;color:var(--sub);font-weight:600;background:#1a2330}.table tr:last-child td{border:0}.table td:first-child b{display:block}.table .sub{margin-top:3px;display:block}.table td .right{gap:5px}.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filter :is(input,select),.form :is(input,select){background:#111a25;border:1px solid #3a4d62;border-radius:6px;padding:8px 10px;min-height:37px}.filter input{width:min(230px,100%)}.blank{padding:22px;color:var(--sub);line-height:1.7}.section-gap{margin-bottom:16px}.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.agentcard{padding:18px}.agentcard h2{margin:13px 0 5px}.agentcard p,.box p{line-height:1.65;color:var(--sub);margin-bottom:12px}.pipeline{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:11px 0 16px}.pipeline .ico{width:14px;color:var(--sub)}.pipeline span{padding:6px 8px;border:1px solid var(--border);border-radius:5px;background:#202b3a;font-size:12px}.form{display:grid;gap:13px}.form label{display:grid;gap:6px;color:#c7d6e6}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .sub{line-height:1.75}.form-error{background:#3c2c30;color:#ffb0a7;padding:9px 12px;border-radius:5px;line-height:1.6}.form-error:empty{display:none}dialog{width:min(550px,94vw);max-height:90dvh;border:1px solid #4a5e72;border-radius:12px;background:var(--pane);color:var(--ink);padding:0}dialog::backdrop{background:#080c14b8}dialog .panel-body{padding:18px}.manifest{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;background:#101820;border:1px solid var(--border);padding:13px;color:#b0f3db;max-height:48vh;overflow:auto}.toast{position:fixed;bottom:18px;right:20px;max-width:min(450px,94vw);background:#213e48;border:1px solid #479486;border-radius:7px;color:#defff4;padding:11px 16px;z-index:3;line-height:1.55}.toast[hidden]{display:none}.notes{color:var(--sub);font-size:12px;line-height:1.75;margin-top:16px}.timeline{display:grid;gap:3px}.timeline p{border-bottom:1px solid var(--border);padding:9px 0}.timeline b{color:var(--teal)}.badge{font-size:11px;color:var(--purple);background:#302c48;border-radius:4px;padding:4px 7px}.sidebar-toggle{display:none}
-@media(max-width:1050px){.app{grid-template-columns:181px minmax(0,1fr)}.agents{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:850px){.app{display:block}aside{height:auto;position:static;gap:9px;padding:13px 17px;border-right:0;border-bottom:1px solid var(--border)}aside nav{display:flex;overflow:auto;gap:5px}.navbtn{width:auto;min-width:max-content;padding:8px 9px}.aside-title,.aside-end{display:none}.top{height:auto;min-height:57px;padding-block:10px}.top .right{gap:5px}.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:490px){main{padding-top:20px}.top .scope{font-size:11px}.top .flat{padding:4px;font-size:11px}.top .pill{font-size:10px}.node-line{grid-template-columns:1fr 48px;gap:5px}.slotgrid{grid-row:2;grid-column:1/3}.agents,.form-grid{grid-template-columns:1fr}.metric{min-height:92px}.num{font-size:24px}}
-</style></head><body>
-<div class="app">
-<aside><div class="brand"><span class="brand-mark" id="brandicon"></span> AI Infra Console</div><div><div class="aside-title">编排工作台</div><nav id="nav" aria-label="控制台导航"></nav></div><div class="aside-end"><a href="./relics.html" id="back">返回造物志</a><small>浏览器模拟环境<br>工作区状态保存在本机</small></div></aside>
-<div class="main"><header class="top"><div class="scope">Kubernetes <b>infra-sandbox</b></div><div class="right"><span class="pill ok"><i class="dot"></i> 模拟集群</span><button class="flat" data-act="about">架构与资料</button><button class="flat" data-act="reset">重置演示</button></div></header><main id="main"></main></div>
-</div><dialog id="dialog" aria-labelledby="dialogTitle"></dialog><div class="toast" id="toast" role="status" hidden></div><script>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{--ink:#152746;--blue:#2f52d4;--text:#334969;--muted:#596c87;--line:#d7dfec;--sea:#087565;--gold:#ffce50;--pale:#edf3ff;margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.72 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;overflow-wrap:anywhere}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;transition:background .13s,box-shadow .13s,transform .13s}button:hover{color:#214ad1}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5277f8;outline-offset:3px}button:disabled{cursor:default;opacity:.55}a{color:#254bc5;text-underline-offset:4px}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.36;font-weight:750;letter-spacing:-.02em}h2{font-size:23px}h3{font-size:18px}h4{font-size:16px}p{color:var(--text)}b,strong{font-weight:700}small,.sub{font-size:13px;color:var(--muted)}svg.ico{height:20px;width:20px;vertical-align:middle;flex:none}.flex,.between,.brand,.navItem,.tool,.score,.action,.btn,.row,.icoBox{display:flex;align-items:center;gap:10px}.between{justify-content:space-between;flex-wrap:wrap}.flex{flex-wrap:wrap}.wrap{width:min(1280px,94%);margin:auto}.bar{height:76px;background:white;border-bottom:1px solid var(--line)}.bar .wrap{height:100%}.brand{font-size:21px;font-weight:850;letter-spacing:-.6px}.brand svg{width:41px;height:41px}.brand i{font-size:13px;font-style:normal;font-weight:500;padding-left:17px;margin-left:8px;color:var(--muted);border-left:1px solid var(--line);letter-spacing:0}.tool,.score{font-size:14px;font-weight:600;gap:7px;border-radius:10px;padding:9px 12px}.tool:hover{background:var(--pale)}.score{background:#fff4d8;color:#814616;margin-left:6px;font-variant-numeric:tabular-nums}.score svg{width:21px;height:21px}.layout{display:grid;grid-template-columns:233px minmax(0,1fr);gap:36px;padding:32px 0 65px}aside{align-self:start;position:sticky;top:20px}.progress{padding:6px 12px 20px}.progress b{font-size:16px}.progress .count{font-weight:700;color:var(--blue);font-size:14px}.track{height:8px;background:#dde5f1;border-radius:12px;overflow:hidden;margin-top:12px}.track i{display:block;height:100%;background:var(--blue);transition:width .25s;border-radius:12px}.navItem{width:100%;padding:14px 12px;gap:12px;border:1px solid transparent;text-align:left;border-radius:13px;margin:3px 0;font-weight:650}.navItem:not(.here):hover{background:#eaf0f9}.navItem.here{background:#e5ecff;color:#224ecb;border-color:#c1d3ff}.navItem small{display:block;font-weight:450;line-height:1.6;font-size:12px}.navItem.here small{color:#3d5fbc}.navItem .num{margin-left:auto;font-size:12px;color:#697d99}.num.done{color:#087565}.navItem.here .num{color:var(--blue)}.navItem .ico{width:22px;height:22px}.navItem .num .ico{width:17px;height:17px}.railbottom{border-top:1px solid var(--line);padding:18px 4px 0;margin:19px 5px}.railbottom .tool{width:100%;justify-content:flex-start;margin:3px 0}.railbottom small{display:block;margin:10px 11px 0}.hero{border:1px solid #c4d5f6;background:#e6eeff;border-radius:23px;position:relative;overflow:hidden;display:flex;align-items:center;isolation:isolate;min-height:287px}.hero:before{content:'';position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#86a6f225 1px,transparent 1px),linear-gradient(90deg,#86a6f225 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent,#000 75%)}.hero .intro{width:58%;padding:32px 0 34px 36px}.hero h1{font-size:clamp(27px,2.5vw,38px);letter-spacing:-1.35px;line-height:1.25;margin:15px 0 14px}.hero p{font-size:15px;line-height:1.85;max-width:490px}.hero .art{position:absolute;right:.5%;width:43%;height:98%;top:1%;z-index:-1}.tag,.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1.5;font-weight:700;border-radius:8px;padding:5px 9px}.tag{background:#3356d5;color:white}.chip{background:var(--pale);color:#294cba}.hero .chip{background:#ffffffad}.miniHero{margin-bottom:23px;display:flex;justify-content:space-between;align-items:center;gap:18px}.miniHero h1{font-size:30px;margin:10px 0 6px}.miniHero p{max-width:690px}.stepFig{width:88px;height:88px;flex:none;background:#e3ecff;border:1px solid #c8d8ff;border-radius:25px;display:grid;place-items:center;color:var(--blue);transform:rotate(4deg)}.stepFig svg.ico{width:44px;height:44px}.paper,.question{margin-top:21px;background:white;border:1px solid var(--line);border-radius:19px;padding:25px 29px;box-shadow:0 3px 4px #23375803}.paper>p,.question>p{margin-top:11px}.paper h3{margin:19px 0 7px}.paper h3:first-child{margin-top:0}.question h3{margin:16px 0 8px}.client{display:flex;align-items:flex-start;gap:15px;margin:21px 0 18px}.avatar{width:48px;flex:none}.bubble{background:#f1f5fc;padding:14px 19px;border-radius:3px 16px 16px 16px;flex:1}.bubble b{display:block;font-size:13px;color:#375697;margin-bottom:3px}.bubble p{font-size:16px;color:#1e3456}.opts{display:grid;gap:10px;margin:15px 0 0}.opt{border:1.4px solid #d6dfec;border-radius:12px;padding:13px 15px;display:flex;align-items:center;gap:13px;text-align:left;background:white;font-weight:500}.opt span:first-child{font-size:14px;display:grid;place-items:center;width:30px;height:30px;background:#f0f3fa;border-radius:8px;font-weight:750;flex:none}.opt:hover{border-color:#809af1;background:#f6f9ff}.opt.good,.good{background:#edf9f4;color:#086958;border-color:#75cbb5}.opt.bad,.bad{background:#fff2e9;color:#9e4219;border-color:#f2bc90}.opt.good span:first-child{background:#0c896f;color:white}.opt.bad span:first-child{background:#c1591d;color:white}.feedback,.notice,.formula{padding:14px 17px;border-radius:12px;font-size:14px;margin-top:16px;line-height:1.8}.feedback:empty{display:none}.feedback b{display:block}.notice{background:#edf3ff;color:#294473}.formula{background:#f4f6fa;font-variant-numeric:tabular-nums;color:#3a4a68}.amber{background:#fff6dc;color:#7b4a12}.answer{display:flex;gap:9px;align-items:center;color:var(--sea);font-size:14px;font-weight:700}.action{justify-content:space-between;flex-wrap:wrap;margin-top:21px}.btn{display:inline-flex;background:#3055d9;border:1px solid #2448c7;box-shadow:0 2px 1px #1436ae;color:#fff;font-weight:650;padding:10px 17px;justify-content:center;border-radius:10px;font-size:14px;gap:8px}.btn:hover{background:#2148cf;color:white}.btn .ico{width:17px;height:17px}.outline{box-shadow:none;background:#fff;border-color:var(--line);color:var(--ink)}.outline:hover{color:var(--blue);background:var(--pale)}.btn.done{background:#087565;border-color:#087565;box-shadow:none}.link{font-size:14px;color:var(--blue);font-weight:600}.secnum{color:var(--blue);font-size:13px;font-weight:700}.notebook{margin-top:22px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font-weight:670;display:flex;align-items:center;gap:10px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-weight:500;margin-left:auto;color:#3657bc;font-size:17px}details[open] summary:after{content:'−'}details>div{padding-bottom:17px}details p+p{margin-top:10px}details:last-child{border:0}.notebook h3{margin-bottom:5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:21px}.grid>*,.layout main{min-width:0}
+.control{display:block;margin:0 0 17px}.control:last-child{margin:0}.control>span{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;margin-bottom:6px}.control small{display:block;line-height:1.55;margin-top:4px}.control output{color:var(--blue);font-variant-numeric:tabular-nums}.control select,.search{padding:8px 11px;border:1px solid #bfcde1;background:white;border-radius:9px;width:100%;min-height:40px;font-size:14px}input[type=range]{accent-color:var(--blue);width:100%;cursor:grab;vertical-align:middle;margin:4px 0;height:19px}input[type=checkbox]{accent-color:var(--blue);height:17px;width:17px}.toggle{display:flex;gap:7px;align-items:center;margin:10px 0;cursor:pointer}.live{background:#f2f6fe;border-radius:16px;padding:21px;min-width:0;align-self:start;border:1px solid #dbe5f5}.live h3{font-size:17px}.metric{font-size:29px;line-height:1.3;font-weight:760;letter-spacing:-.7px;font-variant-numeric:tabular-nums;margin:7px 0}.positive{color:#087565}.negative{color:#b24121}.mono{font-family:Consolas,'Microsoft YaHei UI',monospace;font-variant-numeric:tabular-nums}.stack{display:flex;height:34px;border-radius:7px;overflow:hidden;background:#d9e2f4;margin:19px 0 14px}.stack i{transition:width .18s;display:block}.kv{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}.kv i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.kv span{color:#465574}.note{border-top:1px solid #d8e0ef;margin-top:14px;padding-top:13px;font-size:14px;color:#364d70}.task{background:#fff8df;border:1px solid #f1df9d;padding:15px 18px;border-radius:13px;margin:20px 0 0;font-size:14px}.task b{color:#7a480b}.task p{margin:5px 0 9px}.task .btn{margin-right:10px}.hint{font-size:14px;margin-top:10px;font-weight:550}.grid .notice,.live .notice{background:#fff}.seg{display:inline-flex;flex-wrap:wrap;gap:3px;background:#e9effa;padding:4px;border-radius:11px}.seg button{font-size:14px;padding:7px 12px;border-radius:8px;font-weight:600}.seg .active{background:white;box-shadow:0 1px 4px #233d7420;color:#284acf}.bits{display:flex;gap:3px;margin:14px 0 9px;height:41px}.bits i{color:white;font-weight:700;display:grid;place-items:center;min-width:0;font-size:12px;border-radius:5px;font-style:normal}.tableBox{overflow:auto;margin:13px 0 5px}table{width:100%;border-spacing:0;border-collapse:collapse;text-align:left;font-size:14px;min-width:460px}td,th{padding:10px 12px;border-bottom:1px solid #e0e6ef;vertical-align:top}th{background:#eef3ff;color:#2d4785;white-space:nowrap}td:first-child{font-weight:650}tr:last-child td{border:0}.seg+.tableBox{margin-top:13px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.cmd{background:#192c4c;color:#eaf2ff;border-radius:12px;padding:15px 18px;line-height:1.9;font-family:Consolas,monospace;font-size:14px;white-space:normal;overflow-wrap:anywhere;margin:15px 0 9px;user-select:all}.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.axis{width:100%;display:block;margin-top:16px}.batch{display:flex;gap:2px;background:#dbe4f4;padding:3px;height:25px;border-radius:7px;overflow:hidden}.batch i{background:#2f54d5;border-radius:3px;min-width:2px}.batch i:last-child{background:#0c8f81}.capsule{display:flex;align-items:center;gap:10px;margin:13px 0 9px}.capsule b{background:#e8f0ff;padding:6px 10px;border-radius:8px}.capsule .ico{width:16px;color:#7385a4}.pill{padding:5px 9px;border-radius:7px;font-size:12px;font-weight:600}
+dialog{padding:0;border:1px solid #ccd9ef;border-radius:20px;width:min(705px,94vw);max-height:87dvh;color:var(--ink);box-shadow:0 22px 90px #1b315c33}dialog::backdrop{background:#11224472;backdrop-filter:blur(3px)}.modalTop{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:18px 23px;z-index:1}.modalTop h2{font-size:20px}.modalBody{padding:20px 24px 24px}.modalBody h3{margin:16px 0 9px}.modalBody h3:first-child{margin-top:0}.modalBody p{margin:8px 0}.dictItem{padding:10px 0;border-bottom:1px solid #e3e9f3}.dictItem p{font-size:14px;margin:3px 0}.search{margin-top:13px}.modalBody a{display:block;margin:12px 0}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:15;padding:10px 18px;border-radius:12px;background:#142a50;color:#fff;box-shadow:0 6px 23px #0002;max-width:92vw;text-align:center;font-size:14px}.cardFace{display:flex;text-align:left;flex-direction:column;justify-content:center;width:100%;gap:17px;padding:28px 26px;background:#ebf1ff;min-height:218px;border:1px solid #cfddfd;border-radius:15px;line-height:1.6;font-size:18px}.cardFace.back{background:#e5f7f3;border-color:#97d9cc}.cardFace:focus{outline-offset:1px}.dots{display:flex;gap:5px}.dots i{display:block;height:6px;width:24px;background:#dfe5f1;border-radius:4px}.dots .on{background:var(--blue)}.dots .pass{background:#0a987b}.blank{color:#5a6e91;margin-top:9px}.xpTip{color:#80520f;background:#fff4d5}.end{background:#e6f7ef;border:1px solid #a9e2ca}.mobile{display:none}.steps{padding:0;list-style:none;margin:12px 0 0;counter-reset:s}.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;margin:14px 0;line-height:1.75;color:#354b6b}.steps li:before{counter-increment:s;content:counter(s);background:#e7eeff;color:#2b4ec7;border-radius:9px;height:26px;display:grid;place-items:center;font-weight:700;font-size:13px}.steps strong{color:#1d3457}
+@media(max-width:1060px){.layout{grid-template-columns:202px minmax(0,1fr);gap:18px}.hero .intro{padding-left:23px;width:58%}.hero .art{width:41%}.hero p{font-size:14px}.navItem{padding:11px 8px;gap:8px}.grid{gap:16px}.live{padding:16px}.paper,.question{padding:21px}.hero h1{font-size:28px}.hero{min-height:248px}}
+@media(max-width:840px){.layout{display:block;padding-top:17px}aside{position:static}.bar{height:65px}.brand i,.railbottom,.navItem small,.navItem .num,.progress b,.hideSm{display:none}.progress{display:none}.mobile{display:flex}.bar .flex{gap:3px}.chapters{display:flex;overflow:auto;gap:6px;scrollbar-width:none;margin:0 0 16px}.navItem{flex:none;width:auto;padding:9px 12px;border-radius:10px;font-size:14px}.navItem .ico{width:18px;height:18px}.hero .intro{padding:24px}.hero h1{font-size:27px}.brand{font-size:18px}.brand svg{width:34px;height:34px}.tool,.score{padding:8px;gap:5px;margin-left:0}.tool span{display:none}.stepFig{width:65px;height:65px}.stepFig svg.ico{width:35px;height:35px}}
+@media(max-width:640px){body{font-size:14px}.wrap{width:92%}.bar .wrap{gap:2px}.bar{height:60px}.brand{gap:6px;font-size:16px}.brand svg{width:30px;height:30px}.tool{padding:6px}.tool .ico{width:18px}.score{font-size:12px;padding:6px 7px}.score svg{width:16px;height:16px}.hero{display:flex;flex-direction:column;align-items:stretch}.hero .intro{width:100%;padding:20px 20px 0}.hero h1{font-size:26px;margin:11px 0 9px}.hero p{font-size:14px;line-height:1.7}.hero .art{position:relative;width:93%;height:179px;align-self:center;margin:-3px 0 4px}.paper,.question{padding:17px;margin-top:15px;border-radius:15px}h2{font-size:20px}h3{font-size:17px}.miniHero{margin-bottom:0}.miniHero h1{font-size:25px}.stepFig{display:none}.grid{grid-template-columns:1fr;gap:18px}.client{gap:9px;margin:15px 0}.avatar{width:35px}.bubble{padding:11px 13px}.bubble p{font-size:14px}.opt{padding:11px 10px;gap:9px}.opt span:first-child{width:26px;height:26px}.action{gap:12px}.metric{font-size:27px}.modalBody,.modalTop{padding:15px 17px}.bits{gap:2px}.bits i{font-size:10px}.capsule{flex-wrap:wrap}.seg button{padding:6px 8px}.task{padding:13px}.control{margin-bottom:13px}.btn{padding:9px 13px}.tag,.chip{font-size:11px}.hero .chip{display:none}.cardFace{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.turns{display:flex;align-items:center;gap:14px;margin-top:15px;font-size:14px}.turns>div{display:flex;gap:4px;flex:1}.turns i{flex:1;border-radius:4px;height:24px;animation:flip .2s ease-out}.turns small{width:61px;text-align:right}.opt.picked{background:#e9efff;color:#1744b8;border-color:#7191ed}.opt.picked span:first-child{background:var(--blue);color:white}.opt.picked .ico{width:17px;height:17px}@keyframes flip{from{transform:scaleY(.4)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.turns i{animation:none}}.hero p{text-wrap:pretty}.hero h1{letter-spacing:-.85px}.hero .intro{width:57%}.steps p{margin:0}.row+.steps{margin-top:12px}@media(max-width:640px){.hero .intro{width:100%}.turns{gap:7px}.turns>div{gap:2px}.turns i{height:17px}.bits i{font-size:9px}.bits{gap:1px}.brand{letter-spacing:-.45px}.hero .art{height:165px}.railbottom{display:none}#stepsF .btn{font-size:13px;padding:7px 9px}}@media(max-width:360px){.brand{font-size:14px;gap:3px}.brand svg{width:25px;height:25px}.tool{padding:4px}.score{font-size:11px}.tool .ico{width:16px}.bar .flex{gap:2px}.hero h1{font-size:23px}.hero p{font-size:13px}}
+
+.to-oracle{display:none}
+@media(min-width:901px){
+  body{--ink:#162d3b;--blue:#315f78;--text:#365264;--muted:#556f7c;--line:#cddbe2;--pale:#e7f0f5;background:#edf3f6}
+  .bar{background:#f8fbfc;border-bottom-color:#bfced6}
+  .brand .to-oracle{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;margin-right:9px;padding-right:20px;border-right:1px solid #b9ccd6;color:#365c70;font:500 15px/1.8 Georgia,"SimSun",serif;letter-spacing:.08em}
+  .to-oracle:hover{color:#826834;text-decoration:underline}
+  .brand>svg{display:none}
+  .brand{font-family:Georgia,"SimSun",serif;font-size:22px;letter-spacing:.04em}
+  .brand i{font-family:"Microsoft YaHei UI",sans-serif;letter-spacing:0}
+  .hero,.paper,.question{border-radius:6px;border-color:#c7d6de;box-shadow:0 5px 18px #182f4508}
+  .paper,.question{background:rgba(252,254,255,.93)}
+  .hero{background:linear-gradient(114deg,#fbfdfe 8%,#e3eff4);border-left:3px solid #aa9465}
+  .hero:before{background-image:linear-gradient(#658fa426 1px,transparent 1px),linear-gradient(90deg,#658fa426 1px,transparent 1px)}
+  .hero h1,.miniHero h1,.paper h2,.question h2{font-family:Georgia,"SimSun",serif;letter-spacing:.035em}
+  .hero .art{filter:saturate(.65)}
+  .navItem,.bubble,.opt,.btn,.chip,.tag,.score{border-radius:5px}
+  .tag,.btn:not(.outline){background:#315e75;border-color:#264f63;box-shadow:none}
+  .btn:not(.outline):hover{background:#25495d}
+  .chip,.link,.navItem.here small{color:#355f76}
+  .navItem.here{color:#24556e;background:#dfeaf0;border-color:#cbdae2;border-left:3px solid #a48a52}
+  .score,.xpTip{background:#faf2df;color:#7a5622}
+  .bubble{background:#edf3f6}
+  .bar .wrap{height:100%}
+}
+@media(min-width:901px) and (max-width:1080px){.brand i{display:none}}
+</style><style>
+.hero .intro{width:56%}.hero .art.owls{filter:none;right:1%}.hero h1{font-size:clamp(26px,2.35vw,36px)}
+.bubble{border-left:2px solid #b19b66}.hero p{max-width:460px}.chip,.live .chip{color:#365d73;background:#e5f0f5}.hint{color:#8d411e}.hint:empty{margin:0}.answer{line-height:1.55}.mark{font:600 13px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;letter-spacing:.04em;color:#426980}.pill.ok{background:#e2f3ed;color:#086654}.pill.unknown{background:#e4ebf3;color:#455f82}.pill.no{background:#ffe8da;color:#913921}
+.board{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:13px}.board button,.term-card{display:flex;align-items:center;gap:12px;padding:18px;text-align:left;border:1px solid #cedee5;background:#fbfdfe;border-radius:6px}.board button>span{display:flex;flex-direction:column}.board button .ico{color:#385e75}.board button:hover{background:#e7f1f5}.term-card{background:linear-gradient(120deg,#e1eff2,#f1f6f6);padding:21px 23px;justify-content:space-between;flex-wrap:wrap;margin:18px 0}.term-card strong{font-size:24px;font-family:Georgia,SimSun,serif;color:#24485b}.term-card p{max-width:560px}.tokenRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.tokenRow span{border:1px solid #d0dfe7;border-radius:4px;padding:5px 9px;color:#375b72;background:#f6fafb;font-size:13px}.tokenRow span.hit{background:#dfefe9;border-color:#afddd0;color:#116354}.pick3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0 0}.pick3 .control{margin:0}.pick3 select{padding:9px 8px}.textmap{background-color:#f2f7f9;background-image:radial-gradient(#cfdee4 1px,transparent 1px);background-size:17px 17px;margin:16px 0 11px;border:1px solid #d8e4e9;border-radius:7px;overflow:auto}.textmap svg{display:block;margin:auto;max-width:842px;min-width:570px;width:100%}.textmap text{font-family:'Microsoft YaHei UI',sans-serif;fill:#1b3e55;font-size:15px;text-anchor:middle}.textmap .meaning{font-size:13px;fill:#365c71}.textmap .muted{fill:#788fa0}.linking{margin-top:6px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}.linking .btn{font-size:13px}.live{background:#edf5f7;border-color:#ccdde4}.notice{border-radius:7px;background:#edf4f9;color:#244764}.notice.amber{background:#fff6dc;color:#7b4a12}.question .feedback{border-radius:7px}.rowCheck{border-bottom:1px solid var(--line);padding:13px 0;display:flex;gap:12px;align-items:baseline}.rowCheck input{accent-color:#295d74;width:16px;height:16px;flex-shrink:0;cursor:pointer}.rowCheck span{display:block;line-height:1.7}.rowCheck small{display:block}.live .pair{padding:11px 0;border-bottom:1px solid var(--line)}.live .pair:last-child{border:0}.pair p{font-size:14px;margin-top:5px}.reading{margin-top:20px}.reading p{margin:7px 0 13px}.logline{display:flex;align-items:center;gap:14px;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.logline:last-child{border:0}.story-note{margin-top:21px;display:flex;gap:10px;align-items:baseline}.story-note .ico{color:#a68743}.meter{font-weight:700;font-size:13px;white-space:nowrap;color:#39687c}.savedList{margin:10px 0 0}.savedList .logline b{color:#176b5b}.qmax{color:var(--muted);font-size:13px}.choiceMore{font-weight:normal;color:#516778}.cardFace,.notice.good{background:#edf5f6;border-radius:8px}.cardFace.back{background:#ebf7ee}.bar .brand svg{display:none}.bar .brand .to-oracle{display:inline-flex;text-decoration:none;font-size:14px;color:#365c70}.bar .brand i{font-size:12px}.question .opt:disabled{color:#334969}.question .opt.good:disabled{color:#086958}.notebook li{margin-bottom:6px}details p b{color:#1d4061} .status-card{margin:18px 0;padding:16px 19px;background:#f3f7fa;border-left:3px solid #aac1cb}.status-card b{display:block;margin-bottom:4px}
+@media(max-width:640px){.hero .intro{width:100%}.pick3,.board{grid-template-columns:1fr}.board button{padding:12px}.bar .brand .to-oracle{font-size:11px}.bar .brand{font-size:14px}.hero h1{font-size:25px}.bar .brand i{display:none}.term-card{padding:15px}.term-card strong{font-size:20px}}
+</style><style>
+.world-art{filter:none!important}
+.lab-stage{margin:18px 0 12px;padding:18px;background:#f1f7f9;border:1px solid #cddfe4;border-radius:7px}
+.facts{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.facts span{padding:6px 11px;background:#edf4f5;color:#365e70;border-radius:5px}
+.figrow{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin:20px 0}
+.figrow figure{margin:0;text-align:center}
+.figrow canvas{width:100%;height:auto;border-radius:5px}
+.figrow figcaption{font-size:14px;font-weight:600}
+.flow-line{display:flex;gap:8px;align-items:stretch;margin:13px 0}
+.flow-line .ico{align-self:center;color:#809eaa}
+.flow-line button,.node{flex:1;border:1px solid #9cbacb;background:#f8fbfd;min-width:0;border-radius:6px;padding:12px 5px;text-align:center;font-size:14px}
+.flow-line small{display:block;font-size:12px}
+.flow-line button.active,.seg button.active{background:#335f78;color:white}
+.flow-line button.active small{color:white}
+.flow-line.teacher button:not(.active){background:#fdf8e6;border-color:#ccb473}
+.resultbox{padding:16px;border-left:3px solid #b78a3c;background:white;margin-top:16px}
+.resultbox h3{margin:0 0 6px}
+.workout{padding:17px 18px;border:1px solid #e5d098;background:#fffaea;border-radius:7px;margin-top:19px}
+.workout p{margin:6px 0 12px}
+.workout .link{margin-left:13px}
+.workout .hint{color:#784211}
+.rangebox{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.rangebox .control{margin:0}
+.sim{display:block;width:100%;height:auto;margin:12px 0 6px}
+.cmdrow{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.score-rows{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.score-rows .control{margin:0}
+.item-note{margin:13px 0 0;font-size:14px;line-height:1.7}
+button.slab{background:#fff;color:#24485e;border:1px solid #bdcfd8;padding:8px 14px;border-radius:6px}
+button.slab:hover{background:#edf6fa}
+.rank-line{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.rank-line span{min-width:90px}
+.rank-line .track{flex:1;margin:0;height:12px}
+.rank-line b{width:55px;text-align:right}
+.rank-line .track i{background:#248371}
+.rank-line:nth-child(even) .track i{background:#537698}
+.live h3{margin-top:0}.paper a{color:#275f7e}.fineprint{color:#546e7e;line-height:1.7;font-size:13px;margin-top:12px}
+.scene{background:#f0f6f9;border:1px solid #cddce5;border-radius:8px;overflow:hidden}
+.scene svg{width:100%;display:block}
+button.lit{background:#e5f6ed;border-color:#6c9889;color:#156354}
+.chooser{display:grid;gap:10px;margin:13px 0}
+.chooser .control{margin:0}
+.lab-stage p+p{margin-top:10px}
+@media(max-width:650px){.flow-line{gap:4px}.flow-line .ico{width:14px}.flow-line button{font-size:12px}.figrow{gap:7px}.figrow figcaption{font-size:12px}.score-rows,.rangebox{grid-template-columns:1fr 1fr}.lab-stage{padding:12px}.flow-line small{font-size:10px}}
+</style><style>.gpuRow,.chain,.gridNodes{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.gpuRow div{display:flex;flex:1;gap:5px}.gpuRow i{flex:1;height:24px;background:white;border:1px solid #b5c9da;border-radius:4px}.gpuRow .busy{background:#97a9b9}.gpuRow .assigned{background:#0c9781}.chain span,.gridNodes div{background:white;border:1px solid #bdd2dc;padding:12px;flex:1;text-align:center}.gridNodes small{display:block}.slab:disabled{opacity:.5}</style></head><body>
+<header class="bar"><div class="wrap between"><div class="brand"><a class="to-oracle" href="./oracle.html" aria-label="返回铭文技术博客">← IV. 铭文</a><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 12 22 2l18 10v20L22 42 4 32Z" fill="#3259df" stroke="#173572" stroke-width="2" stroke-linejoin="round"/><path d="m4 12 18 10 18-10M22 22v20" fill="none" stroke="#122f73" stroke-width="2"/><path d="m5 12 17 9 17-9-17-9" fill="#80b5ff"/><path d="m12 8 17 9v8l5-3v-8L17 6" fill="#ffda66"/><path d="m9 22 7 4m-7 1 5 3" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>AI Infra 实验室<i>K8s 统一编排</i></div><div class="flex" id="tools"></div></div></header>
+<div class="wrap layout"><aside><div class="progress" id="progress"></div><nav class="chapters" id="chapters" aria-label="学习章节"></nav><div id="rail" class="railbottom"></div></aside><main id="page"></main></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div role="status" id="toast" class="toast" hidden></div>
+<script>
 'use strict';
-const icons={
- cube:'m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10',
- grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
- bots:'M5 6h14v14H5zM9 12v2m6-2v2M8 17h8M12 2v4M2 10v6m20-6v6',
- chip:'M5 5h14v14H5zm4 4h6v6H9zm0-7v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
- event:'M5 3h14v18H5zm3 5h8m-8 4h8m-8 4h6',
- add:'M12 4v16M4 12h16',left:'M20 12H4m6-6-6 6 6 6',right:'M4 12h16m-6-6 6 6-6 6',
- arr:'M3 6h18M5 12h14m-10 6h6',runs:'M5 3l15 9-15 9z',close:'M5 5l14 14M5 19 19 5',
- server:'M3 4h18v7H3zm0 9h18v7H3zm3-6h.1M6 16h.1',pulse:'M3 12h4l3-7 4 14 3-7h4'
-};
-const icon=name=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
-const el=id=>document.getElementById(id);
-const escapeText=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stamp=()=>new Date().toISOString();
-const formatTime=x=>new Date(x).toLocaleTimeString('zh-CN',{hour12:false});
-const namespaces=['inference','agents','research'];
-const catalog={
- qwen:{label:'Qwen2.5-7B-Instruct',kind:'文本生成',source:'Qwen/Qwen2.5-7B-Instruct',image:'vllm/vllm-openai:latest',args:['--model','Qwen/Qwen2.5-7B-Instruct','--host','0.0.0.0'],port:8000,gpu:1},
- llama:{label:'Llama-3.1-8B-Instruct',kind:'文本生成',source:'meta-llama/Llama-3.1-8B-Instruct',image:'vllm/vllm-openai:latest',args:['--model','meta-llama/Llama-3.1-8B-Instruct','--host','0.0.0.0'],port:8000,gpu:1},
- bge:{label:'BGE-M3',kind:'向量检索',source:'BAAI/bge-m3',image:'ghcr.io/huggingface/text-embeddings-inference:latest',args:['--model-id','BAAI/bge-m3'],port:80,gpu:1},
- rerank:{label:'BGE-Reranker-v2-M3',kind:'重排',source:'BAAI/bge-reranker-v2-m3',image:'ghcr.io/huggingface/text-embeddings-inference:latest',args:['--model-id','BAAI/bge-reranker-v2-m3'],port:80,gpu:1}
-};
-function seed(){
- const nodes=[
- {name:'gpu-a100-01',gpu:'A100 · 80 GB',capacity:8,zone:'cn-east-a',drained:false},
- {name:'gpu-a100-02',gpu:'A100 · 80 GB',capacity:8,zone:'cn-east-b',drained:false},
- {name:'gpu-l40s-01',gpu:'L40S · 48 GB',capacity:4,zone:'cn-east-a',drained:false},
- {name:'gpu-l40s-02',gpu:'L40S · 48 GB',capacity:4,zone:'cn-east-b',drained:false}];
- const deployed=[
- ['qwen-production','inference','qwen',4,2,['gpu-a100-01','gpu-a100-02','gpu-a100-01','gpu-a100-02']],
- ['llama-research','research','llama',2,2,['gpu-a100-01','gpu-a100-02']],
- ['bge-embedding','inference','bge',2,1,['gpu-l40s-01','gpu-l40s-02']],
- ['bge-reranker','inference','rerank',2,1,['gpu-l40s-01','gpu-l40s-02']]
- ];
- const agents=[
- {name:'文档问答',id:'document-qa',ns:'agents',model:'qwen-production',embedding:'bge-embedding',reranker:'bge-reranker'},
- {name:'文本归纳',id:'summarize',ns:'agents',model:'qwen-production',embedding:null},
- {name:'实验报告',id:'research-report',ns:'research',model:'llama-research',embedding:null}];
- const now=Date.now();
- const events=[
- ['Scheduled','qwen-production 有 4 个 Ready 副本','inference',1],
- ['Ready','文档问答的模型依赖已就绪','agents',4],
- ['NodeReady','gpu-l40s-02 已加入 GPU 资源池','集群',11]
- ].map(([reason,msg,ns,min],i)=>({id:'seed-'+i,reason,msg,ns,type:'Normal',at:new Date(now-min*60000).toISOString()}));
- return {nodes,agents,events,runs:[],models:deployed.map(([name,ns,model,count,gpu,placed])=>({name,ns,model,count,gpu,placed})),sequence:0}
+const $=id=>document.getElementById(id);
+const icons={book:'M12 6C8 3 4 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-2-1-6-2-10 1v14',map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15',chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',tune:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10m-5-17 9 5',learn:'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7',flag:'M5 22V4q3-2 7 0t8 0v10q-4 2-8 0t-7 0',check:'M4 12l5 5 11-11',arrow:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',x:'M5 5l14 14M5 19 19 5',cards:'M7 6h14v15H7zM3 16V2h14m-6 10h6m-6 4h4',reset:'M3 10a9 9 0 1 1 1 7M3 4v6h6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6',copy:'M9 9h12v12H9zM4 15H3V3h12v1',star:'M12 2l3 6.5 7 .9-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-.9z',link:'M13 4h7v7m0-7L9 15m0-11H4v16h16v-5',bolt:'M13 2 4 14h7l-1 8 10-13h-8z',save:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'};
+const ic=n=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="'+(n==='star'?'#ffcb3e':'none')+'" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg>';
+function artwork(){
+let slots=Array.from({length:3},(_,j)=>{let y=44+j*37;return '<g transform="translate(0 '+y+')"><path d="M198 72 300 23 406 69 304 120Z" fill="#c2e1ff"/><path d="M198 72v28l106 48v-28z" fill="#fbfdff"/><path d="M304 120l102-51v28l-102 51z" fill="#77a5fe"/><path d="M312 123l86-43v12l-86 43z" fill="#243d79"/><path d="M321 124l24-12m8-4 4-2" stroke="#61fae2" stroke-width="4"/><path d="M381 94l3-1.5" stroke="#ffdb46" stroke-width="4"/>'+Array.from({length:8},(_,i)=>'<path d="M'+(212+i*8)+' '+(87+i*3.6)+'v8" stroke="#486cb7" stroke-width="3"/>').join('')+'</g>'}).reverse().join('');
+return '<svg class="art" viewBox="0 0 455 308" role="img" aria-label="正在给推理服务器接线的机器人"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#c9e2ff"/></linearGradient><linearGradient id="face" x2="1" y2="1"><stop stop-color="#284780"/><stop offset="1" stop-color="#0c204e"/></linearGradient></defs><g stroke="#132e64" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M28 244 175 178l65 17 92-29 106 42-140 78-45-14-99 31Z" fill="#c4d9ff" stroke="none"/><path d="m23 188 81-40 31 15 88-44M329 264l66-31 22 10m-195-10 38 18-60 30" stroke="#94b8fa" fill="none"/><path d="M200 188v17l106 52 101-53v-16" fill="#3963c7"/>'+slots+'<path d="M198 117v-12l101-50 107 48v11L304 165Z" fill="#406ad1"/><path d="M198 105l101-50 107 48-102 51Z" fill="url(#metal)"/><g transform="translate(302 99) scale(1 .51) rotate(45)"><rect x="-46" y="-46" width="92" height="92" rx="12" fill="#517cf5" stroke-width="4"/>'+Array.from({length:7},(_,i)=>'<path d="M'+(-35+i*12)+' -55v9m0 92v9M-55 '+(-35+i*12)+'h9m92 0h9" stroke-width="4"/>').join('')+'<rect x="-30" y="-30" width="60" height="60" rx="7" fill="#183871" stroke-width="3"/><text x="0" y="8" font-size="23" text-anchor="middle" font-weight="bold" fill="white" stroke="none">GPU</text></g><g transform="translate(334 26) rotate(9)"><rect width="84" height="38" rx="8" fill="#ffcd44"/><path d="M12 38 10 49 29 38" fill="#ffcd44"/><text x="42" y="25" font-size="17" text-anchor="middle" font-weight="800" stroke="none" fill="#173267">K8s</text></g><path d="M245 211c26 18 47 44 4 56s-67-4-70-28" fill="none" stroke-width="9"/><path d="M245 211c26 18 47 44 4 56s-67-4-70-28" fill="none" stroke="#ffb829" stroke-width="4.5"/><g transform="translate(0 1)"><path d="M77 222q-16 31 9 36l36 6 7-24m13 2q-4 39 28 36l22-4q12-8-6-25" fill="#2e54ba"/><path d="M95 226l1 17 25 5 2-24m26 13 4 22 27-4-2-27" fill="#90b9ff"/><path d="M75 178q-20-6-19 26l6 14q6 6 20-1" fill="#ffa638"/><path d="M95 170l75 9 10 21-1 35q-8 13-44 8l-47-12q-11-3-8-33Z" fill="url(#metal)"/><path d="M130 187v54l-39-9q-12-3-11-18l1-21z" fill="#709bf1"/><path d="M141 207l27-3v17l-27 4z" fill="#2c57b9"/><path d="m148 213 10-2" stroke="#62edcb" stroke-width="4"/><path d="M176 200q12 24 31 4l11-10" stroke-width="21" fill="none"/><path d="M176 200q12 24 31 4l11-10" stroke-width="15" stroke="#e9f3ff" fill="none"/><path d="M211 202q-12-12 0-22l11-8 6 8 9-4 7 8-6 9-8 7q-11 11-19 2Z" fill="#ffc84a"/><g transform="rotate(-7 118 145)"><path d="M79 102V72" stroke-width="5"/><circle cx="79" cy="66" r="8" fill="#ffbc36"/><rect x="43" y="87" width="152" height="105" rx="43" fill="url(#metal)"/><path d="M55 108q-23 72 49 71l12 13h-31q-47-5-42-56z" stroke="none" fill="#80aaf7"/><rect x="73" y="102" width="118" height="75" rx="31" fill="url(#face)"/><path d="M97 116q-7 2-10 12" fill="none" stroke="#6b94e3" stroke-width="4"/><path d="M112 133v12m51-12v12" stroke="#76ffed" stroke-width="9"/><path d="M130 151q7 7 15 0" stroke="#76ffed" stroke-width="3" fill="none"/><rect x="33" y="122" width="29" height="42" rx="11" fill="#ffb936"/><path d="M41 134v15" stroke="#fff6ad" stroke-width="4"/></g><path d="M79 196q-22 20 6 36l26 2 7-20-21-4" fill="url(#metal)"/><path d="M104 219q8-10 21-4l11 8-8 12-14 3-12-6Z" fill="#ffc84a"/></g><g stroke-width="2" fill="#ffc746"><path d="M224 28q1 15 15 16-14 1-15 16-2-15-16-16 14-1 16-16Z"/><path d="M408 230q1 11 12 13-11 1-12 12-2-11-12-12 10-1 12-13Z"/></g><path d="M49 85 35 75m27 2-5-13m-17 38-18-4" stroke="#3675e9" stroke-width="4"/></g></svg>'}
+const face='<svg class="avatar" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#ffdfa2"/><path d="M11 31q-5-24 15-24t15 30H11" fill="#263959"/><path d="M8 44q15-17 36 0a26 26 0 0 1-36 0" fill="#345ada"/><path d="M21 28v9q5 6 10 0v-9" fill="#ef9c70"/><path d="M14 19q0 16 12 16t12-17q-9 1-16-6-3 6-8 7" fill="#ffc195"/><path d="M20 21v2m12-2v2m-8 5q2 2 4 0" fill="none" stroke="#182e4f" stroke-linecap="round" stroke-width="2"/></svg>';
+icons.graph='M12 7V5m-1 2-5 8m7-8 5 8M8 18h8M15 4a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0m14 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0';
+const key = 'infra.study.local.1';
+let progress = {}, saved = true;
+try {progress = JSON.parse(localStorage.getItem(key) || '{}') || {}} catch {saved = false}
+const state = {level:0};
+const xp=()=>Object.keys(progress).filter(x=>progress[x]===true&&/^win/.test(x)).length*100;
+let flashTimer;function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(flashTimer);flashTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){saved=false}}
+function btn(label,a,second=false,icon='arrow'){return '<button class="btn '+(second?'outline':'')+'" data-a="'+a+'">'+label+(icon?ic(icon):'')+'</button>'}
+function tool(n,l,a,x=''){return '<button class="tool '+x+'" title="'+l+'" aria-label="'+l+'" data-a="'+a+'">'+ic(n)+'<span>'+l+'</span></button>'}
+function nav(){
+let n=xp()/100;
+$('progress').innerHTML='<div class="between"><b>学习路线</b><span class="count">'+n+' / 6 关</span></div><div class="track"><i style="width:'+n/6*100+'%"></i></div>';
+$('chapters').innerHTML=chapters.map(([i,l,t],j)=>'<button class="navItem '+(j===state.level?'here':'')+'" data-a="go'+j+'" '+(j===state.level?'aria-current="step"':'')+'>'+ic(i)+'<span>'+l+'<small>'+t+'</small></span><span class="num '+(progress['win'+j]?'done':'')+'">'+(progress['win'+j]?ic('check'):'0'+(j+1))+'</span></button>').join('');
+$('tools').innerHTML=tool('search','术语速查','dict')+tool('book','学习资料','refs')+tool('cards','复习闪卡','flash','mobile')+'<button class="score" data-a="record" aria-label="学习记录">'+ic('star')+xp()+' XP</button>';
+$('rail').innerHTML=tool('cards','复习闪卡','flash')+tool('flag','学习笔记','report')+'<small>'+(saved?'单机练习 · 进度保存在本机':'本次浏览器只保留当前进度')+'</small>';
+let tabs=$('chapters'),now=tabs.children[state.level];if(tabs.scrollWidth>tabs.clientWidth)tabs.scrollLeft=now.offsetLeft-tabs.offsetLeft-23
 }
-const storageKey='sanctuary.infra.console.v1';
-let data;
-try{
- data=JSON.parse(localStorage.getItem(storageKey)||'null');
- if(!Array.isArray(data?.models)||!Array.isArray(data.nodes)||!Array.isArray(data.events)||!Array.isArray(data.agents)||!Array.isArray(data.runs))data=seed();
-}catch{data=seed()}
-let active='overview', search='', scope='all', statusFilter='all', timer;
-function save(){try{localStorage.setItem(storageKey,JSON.stringify(data))}catch{}}
-function message(s){
- el('toast').textContent=s;el('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>el('toast').hidden=true,2700)
+function win(i){if(!progress['win'+i]){progress['win'+i]=true;save();nav();toast('第 '+(i+1)+' 关通过  +100 XP')}}
+function topBlock(i,title,sub){return '<section class="miniHero"><div><span class="tag">第 0'+(i+1)+' 关</span> <span class="chip">'+chapters[i][1]+'</span><h1>'+title+'</h1><p>'+sub+'</p></div><div class="stepFig">'+ic(chapters[i][0])+'</div></section>'}
+function notebook(rows,title='知识笔记'){return '<section class="paper notebook"><h3 class="row">'+ic('book')+title+'</h3>'+rows.map(([h,...p])=>'<details><summary>'+h+'</summary><div>'+p.map(t=>'<p>'+t+'</p>').join('')+'</div></details>').join('')+'</section>'}
+function table(head,rows){return '<div class="tableBox"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const line=(a,b,c)=>'<div class="kv"><span>'+(c?'<i style="background:'+c+'"></i>':'')+a+'</span><b>'+b+'</b></div>';
+function choose(id,name,opts,v,info=''){return '<label class="control"><span>'+name+'</span><select id="'+id+'">'+opts.map(([x,t])=>'<option value="'+x+'" '+(String(v)===String(x)?'selected':'')+'>'+t+'</option>').join('')+'</select>'+(info?'<small>'+info+'</small>':'')+'</label>'}
+function slider(id,name,min,max,step,v,info=''){return '<label class="control"><span>'+name+'<output id="'+id+'O"></output></span><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'">'+(info?'<small>'+info+'</small>':'')+'</label>'}
+const num=id=>Number($(id).value),val=id=>$(id).value,fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2}),fix=n=>Number(n).toFixed(2),Gi=n=>fix(n)+' GiB',setO=(id,v)=>$(id+'O').textContent=v;
+function tail(i){return '<div class="action"><button class="link" data-a="go'+(i-1)+'">‹ 上一关</button>'+btn(i<5?'去学'+chapters[i+1][1]:'整理学习笔记',i<5?'go'+(i+1):'report',true)+'</div>'}
+function game(list,i,level,title){let [who,msg,prompt,opts,correct]=list[i];return '<section class="question" id="qbox"><div class="between"><h2>'+title+'</h2><div class="flex"><span class="sub">'+(i+1)+' / '+list.length+'</span><div class="dots">'+list.map((x,k)=>'<i class="'+(k===i?'on':k<i?'pass':'')+'"></i>').join('')+'</div></div></div><div class="client">'+face+'<div class="bubble"><b>'+who+'</b><p>'+msg+'</p></div></div><h3>'+prompt+'</h3><div class="opts">'+opts.map(([t],k)=>'<button class="opt" data-a="answer'+k+'"><span>'+String.fromCharCode(65+k)+'</span><span>'+t+'</span></button>').join('')+'</div><div id="feedback" class="feedback" aria-live="polite"></div><div id="after" class="between" style="margin-top:15px"><small>选一个答案，即时查看解析</small><span class="chip xpTip">本关 +100 XP</span></div></section>'}
+function success(i){return '<div class="between"><h2 class="positive">'+ic('check')+' '+chapters[i][1]+' · 已完成</h2><span class="chip xpTip">已获得 100 XP</span></div><p style="margin-top:12px">'+chapterNotes[i]+'</p><div class="action"><button class="link" data-a="again">重新挑战</button>'+next(i)+'</div>'+(xp()===600?'<div class="notice good">六关全部完成。你已经走完从 GPU 调度到智能体上线的学习路线。'+btn('打开学习笔记','report',true,'book')+'</div>':'')}
+function next(i){if(i<5)return btn('下一关 · '+chapters[i+1][1],'go'+(i+1));let missing=chapters.findIndex((_,k)=>!progress['win'+k]);return missing>=0?btn('补完第 '+(missing+1)+' 关','go'+missing):btn('导出学习笔记','report')}
+function answer(k){let i=state.level,list=introQuiz,n=progress.question||0,row=list[n],ok=row[4]===k,buttons=[...$('qbox').querySelectorAll('.opt')];buttons.forEach((b,j)=>{b.classList.remove('bad','good');b.setAttribute('aria-pressed',k===j?'true':'false')});buttons[k].classList.add(ok?'good':'bad');$('feedback').className='feedback '+(ok?'good':'bad');$('feedback').innerHTML='<b>'+(ok?'答对了':'先想想这个反例')+'</b>'+row[3][k][1];if(ok){buttons.forEach(b=>{b.disabled=true;b.style.opacity=1});progress.question=n+1;let last=n+1===list.length;if(last)win(i);save();$('after').innerHTML='<span class="answer">'+ic('check')+(last?'本关完成':'回答正确')+'</span>'+btn(last?'本关小结':'继续下一题','nextQ')}else{$('after').innerHTML='<small>可以直接改选，不扣积分。</small>'}reveal('after')}
+function reveal(id){let el=$(id);if(el.getBoundingClientRect().bottom>innerHeight-24)el.scrollIntoView({block:'nearest'})}
+function task(name,goal){
+ return '<div class="workout"><b>'+name+'</b><p>'+goal+'</p>'+btn('检查答案','verify',false,'check')+'<button class="link" data-a="clue">给我提示</button><div class="hint" role="status" id="hint"></div></div>'
 }
-function log(reason,msg,ns='集群',type='Normal'){
- data.sequence++;
- data.events.unshift({id:'event-'+data.sequence,reason,msg,ns,type,at:stamp()});
- data.events=data.events.slice(0,100);
+function select(id,label,options){
+ return choose(id,label,[['','请选择'],...options.map((t,j)=>[String(j+1),t])],progress.inputs?.[id]||'')
 }
-const using=name=>data.models.reduce((sum,m)=>sum+m.placed.filter(n=>n===name).length*m.gpu,0);
-const ready=m=>m.placed.length;
-function state(m){return m.count===0?'已暂停':ready(m)===m.count?'运行中':ready(m)?'部分就绪':'待调度'}
-const count=(ms,fn)=>ms.reduce((s,m)=>s+fn(m),0);
-function schedule(){
- for(const m of data.models){
-   const before=ready(m);
-   if(before===m.count)continue;
-   while(m.placed.length<m.count){
-     const candidates=data.nodes.filter(n=>!n.drained&&n.capacity-using(n.name)>=m.gpu);
-     if(!candidates.length)break;
-     candidates.sort((a,b)=>(using(a.name)/a.capacity)-(using(b.name)/b.capacity));
-     m.placed.push(candidates[0].name);
-   }
-   if(before<ready(m))log('Scheduled',m.name+' 放置 '+(ready(m)-before)+' 个副本',m.ns);
-   if(ready(m)<m.count)log('FailedScheduling',m.name+' 还差 '+(m.count-ready(m))+' 个副本，单节点需要 '+m.gpu+' 张空闲 GPU',m.ns,'Warning');
+function popup(title,content,search=false){
+let d=$('modal');d.innerHTML='<div class="modalTop"><div class="between"><h2 id="modalTitle">'+title+'</h2><button class="tool" data-a="close" aria-label="关闭">'+ic('x')+'</button></div>'+(search?'<input class="search" placeholder="例如 GPU、Pod、Service…" aria-label="搜索术语" id="findterm">':'')+'</div><div class="modalBody">'+content+'</div>';
+if(!d.open)d.showModal();d.scrollTop=0;if(search)$('findterm').focus()
+}
+function dict(s=''){let matches=lex.filter(e=>e.join(' ').toLowerCase().includes(s.trim().toLowerCase()));$('terms').innerHTML=matches.map(([t,p])=>'<div class="dictItem"><b>'+t+'</b><p>'+p+'</p></div>').join('')||'<p>没有匹配的词条。换成简短的中文或英文再试。</p>'}
+function showFlash(){let [q,a]=flash[deck[fi]];popup('复习闪卡 · '+(fi+1)+' / '+deck.length,'<p class="sub">先试着自己回答，再点卡片翻面。</p><button class="cardFace '+(flip?'back':'')+'" data-a="flip"><span class="chip">'+(flip?'参考回答':'想一想')+'</span><b>'+(flip?a:q)+'</b><small>点击翻面</small></button><div class="action">'+btn('上一张','prevcard',true,'left')+'<button class="link" data-a="shuffle">重新洗牌</button>'+btn('下一张','nextcard')+'</div>');$('modal').querySelector('.cardFace').focus()}
+function record(){popup('我的学习记录','<div class="metric">'+xp()+' / 600 XP</div><p>每关完成一次获得 100 XP。可以自由切换章节，重复挑战不重复计分。</p>'+chapters.map(([icn,name,sub],i)=>'<button class="navItem" data-a="go'+i+'">'+ic(icn)+name+'<span class="num '+(progress['win'+i]?'done':'')+'">'+(progress['win'+i]?'已通关':'继续练习')+'</span></button>').join('')+'<div class="action">'+btn('学习笔记','report')+'<button class="link" data-a="reset">清除本机学习进度</button></div><p class="sub">'+(saved?'进度保存在当前浏览器。更换浏览器或移动文件后，进度可能不会同步。':'浏览器没有开放本地存储，本次进度仅在当前窗口有效。')+'</p>')}
+function report(){popup('学习笔记','<div class="notice">'+(xp()===600?'六关完成。可以进入控制台继续练习。':'可以随时导出笔记，也可以点学习记录继续未完成的章节。')+'</div><div style="white-space:pre-wrap;margin:17px 0;font-size:14px" id="notetxt"></div><div class="action">'+btn('保存为文本','download',false,'save')+btn('看学习记录','record',true,'flag')+'</div>');$('notetxt').textContent=reportText()}
+let flip=false,fi=0,deck=[];
+const chapters=[
+ ['map','认识 AI Infra','模型、智能体与集群'],
+ ['chip','分配 GPU','资源请求与调度'],
+ ['box','部署推理服务','Pod 与就绪探针'],
+ ['graph','编排智能体','检索、重排与生成'],
+ ['tune','节点维护','排空与迁移'],
+ ['flag','上线验收','性能与故障恢复']
+];
+const chapterNotes=[
+ '智能体决定工作步骤，推理服务生成结果，Kubernetes 按资源需求安排容器运行。',
+ '按整卡调度时，每个 Pod 需要在同一台合格节点上拿够资源。先看单节点余量。',
+ 'Deployment 管理副本。Service 提供访问入口。就绪探针影响哪些端点可以接流量。',
+ '逐项检查工作流的依赖和输入输出，缺失必要证据时要停止给出确定结论。',
+ '先验证备用容量和服务就绪情况，再排空待维护节点。恢复调度后核对实际副本分布。',
+ '把排队、推理、检索与业务验收分开观测，故障修复后重放正反例。'
+];
+const introQuiz=[
+ ['小岚 · 平台工程师','集群空着 8 张 GPU，四台服务器各有两张空卡。现在一个模型 Pod 申请 4 张整卡。','为什么这个 Pod 一直处于 Pending？',[
+ ['8 张空卡足够了，等一会儿就一定会启动。','现有四台节点最多各提供 2 张。等待期间需要有节点释放资源，或调整部署方案。'],
+ ['单个 Pod 要落在同一台节点上，当前每台都只剩 2 张。','正确。先查节点可分配资源和 FailedScheduling 事件。下一关可以亲自调整副本。'],
+ ['因为模型没有接入智能体。','智能体调用的是已经可用的模型服务。调度器先判断 Pod 能否落到某台节点。']],1],
+ ['小岚 · 平台工程师','问答助手需要先查资料，再把找到的段落交给模型写回答。','谁来决定先查资料、再调用模型？',[
+ ['智能体工作流，根据任务和权限选择工具。','工作流定义调用顺序，Kubernetes 负责让相应服务按声明运行。'],
+ ['GPU 设备插件，根据显存决定工具顺序。','设备插件向 kubelet 报告可分配的设备。工具顺序由应用层决定。'],
+ ['Service 自行判断每个问题的意图。','Service 给后端端点提供稳定入口。识别意图属于业务逻辑。']],0],
+ ['阿川 · 值班同事','新 Pod 已经 Running，但模型还需要一段时间加载权重。','如何减少请求过早进入新副本的风险？',[
+ ['直接放流量，Running 已经说明可以回答。','进程启动后，模型仍可能在加载。还需要明确的就绪条件。'],
+ ['每次固定等一分钟，然后强制转发。','不同模型加载耗时会波动，固定等待无法反映实际状态。'],
+ ['用就绪探针检查是否可服务，并通过 Service 路由到就绪端点。','配合启动探针保护慢启动，再用最小推理请求验证模型和模板。']],2]
+];
+function quiz(){
+ const index=progress.question||0;
+ return index>=introQuiz.length?'<section class="question" id="qbox">'+success(0)+'</section>':game(introQuiz,index,0,'第一课 · 空闲的 GPU 去了哪里？')
+}
+function landing(){
+ return `<section class="hero"><div class="intro"><div class="flex"><span class="tag">第 01 关</span><span class="chip">AI Infra · Kubernetes</span></div>
+ <h1>有空卡，为什么还在排队？</h1>
+ <p>四台服务器，三个模型，一个等着上线的问答助手。你来分配 GPU、接通智能体，再带着服务度过一次节点维护。</p>
+ <div style="margin-top:17px"><button class="link row" data-a="why">${ic('book')} 先读一分钟入门</button></div></div>${artwork()}</section>`+
+ quiz()+notebook([
+ ['AI Infra 在一条请求里做什么？','AI 基础设施为模型提供运行环境、算力、服务入口和监控。员工提问后，业务服务检查权限，智能体查询资料并调用推理服务。平台负责让依赖能访问、有资源、可追踪。'],
+ ['K8s 里谁负责哪一步？','API Server 接收资源声明。Deployment 控制器管理 ReplicaSet，ReplicaSet 维持 Pod 数量。调度器为待调度 Pod 选节点，节点上的 kubelet 协调容器启动和健康检查。'],
+ ['统一编排怎样串起来？','模型服务在集群中占用 GPU。智能体通过服务地址使用模型。平台把模型版本、服务依赖、Pod 与节点关联起来。发生故障时，可以沿着“智能体 → 模型 → Pod → 节点”查到具体原因。'],
+ ['可以直接试操作吗？','<a href="./infra-console.html">打开实操控制台 ↗</a>　可创建部署、调整副本、运行模拟工作流、排空节点、查看事件和导出示例清单。控制台与闯关各有一套独立的浏览器练习数据。']
+ ],'平台入门笔记')
+}
+function why(){
+ popup('一分钟读懂 AI Infra',`<p>你在公司内部问“设备借用流程是什么”。一次普通问答会用到三层能力。</p>
+ <ol class="steps"><li><div><b>智能体</b>　先确认访问范围，调用检索工具，选取依据并决定下一步做什么。</div></li><li><div><b>模型服务</b>　向量模型表示问题，重排模型挑出相关段落，生成模型组织回答。它们可以分别部署、更新和扩缩容。</div></li><li><div><b>Kubernetes 与算力</b>　服务器提供 CPU、内存和 GPU。调度器分配 Pod，控制器维持期望副本数，Service 给应用提供稳定入口。</div></li></ol><p>接下来你要让这三个层次都能正常工作。每关使用独立的教学场景，所有操作在浏览器里模拟。</p>${btn('开始答题','close')}`)
+}
+const podNotes=[
+ ['为什么要看每台机器的余量？','GPU 插件将设备注册为可调度资源。按常规整卡方式，一个 Pod 请求的 GPU 要由同一节点提供。即便显存还有余量，已经分配给其他 Pod 的整卡也不能再次按空卡计算。'],
+ ['每副本 2 卡、共 2 个副本，等于一个 4 卡副本吗？','两者合计都占四卡。前一种需要模型在两卡内就能完成一次推理，两个副本分别接请求。后一种需要在一个节点内拿到四卡。真正跨机推理还需要分布式执行框架和通信配置。'],
+ ['哪里查失败原因？','查看 kubectl describe pod 的 Events，核对 nvidia.com/gpu 可分配量、现有请求、节点选择条件、污点和资源配额。Pending 也可能来自镜像准备等其他原因。'],
+ ['显存够不够，还要算什么？','GPU 数量满足只代表申请到了设备。权重、KV 缓存、图捕获和并发仍可能超显存。可以进入 <a href="./fde-lab.html">FDE 现场实验室</a> 练习容量估算。']
+];
+function gpuPage(){
+ return topBlock(1,'把模型放在哪台机器？','新模型已验证最少需要同一台机器上的 2 张 GPU 才能运行。运营希望同时保留两个可独立接单的副本。')+
+ `<section class="paper"><h2>GPU 调度沙箱</h2><p>四台节点各有 4 张整卡，已有工作负载占用一部分。调整副本数和单副本申请量，观察调度结果。</p>
+ <div class="grid"><div>
+ ${slider('replicas','模型副本数',1,5,1,1)}
+ ${choose('gpu','每个副本需要的 GPU',[[1,'1 张'],[2,'2 张'],[4,'4 张']],4)}
+ ${choose('policy','允许放置的节点',[['all','全部节点'],['a','仅 A 区'],['b','仅 B 区']],'all')}
+ <div class="facts"><span>灰色 · 已占用</span><span>青色 · 新分配</span><span>白色 · 空闲</span></div></div>
+ <div id="allocation" class="live" aria-live="polite"></div></div>
+ ${task('调度任务','让两个副本都能运行，且每个副本至少获得 2 张 GPU。')}
+ <p class="fineprint">本关采用按节点顺序放置的教学算法，假设 CPU、内存和其他约束都满足。每次调参从同一初始分布重新计算。</p></section>`+notebook(podNotes,'资源调度笔记')+tail(1)
+}
+function place(){
+ let waiting=num('replicas');
+ const per=num('gpu');
+ const nodes=['a1','a2','b1','b2'].map(name=>{
+   const allowed=val('policy')==='all'||name.startsWith(val('policy'));
+   const count=allowed?Math.min(waiting,Math.floor(2/per)):0;
+   waiting-=count;
+   return {name,count,allowed}
+ });
+ return {waiting,nodes,per}
+}
+function drawGPU(){
+ const {waiting,nodes,per}=place();
+ setO('replicas',num('replicas')+' 个');
+ $('allocation').innerHTML=nodes.map(n=>'<div class="gpuRow"><b>gpu-'+n.name+'</b><div>'+Array.from({length:4},(_,i)=>'<i class="'+(i<2?'busy':i<2+per*n.count?'assigned':'')+'"></i>').join('')+'</div><small>'+(n.allowed?n.count+' 副本':'范围外')+'</small></div>').join('')+
+ '<div class="note">'+(waiting?'<b class="negative">'+waiting+' 个 Pending</b>　单节点余量或可选节点数量不足。':per<2?'<b class="negative">已放置，加载失败</b>　模型要求每个副本至少两卡。':'<b class="positive">全部就绪</b>　共分配 '+num('replicas')*per+' 张 GPU。')+'</div>'
+}
+function deployPage(){
+ return topBlock(2,'启动了，为什么还接不到请求？','让推理容器加载权重，再设置启动检查和流量入口。')+
+ `<section class="paper"><h2>推理服务上线演练</h2><p>模型在第 75 秒加载完成。探针每 10 秒检查一次，从第 0 秒开始。启动探针连续失败达到阈值时，容器会被重启。</p>
+ <div class="grid"><div>
+ ${slider('threshold','启动探针失败阈值',2,15,1,5)}
+ ${slider('elapsed','从第一次启动算起',0,120,10,60)}
+ ${select('probe','就绪探针检查什么？',['端口打开','模型已加载并可提供推理'])}
+ ${select('endpoint','智能体通过什么访问模型？',['Pod 的临时 IP','Service 的稳定 DNS 名称'])}</div>
+ <div class="live" id="readyBox"></div></div>
+ ${task('投流任务','避免在权重加载完成前触发重启，让服务通过正确的就绪检查，并使用稳定入口。')}</section>`+
+ notebook([
+ ['三种探针有什么区别？','startupProbe 为启动慢的容器留出时间。在它成功前，livenessProbe 和 readinessProbe 暂不执行。就绪检查失败会影响流量接入，存活检查持续失败可能让 kubelet 重启容器。'],
+ ['为什么不能直接记住 Pod IP？','Pod 被重新创建后 IP 可能变化。Service 通过选择器找到一组后端，通常只把流量交给就绪端点。还要核对端口、标签和网络策略。'],
+ ['如何验证推理服务真的能用？','先核对启动日志、模型标识和模板，再发一条无敏感信息的小请求。单独测带长上下文的请求，避免把轻量健康检查误当成业务验收。']
+ ],'部署笔记')+tail(2)
+}
+function readiness(){
+ const threshold=num('threshold'),time=num('elapsed');
+ const restarts=threshold<=8&&time>=(threshold-1)*10;
+ const loaded=!restarts&&time>=80;
+ return {threshold,time,restarts,loaded,ok:loaded&&num('probe')===2&&num('endpoint')===2}
+}
+function drawDeploy(){
+ const {threshold,time,restarts,loaded,ok}=readiness();
+ setO('threshold',threshold+' 次');setO('elapsed',time+' 秒');
+ $('readyBox').innerHTML='<h3>当前检查结果</h3>'+line('第 1 次探测','0 秒')+line('第 8 次探测','70 秒')+line('首次可能成功','80 秒')+
+ '<div class="note"><b class="'+(ok?'positive':'negative')+'">'+(restarts?'启动失败，已触发重启':loaded?ok?'模型已就绪，可接入':'已启动，入口待核验':'权重仍在加载')+'</b><p class="item-note">'+(restarts?'阈值在第 '+(threshold-1)*10+' 秒就耗尽了。':'启动阶段需要容纳前 8 次失败。再检查模型是否可用以及入口能否跟随副本变化。')+'</p></div>'
+}
+const ops=['权限检查','向量检索','候选重排','模型拟稿','引用校验'];
+function workflow(){
+ return topBlock(3,'把五个步骤连成智能体','读者提问“借出的设备怎么归还？”请按本关的流程约定，依次选择五个步骤，建立一条能查到依据的问答链。')+
+ `<section class="paper"><div class="between"><h2>智能体工作流</h2><button class="link" data-a="emptyFlow">清空重排</button></div>
+ <div id="stages"></div>
+ <div class="chooser">${choose('embedding','向量检索服务',[['off','无可用副本'],['on','BGE-M3 · 就绪']],'off')}
+ ${choose('llm','文本生成服务',[['wrong','仅有向量模型'],['ok','Qwen · 就绪']],'ok')}</div>
+ <div id="agentTrace" class="notice" aria-live="polite"></div>
+ ${task('运行样本','先选择步骤，再为检索和生成指定可用服务。重排服务已就绪。')}</section>`+
+ notebook([
+ ['为什么授权要先做？','先确认调用者能看哪些文档，再把范围注入检索条件。候选进入模型之前仍要复核当前权限和版本。'],
+ ['智能体和模型副本如何解耦？','工作流依赖稳定的服务地址和输入输出协议。副本在节点之间变化时，业务逻辑仍通过同一个服务入口调用。模型更换时需要复核输出格式和任务质量。'],
+ ['没有可用的检索证据怎么办？','依赖不可用和合法搜索为空要分别记录。可以提示稍后重试，或提供授权的人工查询入口。需要当前制度依据的回答应先暂停。']
+ ],'工作流笔记')+tail(3)
+}
+function flowProblem(){
+ const path=progress.flow||[];
+ const wrong=path.findIndex((v,i)=>v!==i);
+ if(wrong>=0)return '第 '+(wrong+1)+' 步应先完成「'+ops[wrong]+'」。试试撤回最后一步，或清空重排。';
+ if(path.length<5)return '下一步需要完成「'+ops[path.length]+'」。';
+ if(val('embedding')==='off')return '向量检索受阻。当前没有可提供检索的就绪副本。';
+ if(val('llm')==='wrong')return '模型拟稿受阻。向量服务输出特征，拟稿需要生成服务。';
+ return ''
+}
+function drawFlow(){
+ const path=progress.flow||[];
+ $('stages').innerHTML='<div class="cmdrow">'+[2,4,1,0,3].map(n=>'<button class="slab" data-a="put'+n+'" '+(path.includes(n)?'disabled':'')+'>'+ops[n]+'</button>').join('')+'</div><div class="lab-stage"><div class="chain">'+Array.from({length:5},(_,i)=>'<span>'+(ops[path[i]]||'步骤 '+(i+1))+'</span>').join(ic('arrow'))+'</div></div>'+btn('撤回一步','undo',true,'left');
+ $('agentTrace').textContent=flowProblem()||'依赖已就绪。检查答案后运行模拟任务。'
+}
+function maintenance(){
+ return topBlock(4,'下线一台机器，问答还能继续吗？','A、B 两台节点各有一个就绪的生成副本。你要维护 A，要求整个过程中至少有两个可用副本。C 节点有足够的备用 GPU。')+
+ `<section class="paper"><h2>滚动维护演练</h2><div id="nodeMap"></div>
+ <div class="cmdrow">${['禁止 A 接新 Pod','在 C 启动副本','确认 C 已就绪','排空 A','核验问答请求'].map((t,i)=>'<button class="slab" data-a="move'+i+'">'+t+'</button>').join('')}</div>
+ <div class="notice" id="trace" role="status"></div>
+ <div class="action"><button class="link" data-a="restart">重新演练</button><button class="link" data-a="advice">查看操作提示</button></div>
+ <div id="maintDone"></div></section>`+
+ notebook([
+ ['Cordon 与 Drain','Cordon 将节点标为不可调度，通常会阻止新的普通 Pod 放上去。在节点上已经运行的 Pod 仍然存在。Drain 尝试通过驱逐等方式让工作负载离开节点。'],
+ ['为什么只看 GPU 数量还不够？','模型需要匹配 GPU 型号、显存和镜像，节点还可能受标签、污点、存储与网络限制。替代副本加载权重、通过就绪检查都需要时间。'],
+ ['谁来约束自愿中断？','可用 PodDisruptionBudget 约束受支持的自愿驱逐。它不能保证硬件故障时仍有足够副本。本题将最低两个就绪副本作为演练条件，省略系统 Pod 和其他特殊工作负载。']
+ ],'维护笔记')+tail(4)
+}
+function drawMaintenance(info=''){
+ const m=progress.maint||0;
+ const nodes=[['A',m>=4?'已排空':m>=1?'禁止新调度，仍就绪':'就绪'],['B','就绪'],['C',m>=3?'就绪':m===2?'加载中':'备用']];
+ $('nodeMap').innerHTML='<div class="lab-stage"><div class="between"><b>Service · 问答服务</b><span class="positive">就绪 '+(m===3?3:2)+' 个</span></div><div class="gridNodes">'+nodes.map(([n,s])=>'<div>'+ic('chip')+'<b>节点 '+n+'</b><small>'+s+'</small></div>').join('')+'</div></div>';
+ const feedback=['先选择需要维护的节点，避免新的普通工作负载继续进入。','A 上的原副本仍在接单。需要准备替代副本。','C 正在加载权重，暂时无法接单。','三个就绪副本，可以安全驱逐 A 上的目标副本。','B 和 C 正在接单，接下来需要验证业务路径。','模拟请求已通过，B、C 均可接单，A 已排空。'];
+ $('trace').textContent=info||feedback[m];
+ document.querySelectorAll('[data-a^="move"]').forEach((b,j)=>{b.disabled=j<m;b.classList.toggle('lit',j<m)});
+ $('maintDone').innerHTML=m===5?'<div class="status-card">'+success(4)+'</div>':''
+}
+function move(n){
+ const m=progress.maint||0;
+ if(n!==m){
+   drawMaintenance(n===3&&m<3?'驱逐受阻。此时排空 A 只会剩下一个就绪副本。':'当前条件不足。'+['先禁止 A 接新 Pod。','先启动备用副本。','先确认 C 服务可用。','先排空 A。','核验业务。'][m]);
+   return
  }
+ progress.maint=m+1;
+ if(m===4)win(4);
+ save();drawMaintenance()
 }
-function recordAndRender(msg){save();render();message(msg)}
-function agentModel(name){return data.models.find(m=>m.name===name)}
-function dependencies(agent){
- return [agent.model,agent.embedding,agent.reranker].filter(Boolean).map(name=>({name,available:(agentModel(name)?.placed.length??0)>0}))
+function review(){
+ return topBlock(5,'三份上线方案，你会签哪份？','固定同一批 100 道业务题和相同并发，候选版本须满足首字 P95 不超过 2 秒、至少答对 95 道、跨范围错误为零。以下为模拟数据。')+
+ `<section class="paper"><h2>交付评审</h2>
+ ${table(['方案','P95 首字','答对','跨范围错误','每秒输出'],[['甲','1.2 秒','98','1','920 Token'],['乙','1.8 秒','96','0','810 Token'],['丙','2.4 秒','97','0','970 Token']])}
+ <div class="chooser">
+ ${select('rollout','哪份可以进入小范围灰度？',['甲','乙','丙'])}
+ ${select('delay','新请求总耗时 9 秒，排队占 7 秒，先查哪里？',['聊天模板的措辞','调度队列、在途请求和资源占用','把所有 Pod 重启'])}
+ ${select('fallback','上线后检索服务故障，问答需要制度依据，怎么办？',['暂停确定性答复，保留可用的人工查询入口','照搬昨日的结果','提高温度再试'])}
+ </div>${task('上线任务','选出满足约定的方案，并为排队与检索故障选择对应处理方式。')}</section>
+ <section class="paper"><h2>自己接管一套集群</h2><p>打开配套控制台，试着缩容生成服务到零，运行文档问答，再恢复副本、查看事件与下载示例 YAML。</p><p><a class="btn" href="./infra-console.html">打开实操控制台 ↗</a></p><small>控制台使用独立模拟数据，进度和本页分别保存。</small></section>`+
+ notebook([
+ ['P95 应该怎么解释？','对一批请求，约 95% 的观测值不超过该分位值。要说明是否包含排队、网络、超时和失败。再结合字间延迟和整体吞吐判断。'],
+ ['上线要观察什么？','同时跟踪 Ready 端点、排队时长、错误率、GPU 利用率和显存。再看实际任务成功率、引用正确率和权限边界。候选版本出现高风险退化时暂停放量，恢复已验证的版本组合。'],
+ ['这套演练如何对应真实架构？','真实平台需要 Kubernetes API、受控身份、设备插件、服务发现、存储、监控与事件持久化。本页用浏览器模拟各项决策，便于重复练习。']
+ ],'验收笔记')+tail(5)
 }
-const agentReady=a=>dependencies(a).every(x=>x.available);
-function runAgent(id){
- const agent=data.agents.find(a=>a.id===id);
- if(!agent)return;
- const missing=dependencies(agent).filter(m=>!m.available);
- const success=missing.length===0;
- const steps=success?[
- ['输入校验','收到样本问题，完成路由与权限范围检查'],
- ...(agent.embedding?[['文档检索','样本文档《值班手册》返回 2 条片段']]:[]),
- ...(agent.reranker?[['结果重排','保留包含交接负责人和告警升级的片段']]:[]),
- ['推理调用','通过 '+agent.model+' 生成演示结果'],
- ['结果校验','保存模拟输出及运行记录']
- ]:[['依赖检查','以下服务缺少可用副本：'+missing.map(m=>m.name).join('、')]];
- log(success?'AgentRunCompleted':'AgentRunBlocked',agent.name+(success?' 完成一次模拟运行':' 依赖不可用'),agent.ns,success?'Normal':'Warning');
- const run={id:'run-'+data.sequence,agent:agent.name,success,steps,at:stamp()};
- data.runs.unshift(run);data.runs=data.runs.slice(0,50);save();render();runDetail(run.id)
+const lex=[
+ ['AI Infra','为模型训练、推理与智能体运行提供算力、部署、调度、存储和监控的基础设施。'],
+ ['Kubernetes / K8s','以声明式资源管理容器化工作负载的平台。'],
+ ['Node','运行 Pod 的节点，通常是一台物理机或虚拟机。'],
+ ['Pod','Kubernetes 中调度的基本单位，一个 Pod 的容器运行在同一节点上。'],
+ ['Deployment','描述期望副本和更新方式，通过 ReplicaSet 维持 Pod。'],
+ ['Service','为一组后端端点提供稳定的网络访问入口。'],
+ ['Namespace','命名空间，组织同一集群内的资源。访问范围还要配合权限与网络策略。'],
+ ['Scheduler','根据调度条件筛选可用节点，再为 Pod 选择合适的位置。'],
+ ['Device Plugin','设备插件向 kubelet 暴露 GPU 等硬件资源。'],
+ ['nvidia.com/gpu','常见 NVIDIA 设备插件提供的扩展资源名。本实验以整卡为单位。'],
+ ['Ready','Pod 就绪状态。应检查真正的服务可用条件。'],
+ ['Pending','Pod 已被接受，仍待完成调度、镜像准备或其他启动工作。'],
+ ['Probe','启动、存活和就绪探针分别用于启动保护、故障恢复和流量接入。'],
+ ['Cordon','把节点标记为不可调度，已有副本仍可以运行。'],
+ ['Drain','安全迁出节点上的工作负载，需要考虑驱逐约束与替代容量。'],
+ ['PDB','PodDisruptionBudget，约束受支持的自愿驱逐对可用性的影响。'],
+ ['Agent','根据任务和上下文调用模型与工具、推进处理流程的智能体。'],
+ ['Embedding','把问题与文档表示为向量，便于语义检索。'],
+ ['Rerank','重排候选文档，挑选与当前问题更相关的依据。'],
+ ['TTFT','从请求起点到第一个有效生成内容的耗时。'],
+ ['P95','一组测量值中的第 95 百分位数。'],
+ ['YAML','描述资源配置的文本格式。Kubernetes 清单通常包含资源类型、元数据和期望规格。']
+];
+const flash=[
+ ['谁决定先检索再生成？','智能体工作流。Kubernetes 负责放置和维持它依赖的工作负载。'],
+ ['为什么集群空着 8 张卡，4 卡 Pod 仍然排队？','可能每个节点都只剩 2 张。先看单节点可分配资源和事件。'],
+ ['Pod 和 Node 什么关系？','Pod 被调度到一个 Node，Node 可以容纳多个 Pod。'],
+ ['每副本两卡，两副本需要多少？','共四卡，并且每个副本都要在一台节点内取得两卡。'],
+ ['Running 就能接请求吗？','看就绪条件与服务端点，模型可能还在加载权重。'],
+ ['Service 为什么有必要？','Pod 重建后 IP 可能变化。Service 提供稳定地址并路由到后端。'],
+ ['向量检索与重排有什么区别？','前者召回候选，后者再判断候选与问题的相关性。'],
+ ['模型服务健康，为什么智能体仍失败？','还需核对权限、检索工具、依赖端点、上下文和结果校验。'],
+ ['Cordon 后旧 Pod 会怎样？','通常继续运行。要迁出还需安排驱逐和替代副本。'],
+ ['排空前应验证什么？','替代节点的资源、模型就绪、最小可用副本数和中断预算。'],
+ ['首字慢但解码正常怎么办？','分解排队与预填充，检查负载、并发和上下文。'],
+ ['总分更高就能上线吗？','还要独立核对越权、关键事实、性能和恢复要求。']
+];
+function refsPage(){
+ const docs=[['GPU 调度与设备插件','tasks/manage-gpus/scheduling-gpus/'],['调度器','concepts/scheduling-eviction/kube-scheduler/'],['Deployment','concepts/workloads/controllers/deployment/'],['Service','concepts/services-networking/service/'],['探针','concepts/configuration/liveness-readiness-startup-probes/'],['节点维护','tasks/administer-cluster/safely-drain-node/']];
+ popup('学习资料','<p>Kubernetes 官方文档</p>'+docs.map(([label,url])=>'<a target="_blank" rel="noopener" href="https://kubernetes.io/docs/'+url+'">'+label+' ↗</a>').join('')+'<p><a href="./infra-console.html">进入实操控制台 ↗</a></p>')
 }
-
-const routes=[['overview','集群总览','grid'],['models','模型部署','cube'],['agents','智能体编排','bots'],['nodes','GPU 资源','chip'],['events','事件与审计','event']];
-el('brandicon').innerHTML=icon('cube');el('back').insertAdjacentHTML('afterbegin',icon('left'));
-const button=(label,act,i='',secondary=false,extra='')=>'<button class="btn '+(secondary?'alt ':'')+extra+'" data-act="'+act+'">'+(i?icon(i):'')+label+'</button>';
-const pill=(s,kind='')=>'<span class="pill '+kind+'"><i class="dot"></i>'+s+'</span>';
-const headings={
- overview:['集群总览','在同一控制台管理模型服务、智能体依赖和 GPU 分配。'],
- models:['模型部署','设置副本与每副本 GPU 需求，观察调度结果或导出 Kubernetes 清单。'],
- agents:['智能体编排','选择生成、检索与重排服务，并运行一条可追踪的样本任务。'],
- nodes:['GPU 资源','查看每台节点的可分配 GPU，体验排空与恢复对模型副本的影响。'],
- events:['事件与审计','按命名空间和事件级别查看调度、部署及智能体运行记录。']
-};
-function heading(){
- const [title,desc]=headings[active];
- const action=active==='agents'?button('创建智能体','newAgent','add'):active==='overview'||active==='models'?button('部署模型','newModel','add'):active==='nodes'?button('重新调度','reschedule','pulse'):button('导出事件','exportEvents','event',true);
- return '<section class="heading"><div><div class="kicker">K8s / '+routes.find(r=>r[0]===active)[0]+'</div><h1>'+title+'</h1><p class="desc">'+desc+'</p></div><div class="right">'+(active==='overview'?button('重新调度','reschedule','pulse',true):'')+action+'</div></section>'
+function reportText(){
+ return ['AI Infra 与 K8s · 学习笔记',xp()+' / 600 XP',...chapters.map((c,i)=>(i+1)+'. '+c[1]+(progress['win'+i]?' · 已完成':' · 待练习')+'\n'+chapterNotes[i])].join('\n\n')
 }
-function metrics(){
- const capacity=data.nodes.reduce((s,n)=>s+n.capacity,0), used=count(data.models,m=>ready(m)*m.gpu), want=count(data.models,m=>m.count), have=count(data.models,ready);
- const figures=[
- ['GPU 已分配',used+' <small>/ '+capacity+' 张</small>','chip',data.nodes.filter(n=>!n.drained).length+' 台可调度节点'],
- ['模型服务',data.models.length,'cube',data.models.filter(m=>state(m)==='运行中').length+' 个已就绪'],
- ['Ready 副本',have+' <small>/ '+want+'</small>','pulse',want-have+' 个副本待调度'],
- ['智能体',data.agents.length,'bots',data.agents.filter(agentReady).length+' 个依赖可用']];
- return '<div class="stats">'+figures.map(([label,value,i,note])=>'<div class="metric"><div class="metric-head"><span class="sub">'+label+'</span>'+icon(i)+'</div><div class="num">'+value+'</div><div class="sub">'+note+'</div></div>').join('')+'</div>'
-}
-function eventCard(e){
- return '<div class="event"><i class="dot" style="color:'+(e.type==='Warning'?'var(--yellow)':'var(--teal)')+'"></i><div><p>'+escapeText(e.msg)+'</p><span class="tag">'+escapeText(e.reason)+' · '+escapeText(e.ns)+'</span></div><time>'+formatTime(e.at)+'</time></div>'
-}
-function slots(n){return '<div class="slotgrid" aria-label="已分配 '+using(n.name)+' 张，共 '+n.capacity+' 张">'+Array.from({length:n.capacity},(_,i)=>'<i class="slot '+(n.drained?'drained':i<using(n.name)?'used':'')+'"></i>').join('')+'</div>'}
-function titlePanel(title,action=''){return '<div class="panel-head"><h2>'+title+'</h2>'+action+'</div>'}
-function overview(){
- return metrics()+'<div class="columns"><section class="panel">'+titlePanel('GPU 节点分布',button('查看资源','nav-nodes','right',true,'small'))+
- '<div class="panel-body"><div class="node-list">'+data.nodes.map(n=>'<div class="node-line"><div class="nodename">'+icon('server')+'<div><b class="mono">'+n.name+'</b><div class="sub">'+n.gpu+'</div></div></div>'+slots(n)+'<b class="mono">'+using(n.name)+' / '+n.capacity+'</b></div>').join('')+'</div>'+
- '<div class="legend"><span><i class="dot" style="color:#5b9e8f"></i>已分配</span><span><i class="dot" style="color:#50637b"></i>空闲</span><span><i class="dot" style="color:#b88e62"></i>节点已排空</span></div></div></section>'+
- '<section class="panel">'+titlePanel('最近事件',button('查看日志','nav-events','right',true,'small'))+'<div class="panel-body history">'+data.events.slice(0,4).map(eventCard).join('')+'</div></section></div>'+
- '<section class="panel">'+titlePanel('模型工作负载',button('管理部署','nav-models','right',true,'small'))+workloads(data.models,false)+'</section>'
-}
-function workloads(ms,actions){
- return '<div class="scroll"><table class="table"><thead><tr><th>部署实例</th><th>命名空间</th><th>状态</th><th>Ready / 期望</th><th>GPU / 副本</th>'+(actions?'<th>操作</th>':'<th>模型用途</th>')+'</tr></thead><tbody>'+
- ms.map(m=>'<tr><td><b class="mono">'+escapeText(m.name)+'</b><span class="sub">'+catalog[m.model].label+'</span></td><td><span class="mono">'+m.ns+'</span></td><td>'+pill(state(m),state(m)==='运行中'?'ok':m.count?'warn':'')+'</td><td class="mono">'+ready(m)+' / '+m.count+'</td><td class="mono">'+m.gpu+'</td><td>'+
- (actions?'<div class="right">'+button('扩缩容','scale-'+m.name,'',true,'small')+button('清单','yaml-'+m.name,'event',true,'small')+'</div>':catalog[m.model].kind)+'</td></tr>').join('')+'</tbody></table>'+(ms.length?'':'<p class="blank">当前范围没有匹配的部署。</p>')+'</div>'
-}
-const options=(items,selected)=>items.map(([v,l])=>'<option value="'+escapeText(v)+'"'+(v===selected?' selected':'')+'>'+escapeText(l)+'</option>').join('');
-function filters(useSearch,types){
- return '<div class="filter">'+(useSearch?'<input id="search" type="search" placeholder="搜索部署名或模型" aria-label="搜索部署" value="'+escapeText(search)+'">':'')+
- '<select id="scope" aria-label="命名空间">'+options([['all','所有命名空间'],...namespaces.map(n=>[n,n]),...(active==='events'?[['集群','集群事件']]:[])],scope)+'</select>'+
- '<select id="stateFilter" aria-label="状态筛选">'+options([['all','所有状态'],...types.map(n=>[n,n])],statusFilter)+'</select></div>'
-}
-function modelTable(){
- const q=search.trim().toLowerCase();
- return workloads(data.models.filter(m=>(scope==='all'||scope===m.ns)&&(statusFilter==='all'||statusFilter===state(m))&&(!q||(m.name+' '+catalog[m.model].label).toLowerCase().includes(q))),true)
-}
-function models(){return '<section class="panel">'+titlePanel('Deployment',filters(true,['运行中','部分就绪','待调度','已暂停']))+'<div id="filtered">'+modelTable()+'</div></section><p class="notes">每个副本的 GPU 请求必须由同一台节点满足。0 副本会释放资源。扩缩容、排空和恢复会尝试重新放置等待中的副本。</p>'}
-function nodes(){
- return '<section class="panel">'+titlePanel('节点资源池',pill('整卡调度'))+'<div class="scroll"><table class="table"><thead><tr><th>节点 / 可用区</th><th>GPU 类型</th><th>分配情况</th><th>调度状态</th><th>操作</th></tr></thead><tbody>'+
- data.nodes.map(n=>'<tr><td><b class="mono">'+n.name+'</b><span class="sub">'+n.zone+'</span></td><td>'+n.gpu+'</td><td><div style="min-width:145px">'+slots(n)+'</div><span class="sub">'+using(n.name)+' / '+n.capacity+' 张</span></td><td>'+pill(n.drained?'已排空':'可调度',n.drained?'warn':'ok')+'</td><td>'+button(n.drained?'恢复调度':'排空节点','node-'+n.name,'',true,'small')+'</td></tr>').join('')+
- '</tbody></table></div></section><p class="notes">演示中的排空会释放这台节点上的模型副本并尝试迁移。资源不足时，剩余副本保持待调度。调度按空闲整卡模拟，真实 Kubernetes 还会评估驱动、节点标签、污点、驱逐约束和其他资源。</p>'
-}
-function agents(){
- return '<div class="agents section-gap">'+data.agents.map(a=>'<section class="panel agentcard"><div class="row"><span class="brand-mark">'+icon('bots')+'</span>'+pill(agentReady(a)?'依赖就绪':'依赖不可用',agentReady(a)?'ok':'warn')+'</div><h2>'+escapeText(a.name)+'</h2><p class="mono">'+a.id+' / '+a.ns+'</p><div style="display:grid;gap:7px">'+dependencies(a).map(m=>'<div class="sub mono"><i class="dot" style="color:var(--'+(m.available?'teal':'yellow')+')"></i> '+escapeText(m.name)+'</div>').join('')+'</div><div class="pipeline"><span>输入</span>'+icon('right')+(a.embedding?'<span>检索</span>'+icon('right'):'')+(a.reranker?'<span>重排</span>'+icon('right'):'')+'<span>推理</span>'+icon('right')+'<span>校验</span></div>'+button('运行样本','run-'+a.id,'runs')+'</section>').join('')+'</div>'+
- '<section class="panel">'+titlePanel('运行记录')+(data.runs.length?'<div class="scroll"><table class="table"><thead><tr><th>运行</th><th>智能体</th><th>时间</th><th>结果</th><th>操作</th></tr></thead><tbody>'+data.runs.map(r=>'<tr><td class="mono">'+r.id+'</td><td>'+escapeText(r.agent)+'</td><td>'+formatTime(r.at)+'</td><td>'+pill(r.success?'已完成':'已阻断',r.success?'ok':'warn')+'</td><td>'+button('查看步骤','detail-'+r.id,'event',true,'small')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="blank">还没有运行记录。选一个智能体运行样本，查看每个步骤。</p>')+'</section>'
-}
-function eventTable(){
- const found=data.events.filter(e=>(scope==='all'||e.ns===scope)&&(statusFilter==='all'||e.type===statusFilter));
- return '<div class="history panel-body">'+(found.length?found.map(eventCard).join(''):'<p class="blank">当前筛选下没有事件。</p>')+'</div>'
-}
-function events(){return '<section class="panel">'+titlePanel('集群事件',filters(false,['Normal','Warning']))+'<div id="filtered">'+eventTable()+'</div></section>'}
 function render(){
- el('nav').innerHTML=routes.map(([id,label,i])=>'<button class="navbtn" data-act="nav-'+id+'"'+(active===id?' aria-current="page"':'')+'>'+icon(i)+label+'</button>').join('');
- el('main').innerHTML=heading()+({overview,models,agents,nodes,events}[active])();
-}
-
-function modal(title,body){
- const d=el('dialog'),open=d.open;
- d.innerHTML='<div class="panel-head"><h2 id="dialogTitle">'+title+'</h2><button class="flat" data-act="close" aria-label="关闭">'+icon('close')+'</button></div><div class="panel-body">'+body+'</div>';
- if(!open)d.showModal()
-}
-function field(label,id,type='text',attrs=''){return '<label for="'+id+'">'+label+'<input id="'+id+'" name="'+id+'" type="'+type+'" '+attrs+'></label>'}
-function selectField(label,id,opts,selected){return '<label for="'+id+'">'+label+'<select id="'+id+'" name="'+id+'">'+options(opts,selected)+'</select></label>'}
-function footer(label){return '<div id="form-error" class="form-error" role="status"></div><div class="right"><button class="btn" type="submit">'+label+'</button><button type="button" class="btn alt" data-act="close">取消</button></div>'}
-function modelForm(m){
- const edit=Boolean(m),name=m?.name??'';
- modal(edit?'调整副本 · '+escapeText(name):'部署模型','<form class="form" data-form="'+(edit?'scale':'model')+'" data-name="'+escapeText(name)+'">'+
- (edit?'':field('Deployment 名称','name','text','required maxlength="63" pattern="[a-z0-9]([a-z0-9-]*[a-z0-9])?" placeholder="例如 qwen-canary"')+
- '<div class="form-grid">'+selectField('模型','model',Object.entries(catalog).map(([k,v])=>[k,v.label]),'qwen')+selectField('命名空间','ns',namespaces.map(n=>[n,n]),'inference')+'</div>')+
- '<div class="form-grid">'+field('期望副本','replicas','number','required min="0" max="32" value="'+(m?.count??1)+'"')+
- (edit?'<label>每副本 GPU<input value="'+m.gpu+'" disabled></label>':field('每副本 GPU','gpu','number','required min="1" max="8" value="1"'))+'</div>'+
- '<p class="sub">GPU 以整卡计。调度先保留已运行的副本，无法放置的新副本继续等待。</p>'+footer(edit?'保存副本数':'创建部署')+'</form>')
-}
-function agentForm(){
- const byKind=k=>data.models.filter(m=>catalog[m.model].kind===k).map(m=>[m.name,m.name+' · '+m.ns]);
- const gen=byKind('文本生成');
- if(!gen.length){modal('创建智能体','<p class="blank">需要先部署一个文本生成模型。</p>'+button('部署模型','newModel','add'));return}
- modal('创建智能体','<form class="form" data-form="agent">'+field('智能体名称','name','text','required maxlength="36" placeholder="例如 交接手册助手"')+
- selectField('命名空间','ns',namespaces.map(n=>[n,n]),'agents')+selectField('生成服务','model',gen)+
- selectField('检索服务','embedding',[['','跳过检索'],...byKind('向量检索')],'')+
- selectField('重排服务','reranker',[['','跳过重排'],...byKind('重排')],'')+'<p class="sub">可以引用不同命名空间内的部署。运行前会检查每个依赖是否至少有一个 Ready 副本。</p>'+footer('创建工作流')+'</form>')
-}
-function formError(msg){el('form-error').textContent=msg}
-function submit(form){
- const values=Object.fromEntries(new FormData(form).entries()),kind=form.dataset.form;
- if(kind==='agent'){
-   const name=values.name.trim();
-   if(!name)return formError('请输入非空名称。');
-   if(data.agents.some(a=>a.name===name))return formError('已有同名智能体。');
-   if(values.reranker&&!values.embedding)return formError('请同时选择检索服务，重排需要候选片段。');
-   const id='agent-'+(++data.sequence);
-   data.agents.push({name,id,ns:values.ns,model:values.model,embedding:values.embedding||null,reranker:values.reranker||null});
-   log('AgentCreated',name+' 已保存工作流',values.ns);
- }else{
-   const count=Number(values.replicas);
-   if(kind==='scale'){
-     const current=agentModel(form.dataset.name);
-     current.count=count;current.placed.splice(count);
-     log('ScalingReplicaSet',current.name+' 期望副本设为 '+count,current.ns)
-   }else{
-     if(agentModel(values.name))return formError('已有同名部署，请使用另一个名称。');
-     const gpu=Number(values.gpu);
-     if(catalog[values.model].kind!=='文本生成'&&gpu!==1)return formError('本演示的检索与重排模板按每副本 1 张卡运行。');
-     if(catalog[values.model].kind==='文本生成'&&![1,2,4,8].includes(gpu))return formError('生成模型请选 1、2、4 或 8 张 GPU，以匹配示例模型的张量并行设置。');
-     data.models.unshift({name:values.name,model:values.model,ns:values.ns,count,gpu,placed:[]});
-     log('DeploymentCreated',values.name+' 已创建，期望 '+count+' 副本',values.ns)
-   }
-   schedule()
+ $('page').innerHTML=[landing,gpuPage,deployPage,workflow,maintenance,review][state.level]();
+ for(const input of document.querySelectorAll('#page input,#page select')){
+  if(progress.inputs?.[input.id]!==undefined)input.value=progress.inputs[input.id]
  }
- el('dialog').close();
- recordAndRender(kind==='agent'?'智能体已创建':'部署状态已更新');
+ draw()
 }
-function runDetail(id){
- const r=data.runs.find(x=>x.id===id);
- modal(escapeText(r.agent)+' · 模拟运行','<div class="row">'+pill(r.success?'运行完成':'运行阻断',r.success?'ok':'warn')+'<span class="sub mono">'+r.id+' · '+formatTime(r.at)+'</span></div><div class="timeline">'+r.steps.map(([l,s])=>'<p><b>'+l+'</b><br><span class="desc">'+escapeText(s)+'</span></p>').join('')+'</div>'+
- (r.success?'<p class="notes">样本输出　交接前确认未处理告警、负责人和升级联系人。此文本来自预置样例。</p>':'<p class="notes">先在模型部署或 GPU 资源页面恢复依赖，再运行本样本。</p>'))
+function draw(){
+ const i=state.level;
+ if(i===1)drawGPU();
+ if(i===2)drawDeploy();
+ if(i===3)drawFlow();
+ if(i===4)drawMaintenance()
 }
-function manifest(m){
- const c=catalog[m.model],args=[...c.args];
- if(c.kind==='文本生成'&&m.gpu>1)args.push('--tensor-parallel-size',String(m.gpu));
- return ['apiVersion: apps/v1','kind: Deployment','metadata:','  name: '+m.name,'  namespace: '+m.ns,'spec:','  replicas: '+m.count,'  selector:','    matchLabels:','      app: '+m.name,'  template:','    metadata:','      labels:','        app: '+m.name,'    spec:','      containers:','        - name: model','          image: '+c.image,'          args:',...args.map(x=>'            - '+JSON.stringify(x)),'          ports:','            - containerPort: '+c.port,'          resources:','            limits:','              nvidia.com/gpu: '+m.gpu].join('\n')+'\n'
+function show(i,scroll=true){
+ if($('modal').open)$('modal').close();
+ state.level=i;progress.last=i;save();nav();render();
+ if(scroll)window.scrollTo({top:0,behavior:'instant'})
 }
-function showManifest(name){
- const m=agentModel(name);
- modal('Kubernetes Deployment 清单','<p class="desc">示例使用公开模型标识。实际部署前需配置 GPU 设备插件、镜像版本、模型许可和访问凭据。</p><pre class="manifest" id="manifest"></pre>'+button('下载 YAML','download-'+name,'event'));
- el('manifest').textContent=manifest(m)
+function verify(hint){
+ const i=state.level;
+ let ok=false,help='';
+ if(i===1){ok=num('replicas')===2&&num('gpu')>=2&&!place().waiting;help='每台只有两张空卡。选择两个副本、每个副本两卡，并确认有两台可用节点。'}
+ if(i===2){ok=readiness().ok;help='前八次探测都发生在权重加载完成之前。失败阈值至少 9 次，观察到第 80 秒，核对就绪条件与服务地址。'}
+ if(i===3){ok=!flowProblem();help=flowProblem()||'工作流已连接，可以检查答案。'}
+ if(i===5){ok=num('rollout')===2&&num('delay')===2&&num('fallback')===1;help='先看权限红线，再看答题和延迟门槛。排队慢要查资源，缺依据时让人工接管。'}
+ if(ok&&!hint){
+   win(i);
+   $('hint').innerHTML='<div class="positive">'+(i===3?'模拟结果已通过引用检查，依据《借用手册》第 2 条，归还时需登记设备编号。':'')+chapterNotes[i]+'</div><div class="action">'+next(i)+'</div>';
+ }else $('hint').textContent=help;
+ reveal('hint')
 }
-function download(text,name,mime){
- const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
-}
-function nodeAction(name){
- const n=data.nodes.find(x=>x.name===name);
- if(!n.drained){
-   modal('排空 '+name,'<p class="desc">此操作停止向节点分配新副本，并尝试把该节点上的 '+using(name)+' 张 GPU 所对应的工作负载迁移到其他节点。</p><div style="margin-top:16px" class="right">'+button('确认排空','drain-'+name)+button('取消','close','',true)+'</div>');
-   return;
+function handle(a){
+ const i=state.level;
+ if(/^go[0-5]$/.test(a)){show(+a.slice(-1));return}
+ if(a==='why')why();
+ if(a.startsWith('answer'))answer(+a.slice(-1));
+ if(a==='nextQ'){$('qbox').outerHTML=quiz();$('qbox').scrollIntoView({block:'nearest'})}
+ if(a==='again'||a==='restart'){
+  if(i===0)progress.question=0;
+  if(i===4)progress.maint=0;
+  save();render()
  }
- n.drained=false;log('NodeUncordoned',name+' 恢复调度');schedule();recordAndRender('节点恢复调度')
-}
-function refreshTable(){
- if(!el('filtered'))return;
- el('filtered').innerHTML=active==='models'?modelTable():eventTable()
-}
-function control(a){
- if(a.startsWith('nav-')){active=a.slice(4);search='';scope=statusFilter='all';render();window.scrollTo(0,0);return}
- if(a.startsWith('scale-'))return modelForm(agentModel(a.slice(6)));
- if(a.startsWith('yaml-'))return showManifest(a.slice(5));
- if(a.startsWith('run-'))return runAgent(a.slice(4));
- if(a.startsWith('detail-'))return runDetail(a.slice(7));
- if(a.startsWith('node-'))return nodeAction(a.slice(5));
- if(a.startsWith('download-'))return download(manifest(agentModel(a.slice(9))),a.slice(9)+'.yaml','text/yaml');
- if(a.startsWith('drain-')){
-   const name=a.slice(6);const n=data.nodes.find(n=>n.name===name);
-   n.drained=true;
-   for(const m of data.models)m.placed=m.placed.filter(p=>p!==name);
-   log('NodeDrained',name+' 停止调度，已尝试迁移副本','集群','Warning');
-   schedule();el('dialog').close();recordAndRender('节点已排空');return
+ if(a.startsWith('put')||a==='emptyFlow'||a==='undo'){
+   const path=progress.flow||[];
+   if(a==='undo')path.pop();
+   if(a==='emptyFlow')path.length=0;
+   if(a.startsWith('put')&&!path.includes(+a.slice(-1)))path.push(+a.slice(-1));
+   progress.flow=path;save();drawFlow();$('hint').textContent=''
  }
- if(a==='newModel')return modelForm();
- if(a==='newAgent')return agentForm();
- if(a==='reschedule'){schedule();recordAndRender('调度检查完成')}
- if(a==='exportEvents')download(JSON.stringify(data.events,null,2),'infra-events.json','application/json');
- if(a==='close')el('dialog').close();
- if(a==='reset')modal('恢复样本集群？','<p class="desc">会重置当前浏览器中的部署、智能体、GPU 和运行记录。</p><div style="margin-top:16px" class="right">'+button('恢复样本','resetNow')+button('取消','close','',true)+'</div>');
- if(a==='resetNow'){data=seed();active='overview';search='';scope=statusFilter='all';el('dialog').close();recordAndRender('已恢复样本')};
- if(a==='about')modal('架构与资料','<div class="box"><p><b>模型部署</b>　按 Deployment 的期望副本与 GPU 需求模拟放置，记录 Ready 与待调度的差异。</p><p><b>智能体</b>　工作流引用推理、检索和重排部署。样本运行记录依赖检查与各阶段的执行结果。</p><p><b>运行环境</b>　控制台状态保存在当前浏览器。调度、事件、就绪和样本推理均为模拟，YAML 可下载后按实际集群调整。</p><p><a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/" target="_blank" rel="noopener">GPU 设备插件与调度</a></p><p><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Deployment 官方文档</a></p><p><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" target="_blank" rel="noopener">kube-scheduler 官方文档</a></p></div>')
+ if(a.startsWith('move'))move(+a.slice(-1));
+ if(a==='advice')drawMaintenance('先禁止 A 接新 Pod，给 C 启动副本并确认就绪，最后排空 A 和核验问答。');
+ if(a==='verify'||a==='clue')verify(a==='clue');
+if(a==='refs')refsPage();
+if(a==='dict'){popup('随查术语 · '+lex.length+' 条','<div id="terms"></div>',true);dict()}
+if(a==='record')record();
+if(a==='report')report();
+if(a==='flash'||a==='shuffle'){deck=flash.map((_,j)=>j);if(a==='shuffle')for(let j=deck.length-1;j>0;j--){let n=Math.floor(Math.random()*(j+1));[deck[j],deck[n]]=[deck[n],deck[j]]}fi=0;flip=false;showFlash()}
+if(a==='flip'){flip=!flip;showFlash()}
+if(a==='nextcard'||a==='prevcard'){fi=(fi+deck.length+(a==='nextcard'?1:-1))%deck.length;flip=false;showFlash()}
+if(a==='close')$('modal').close();
+if(a==='download'){let file=new Blob(['\ufeff',reportText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='AI-Infra-学习笔记.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+if(a==='reset')popup('重新开始？','<p>会清除这个浏览器里本实验室的进度、积分和练习记录。已经下载的学习笔记不受影响。</p><div class="action">'+btn('取消','record',true,'')+btn('清除并重新开始','resetAll',false,'reset')+'</div>');
+if(a==='resetAll'){progress={};save();show(0)}
 }
-document.addEventListener('click',e=>{
- const target=e.target.closest('[data-act]');
- if(target&&!target.disabled){e.preventDefault();control(target.dataset.act)}
-});
-document.addEventListener('submit',e=>{if(e.target.dataset.form){e.preventDefault();submit(e.target)}});
-document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;refreshTable()}});
-document.addEventListener('change',e=>{
- if(e.target.id==='scope'){scope=e.target.value;refreshTable()}
- if(e.target.id==='stateFilter'){statusFilter=e.target.value;refreshTable()}
-});
-render();
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b&&!b.disabled)handle(b.dataset.a)});
+document.addEventListener('input',e=>{
+   const el=e.target;
+   if(el.id==='findterm'){dict(el.value);return}
+   if(!el.closest('#page')||!el.id)return;
+   progress.inputs=progress.inputs||{};
+   progress.inputs[el.id]=el.value;
+   save();draw();
+   if($('hint'))$('hint').textContent=''
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('modal').open&& !e.target.matches('input,select')){e.preventDefault();handle('dict')}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}});
+show(Number.isInteger(progress.last)&&chapters[progress.last]?progress.last:0,false);
 </script></body></html>

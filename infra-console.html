@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>AI Infra Console · Kubernetes 统一编排</title>
+<style>
+:root{color-scheme:dark;--bg:#10151e;--nav:#141a24;--pane:#171f2b;--pane2:#1c2634;--border:#2b3949;--ink:#edf5fb;--sub:#9cacc0;--faint:#7e93aa;--teal:#61efd0;--blue:#83adff;--purple:#bcacff;--yellow:#f7cd82;--rose:#ff9b98;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-width:320px}h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer}button{border:0;background:none}a{color:#96baff;text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:3px}button:disabled{opacity:.47;cursor:default}:is(button,a,input,select){-webkit-tap-highlight-color:transparent}button .ico{pointer-events:none}.ico{width:18px;height:18px;vertical-align:middle;flex:none}.app{min-height:100vh;display:grid;grid-template-columns:226px minmax(0,1fr)}aside{display:flex;flex-direction:column;background:var(--nav);border-right:1px solid var(--border);position:sticky;top:0;height:100dvh;padding:23px 15px;gap:25px}.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-size:17px;letter-spacing:.02em;font-weight:750}.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid #448b83;border-radius:8px;color:var(--teal);background:#1a383b}.brand-mark .ico{width:21px;height:21px}.aside-title{margin:0 10px 9px;font-size:11px;font-weight:700;color:var(--faint);letter-spacing:.1em}.navbtn{display:flex;align-items:center;gap:11px;width:100%;padding:13px 10px;margin:3px 0;color:var(--sub);border-radius:7px;text-align:left}.navbtn:hover,.navbtn:focus-visible{background:#233042}.navbtn[aria-current]{color:var(--teal);background:#1b343a;font-weight:650}.navbtn[aria-current] .ico{stroke:var(--teal)}.aside-end{margin-top:auto;border-top:1px solid var(--border);padding:14px 10px 0}.aside-end a{display:flex;align-items:center;gap:8px;margin-bottom:12px}.aside-end small{color:var(--sub);line-height:1.7}.main{min-width:0}.top{height:66px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:0 clamp(17px,3.1vw,44px);gap:15px}.top .scope{font-size:13px;color:var(--sub)}.top .scope b{color:var(--ink);margin-left:8px}.right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:7px;color:var(--sub);background:#243246;padding:5px 9px;border-radius:5px;font-size:12px;white-space:nowrap}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}.ok{color:var(--teal);background:#1d383a}.warn{color:var(--yellow);background:#3b3229}.err{color:var(--rose);background:#3d2932}.flat{display:inline-flex;align-items:center;gap:6px;padding:7px;color:var(--sub)}.flat:hover{color:var(--ink);background:#263345;border-radius:5px}main{padding:26px clamp(17px,3.1vw,44px) 54px;max-width:1560px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:25px}.kicker{font:12px/1.5 Consolas,monospace;letter-spacing:.08em;color:var(--teal);margin-bottom:7px}h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.025em;font-weight:750}h2{font-size:17px}h3{font-size:15px}.desc{color:var(--sub);line-height:1.65;margin-top:7px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#10372e;font-weight:740;padding:9px 14px;min-height:39px;border-radius:6px;border:1px solid transparent;white-space:nowrap}.btn:hover{background:#adffe9}.btn.alt{background:#1a2330;color:var(--ink);border-color:#394a5d;font-weight:600}.btn.alt:hover{background:#2b3949}.btn.small{padding:5px 10px;min-height:31px;font-size:12px}.btn .ico{width:16px;height:16px}.sub{font-size:12px;color:var(--sub)}.mono{font-family:Consolas,"Segoe UI",monospace;font-variant-numeric:tabular-nums}.num{font:700 28px/1.25 Consolas,"Segoe UI",monospace;letter-spacing:-.055em}.metric small{font-size:14px;font-family:"Segoe UI",sans-serif;color:var(--sub);font-weight:500;letter-spacing:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.metric,.panel{min-width:0;background:var(--pane);border:1px solid var(--border);border-radius:9px}.metric{padding:15px 16px;min-height:106px;display:grid;gap:4px}.metric-head,.panel-head,.row{display:flex;justify-content:space-between;align-items:center;gap:11px}.metric-head .ico{color:var(--blue)}.panel-head{padding:17px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}.panel-body{padding:17px 16px}.columns{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(265px,1fr);gap:16px;margin-bottom:17px}.node-list{display:grid;gap:15px}.node-line{display:grid;grid-template-columns:minmax(126px,auto) 1fr 48px;gap:12px;align-items:center}.nodename{display:flex;gap:9px;align-items:center}.nodename .ico{color:#8aacbc}.slotgrid{display:flex;gap:5px}.slot{flex:1;min-width:0;height:24px;background:#263445;border:1px solid #35465a;border-radius:4px}.slot.used{background:#315e59;border-color:#438b7c}.slot.drained{background:#514032;border-color:#7b6249}.slot.held{background:#755f9c;border-color:#9e88c5}.legend{border-top:1px solid var(--border);margin-top:17px;padding-top:12px;display:flex;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:12px}.legend i{margin-right:3px}.history{display:grid;gap:13px}.event{display:grid;grid-template-columns:9px 1fr auto;align-items:start;gap:8px;font-size:13px}.event .dot{margin-top:6px}.event p{line-height:1.45;color:#cedbea;overflow-wrap:anywhere}.event time{color:var(--sub);font-size:11px}.event .tag{display:block;color:var(--sub);font-size:11px;margin-top:3px}.scroll{overflow:auto}.table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}.table th,.table td{padding:12px 15px;border-bottom:1px solid var(--border);vertical-align:middle;white-space:nowrap}.table th{font-size:12px;color:var(--sub);font-weight:600;background:#1a2330}.table tr:last-child td{border:0}.table td:first-child b{display:block}.table .sub{margin-top:3px;display:block}.table td .right{gap:5px}.filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filter :is(input,select),.form :is(input,select){background:#111a25;border:1px solid #3a4d62;border-radius:6px;padding:8px 10px;min-height:37px}.filter input{width:min(230px,100%)}.blank{padding:22px;color:var(--sub);line-height:1.7}.section-gap{margin-bottom:16px}.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.agentcard{padding:18px}.agentcard h2{margin:13px 0 5px}.agentcard p,.box p{line-height:1.65;color:var(--sub);margin-bottom:12px}.pipeline{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:11px 0 16px}.pipeline .ico{width:14px;color:var(--sub)}.pipeline span{padding:6px 8px;border:1px solid var(--border);border-radius:5px;background:#202b3a;font-size:12px}.form{display:grid;gap:13px}.form label{display:grid;gap:6px;color:#c7d6e6}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form .sub{line-height:1.75}.form-error{background:#3c2c30;color:#ffb0a7;padding:9px 12px;border-radius:5px;line-height:1.6}.form-error:empty{display:none}dialog{width:min(550px,94vw);max-height:90dvh;border:1px solid #4a5e72;border-radius:12px;background:var(--pane);color:var(--ink);padding:0}dialog::backdrop{background:#080c14b8}dialog .panel-body{padding:18px}.manifest{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;background:#101820;border:1px solid var(--border);padding:13px;color:#b0f3db;max-height:48vh;overflow:auto}.toast{position:fixed;bottom:18px;right:20px;max-width:min(450px,94vw);background:#213e48;border:1px solid #479486;border-radius:7px;color:#defff4;padding:11px 16px;z-index:3;line-height:1.55}.toast[hidden]{display:none}.notes{color:var(--sub);font-size:12px;line-height:1.75;margin-top:16px}.timeline{display:grid;gap:3px}.timeline p{border-bottom:1px solid var(--border);padding:9px 0}.timeline b{color:var(--teal)}.badge{font-size:11px;color:var(--purple);background:#302c48;border-radius:4px;padding:4px 7px}.sidebar-toggle{display:none}
+@media(max-width:1050px){.app{grid-template-columns:181px minmax(0,1fr)}.agents{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.app{display:block}aside{height:auto;position:static;gap:9px;padding:13px 17px;border-right:0;border-bottom:1px solid var(--border)}aside nav{display:flex;overflow:auto;gap:5px}.navbtn{width:auto;min-width:max-content;padding:8px 9px}.aside-title,.aside-end{display:none}.top{height:auto;min-height:57px;padding-block:10px}.top .right{gap:5px}.columns{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:490px){main{padding-top:20px}.top .scope{font-size:11px}.top .flat{padding:4px;font-size:11px}.top .pill{font-size:10px}.node-line{grid-template-columns:1fr 48px;gap:5px}.slotgrid{grid-row:2;grid-column:1/3}.agents,.form-grid{grid-template-columns:1fr}.metric{min-height:92px}.num{font-size:24px}}
+</style></head><body>
+<div class="app">
+<aside><div class="brand"><span class="brand-mark" id="brandicon"></span> AI Infra Console</div><div><div class="aside-title">编排工作台</div><nav id="nav" aria-label="控制台导航"></nav></div><div class="aside-end"><a href="./ai-infra.html" id="back">返回实验室</a><small>浏览器模拟环境<br>工作区状态保存在本机</small></div></aside>
+<div class="main"><header class="top"><div class="scope">Kubernetes <b>infra-sandbox</b></div><div class="right"><span class="pill ok"><i class="dot"></i> 模拟集群</span><button class="flat" data-act="about">架构与资料</button><button class="flat" data-act="reset">重置演示</button></div></header><main id="main"></main></div>
+</div><dialog id="dialog" aria-labelledby="dialogTitle"></dialog><div class="toast" id="toast" role="status" hidden></div><script>
+'use strict';
+const icons={
+ cube:'m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ bots:'M5 6h14v14H5zM9 12v2m6-2v2M8 17h8M12 2v4M2 10v6m20-6v6',
+ chip:'M5 5h14v14H5zm4 4h6v6H9zm0-7v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+ event:'M5 3h14v18H5zm3 5h8m-8 4h8m-8 4h6',
+ add:'M12 4v16M4 12h16',left:'M20 12H4m6-6-6 6 6 6',right:'M4 12h16m-6-6 6 6-6 6',
+ arr:'M3 6h18M5 12h14m-10 6h6',runs:'M5 3l15 9-15 9z',close:'M5 5l14 14M5 19 19 5',
+ server:'M3 4h18v7H3zm0 9h18v7H3zm3-6h.1M6 16h.1',pulse:'M3 12h4l3-7 4 14 3-7h4'
+};
+const icon=name=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+const el=id=>document.getElementById(id);
+const escapeText=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stamp=()=>new Date().toISOString();
+const formatTime=x=>new Date(x).toLocaleTimeString('zh-CN',{hour12:false});
+const namespaces=['inference','agents','research'];
+const catalog={
+ qwen:{label:'Qwen2.5-7B-Instruct',kind:'文本生成',source:'Qwen/Qwen2.5-7B-Instruct',image:'vllm/vllm-openai:latest',args:['--model','Qwen/Qwen2.5-7B-Instruct','--host','0.0.0.0'],port:8000,gpu:1},
+ llama:{label:'Llama-3.1-8B-Instruct',kind:'文本生成',source:'meta-llama/Llama-3.1-8B-Instruct',image:'vllm/vllm-openai:latest',args:['--model','meta-llama/Llama-3.1-8B-Instruct','--host','0.0.0.0'],port:8000,gpu:1},
+ bge:{label:'BGE-M3',kind:'向量检索',source:'BAAI/bge-m3',image:'ghcr.io/huggingface/text-embeddings-inference:latest',args:['--model-id','BAAI/bge-m3'],port:80,gpu:1},
+ rerank:{label:'BGE-Reranker-v2-M3',kind:'重排',source:'BAAI/bge-reranker-v2-m3',image:'ghcr.io/huggingface/text-embeddings-inference:latest',args:['--model-id','BAAI/bge-reranker-v2-m3'],port:80,gpu:1}
+};
+function seed(){
+ const nodes=[
+ {name:'gpu-a100-01',gpu:'A100 · 80 GB',capacity:8,zone:'cn-east-a',drained:false},
+ {name:'gpu-a100-02',gpu:'A100 · 80 GB',capacity:8,zone:'cn-east-b',drained:false},
+ {name:'gpu-l40s-01',gpu:'L40S · 48 GB',capacity:4,zone:'cn-east-a',drained:false},
+ {name:'gpu-l40s-02',gpu:'L40S · 48 GB',capacity:4,zone:'cn-east-b',drained:false}];
+ const deployed=[
+ ['qwen-production','inference','qwen',4,2,['gpu-a100-01','gpu-a100-02','gpu-a100-01','gpu-a100-02']],
+ ['llama-research','research','llama',2,2,['gpu-a100-01','gpu-a100-02']],
+ ['bge-embedding','inference','bge',2,1,['gpu-l40s-01','gpu-l40s-02']],
+ ['bge-reranker','inference','rerank',2,1,['gpu-l40s-01','gpu-l40s-02']]
+ ];
+ const agents=[
+ {name:'文档问答',id:'document-qa',ns:'agents',model:'qwen-production',embedding:'bge-embedding',reranker:'bge-reranker'},
+ {name:'文本归纳',id:'summarize',ns:'agents',model:'qwen-production',embedding:null},
+ {name:'实验报告',id:'research-report',ns:'research',model:'llama-research',embedding:null}];
+ const now=Date.now();
+ const events=[
+ ['Scheduled','qwen-production 有 4 个 Ready 副本','inference',1],
+ ['Ready','文档问答的模型依赖已就绪','agents',4],
+ ['NodeReady','gpu-l40s-02 已加入 GPU 资源池','集群',11]
+ ].map(([reason,msg,ns,min],i)=>({id:'seed-'+i,reason,msg,ns,type:'Normal',at:new Date(now-min*60000).toISOString()}));
+ return {nodes,agents,events,runs:[],models:deployed.map(([name,ns,model,count,gpu,placed])=>({name,ns,model,count,gpu,placed})),sequence:0}
+}
+const storageKey='sanctuary.infra.console.v1';
+let data;
+try{
+ data=JSON.parse(localStorage.getItem(storageKey)||'null');
+ if(!Array.isArray(data?.models)||!Array.isArray(data.nodes)||!Array.isArray(data.events)||!Array.isArray(data.agents)||!Array.isArray(data.runs))data=seed();
+}catch{data=seed()}
+let active='overview', search='', scope='all', statusFilter='all', timer;
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(data))}catch{}}
+function message(s){
+ el('toast').textContent=s;el('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>el('toast').hidden=true,2700)
+}
+function log(reason,msg,ns='集群',type='Normal'){
+ data.sequence++;
+ data.events.unshift({id:'event-'+data.sequence,reason,msg,ns,type,at:stamp()});
+ data.events=data.events.slice(0,100);
+}
+const using=name=>data.models.reduce((sum,m)=>sum+m.placed.filter(n=>n===name).length*m.gpu,0);
+const ready=m=>m.placed.length;
+function state(m){return m.count===0?'已暂停':ready(m)===m.count?'运行中':ready(m)?'部分就绪':'待调度'}
+const count=(ms,fn)=>ms.reduce((s,m)=>s+fn(m),0);
+function schedule(){
+ for(const m of data.models){
+   const before=ready(m);
+   if(before===m.count)continue;
+   while(m.placed.length<m.count){
+     const candidates=data.nodes.filter(n=>!n.drained&&n.capacity-using(n.name)>=m.gpu);
+     if(!candidates.length)break;
+     candidates.sort((a,b)=>(using(a.name)/a.capacity)-(using(b.name)/b.capacity));
+     m.placed.push(candidates[0].name);
+   }
+   if(before<ready(m))log('Scheduled',m.name+' 放置 '+(ready(m)-before)+' 个副本',m.ns);
+   if(ready(m)<m.count)log('FailedScheduling',m.name+' 还差 '+(m.count-ready(m))+' 个副本，单节点需要 '+m.gpu+' 张空闲 GPU',m.ns,'Warning');
+ }
+}
+function recordAndRender(msg){save();render();message(msg)}
+function agentModel(name){return data.models.find(m=>m.name===name)}
+function dependencies(agent){
+ return [agent.model,agent.embedding,agent.reranker].filter(Boolean).map(name=>({name,available:(agentModel(name)?.placed.length??0)>0}))
+}
+const agentReady=a=>dependencies(a).every(x=>x.available);
+function runAgent(id){
+ const agent=data.agents.find(a=>a.id===id);
+ if(!agent)return;
+ const missing=dependencies(agent).filter(m=>!m.available);
+ const success=missing.length===0;
+ const steps=success?[
+ ['输入校验','收到样本问题，完成路由与权限范围检查'],
+ ...(agent.embedding?[['文档检索','样本文档《值班手册》返回 2 条片段']]:[]),
+ ...(agent.reranker?[['结果重排','保留包含交接负责人和告警升级的片段']]:[]),
+ ['推理调用','通过 '+agent.model+' 生成演示结果'],
+ ['结果校验','保存模拟输出及运行记录']
+ ]:[['依赖检查','以下服务缺少可用副本：'+missing.map(m=>m.name).join('、')]];
+ log(success?'AgentRunCompleted':'AgentRunBlocked',agent.name+(success?' 完成一次模拟运行':' 依赖不可用'),agent.ns,success?'Normal':'Warning');
+ const run={id:'run-'+data.sequence,agent:agent.name,success,steps,at:stamp()};
+ data.runs.unshift(run);data.runs=data.runs.slice(0,50);save();render();runDetail(run.id)
+}
+
+const routes=[['overview','集群总览','grid'],['models','模型部署','cube'],['agents','智能体编排','bots'],['nodes','GPU 资源','chip'],['events','事件与审计','event']];
+el('brandicon').innerHTML=icon('cube');el('back').insertAdjacentHTML('afterbegin',icon('left'));
+const button=(label,act,i='',secondary=false,extra='')=>'<button class="btn '+(secondary?'alt ':'')+extra+'" data-act="'+act+'">'+(i?icon(i):'')+label+'</button>';
+const pill=(s,kind='')=>'<span class="pill '+kind+'"><i class="dot"></i>'+s+'</span>';
+const headings={
+ overview:['集群总览','在同一控制台管理模型服务、智能体依赖和 GPU 分配。'],
+ models:['模型部署','设置副本与每副本 GPU 需求，观察调度结果或导出 Kubernetes 清单。'],
+ agents:['智能体编排','选择生成、检索与重排服务，并运行一条可追踪的样本任务。'],
+ nodes:['GPU 资源','查看每台节点的可分配 GPU，体验排空与恢复对模型副本的影响。'],
+ events:['事件与审计','按命名空间和事件级别查看调度、部署及智能体运行记录。']
+};
+function heading(){
+ const [title,desc]=headings[active];
+ const action=active==='agents'?button('创建智能体','newAgent','add'):active==='overview'||active==='models'?button('部署模型','newModel','add'):active==='nodes'?button('重新调度','reschedule','pulse'):button('导出事件','exportEvents','event',true);
+ return '<section class="heading"><div><div class="kicker">K8s / '+routes.find(r=>r[0]===active)[0]+'</div><h1>'+title+'</h1><p class="desc">'+desc+'</p></div><div class="right">'+(active==='overview'?button('重新调度','reschedule','pulse',true):'')+action+'</div></section>'
+}
+function metrics(){
+ const capacity=data.nodes.reduce((s,n)=>s+n.capacity,0), used=count(data.models,m=>ready(m)*m.gpu), want=count(data.models,m=>m.count), have=count(data.models,ready);
+ const figures=[
+ ['GPU 已分配',used+' <small>/ '+capacity+' 张</small>','chip',data.nodes.filter(n=>!n.drained).length+' 台可调度节点'],
+ ['模型服务',data.models.length,'cube',data.models.filter(m=>state(m)==='运行中').length+' 个已就绪'],
+ ['Ready 副本',have+' <small>/ '+want+'</small>','pulse',want-have+' 个副本待调度'],
+ ['智能体',data.agents.length,'bots',data.agents.filter(agentReady).length+' 个依赖可用']];
+ return '<div class="stats">'+figures.map(([label,value,i,note])=>'<div class="metric"><div class="metric-head"><span class="sub">'+label+'</span>'+icon(i)+'</div><div class="num">'+value+'</div><div class="sub">'+note+'</div></div>').join('')+'</div>'
+}
+function eventCard(e){
+ return '<div class="event"><i class="dot" style="color:'+(e.type==='Warning'?'var(--yellow)':'var(--teal)')+'"></i><div><p>'+escapeText(e.msg)+'</p><span class="tag">'+escapeText(e.reason)+' · '+escapeText(e.ns)+'</span></div><time>'+formatTime(e.at)+'</time></div>'
+}
+function slots(n){return '<div class="slotgrid" aria-label="已分配 '+using(n.name)+' 张，共 '+n.capacity+' 张">'+Array.from({length:n.capacity},(_,i)=>'<i class="slot '+(n.drained?'drained':i<using(n.name)?'used':'')+'"></i>').join('')+'</div>'}
+function titlePanel(title,action=''){return '<div class="panel-head"><h2>'+title+'</h2>'+action+'</div>'}
+function overview(){
+ return metrics()+'<div class="columns"><section class="panel">'+titlePanel('GPU 节点分布',button('查看资源','nav-nodes','right',true,'small'))+
+ '<div class="panel-body"><div class="node-list">'+data.nodes.map(n=>'<div class="node-line"><div class="nodename">'+icon('server')+'<div><b class="mono">'+n.name+'</b><div class="sub">'+n.gpu+'</div></div></div>'+slots(n)+'<b class="mono">'+using(n.name)+' / '+n.capacity+'</b></div>').join('')+'</div>'+
+ '<div class="legend"><span><i class="dot" style="color:#5b9e8f"></i>已分配</span><span><i class="dot" style="color:#50637b"></i>空闲</span><span><i class="dot" style="color:#b88e62"></i>节点已排空</span></div></div></section>'+
+ '<section class="panel">'+titlePanel('最近事件',button('查看日志','nav-events','right',true,'small'))+'<div class="panel-body history">'+data.events.slice(0,4).map(eventCard).join('')+'</div></section></div>'+
+ '<section class="panel">'+titlePanel('模型工作负载',button('管理部署','nav-models','right',true,'small'))+workloads(data.models,false)+'</section>'
+}
+function workloads(ms,actions){
+ return '<div class="scroll"><table class="table"><thead><tr><th>部署实例</th><th>命名空间</th><th>状态</th><th>Ready / 期望</th><th>GPU / 副本</th>'+(actions?'<th>操作</th>':'<th>模型用途</th>')+'</tr></thead><tbody>'+
+ ms.map(m=>'<tr><td><b class="mono">'+escapeText(m.name)+'</b><span class="sub">'+catalog[m.model].label+'</span></td><td><span class="mono">'+m.ns+'</span></td><td>'+pill(state(m),state(m)==='运行中'?'ok':m.count?'warn':'')+'</td><td class="mono">'+ready(m)+' / '+m.count+'</td><td class="mono">'+m.gpu+'</td><td>'+
+ (actions?'<div class="right">'+button('扩缩容','scale-'+m.name,'',true,'small')+button('清单','yaml-'+m.name,'event',true,'small')+'</div>':catalog[m.model].kind)+'</td></tr>').join('')+'</tbody></table>'+(ms.length?'':'<p class="blank">当前范围没有匹配的部署。</p>')+'</div>'
+}
+const options=(items,selected)=>items.map(([v,l])=>'<option value="'+escapeText(v)+'"'+(v===selected?' selected':'')+'>'+escapeText(l)+'</option>').join('');
+function filters(useSearch,types){
+ return '<div class="filter">'+(useSearch?'<input id="search" type="search" placeholder="搜索部署名或模型" aria-label="搜索部署" value="'+escapeText(search)+'">':'')+
+ '<select id="scope" aria-label="命名空间">'+options([['all','所有命名空间'],...namespaces.map(n=>[n,n]),...(active==='events'?[['集群','集群事件']]:[])],scope)+'</select>'+
+ '<select id="stateFilter" aria-label="状态筛选">'+options([['all','所有状态'],...types.map(n=>[n,n])],statusFilter)+'</select></div>'
+}
+function modelTable(){
+ const q=search.trim().toLowerCase();
+ return workloads(data.models.filter(m=>(scope==='all'||scope===m.ns)&&(statusFilter==='all'||statusFilter===state(m))&&(!q||(m.name+' '+catalog[m.model].label).toLowerCase().includes(q))),true)
+}
+function models(){return '<section class="panel">'+titlePanel('Deployment',filters(true,['运行中','部分就绪','待调度','已暂停']))+'<div id="filtered">'+modelTable()+'</div></section><p class="notes">每个副本的 GPU 请求必须由同一台节点满足。0 副本会释放资源。扩缩容、排空和恢复会尝试重新放置等待中的副本。</p>'}
+function nodes(){
+ return '<section class="panel">'+titlePanel('节点资源池',pill('整卡调度'))+'<div class="scroll"><table class="table"><thead><tr><th>节点 / 可用区</th><th>GPU 类型</th><th>分配情况</th><th>调度状态</th><th>操作</th></tr></thead><tbody>'+
+ data.nodes.map(n=>'<tr><td><b class="mono">'+n.name+'</b><span class="sub">'+n.zone+'</span></td><td>'+n.gpu+'</td><td><div style="min-width:145px">'+slots(n)+'</div><span class="sub">'+using(n.name)+' / '+n.capacity+' 张</span></td><td>'+pill(n.drained?'已排空':'可调度',n.drained?'warn':'ok')+'</td><td>'+button(n.drained?'恢复调度':'排空节点','node-'+n.name,'',true,'small')+'</td></tr>').join('')+
+ '</tbody></table></div></section><p class="notes">演示中的排空会释放这台节点上的模型副本并尝试迁移。资源不足时，剩余副本保持待调度。调度按空闲整卡模拟，真实 Kubernetes 还会评估驱动、节点标签、污点、驱逐约束和其他资源。</p>'
+}
+function agents(){
+ return '<div class="agents section-gap">'+data.agents.map(a=>'<section class="panel agentcard"><div class="row"><span class="brand-mark">'+icon('bots')+'</span>'+pill(agentReady(a)?'依赖就绪':'依赖不可用',agentReady(a)?'ok':'warn')+'</div><h2>'+escapeText(a.name)+'</h2><p class="mono">'+a.id+' / '+a.ns+'</p><div style="display:grid;gap:7px">'+dependencies(a).map(m=>'<div class="sub mono"><i class="dot" style="color:var(--'+(m.available?'teal':'yellow')+')"></i> '+escapeText(m.name)+'</div>').join('')+'</div><div class="pipeline"><span>输入</span>'+icon('right')+(a.embedding?'<span>检索</span>'+icon('right'):'')+(a.reranker?'<span>重排</span>'+icon('right'):'')+'<span>推理</span>'+icon('right')+'<span>校验</span></div>'+button('运行样本','run-'+a.id,'runs')+'</section>').join('')+'</div>'+
+ '<section class="panel">'+titlePanel('运行记录')+(data.runs.length?'<div class="scroll"><table class="table"><thead><tr><th>运行</th><th>智能体</th><th>时间</th><th>结果</th><th>操作</th></tr></thead><tbody>'+data.runs.map(r=>'<tr><td class="mono">'+r.id+'</td><td>'+escapeText(r.agent)+'</td><td>'+formatTime(r.at)+'</td><td>'+pill(r.success?'已完成':'已阻断',r.success?'ok':'warn')+'</td><td>'+button('查看步骤','detail-'+r.id,'event',true,'small')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="blank">还没有运行记录。选一个智能体运行样本，查看每个步骤。</p>')+'</section>'
+}
+function eventTable(){
+ const found=data.events.filter(e=>(scope==='all'||e.ns===scope)&&(statusFilter==='all'||e.type===statusFilter));
+ return '<div class="history panel-body">'+(found.length?found.map(eventCard).join(''):'<p class="blank">当前筛选下没有事件。</p>')+'</div>'
+}
+function events(){return '<section class="panel">'+titlePanel('集群事件',filters(false,['Normal','Warning']))+'<div id="filtered">'+eventTable()+'</div></section>'}
+function render(){
+ el('nav').innerHTML=routes.map(([id,label,i])=>'<button class="navbtn" data-act="nav-'+id+'"'+(active===id?' aria-current="page"':'')+'>'+icon(i)+label+'</button>').join('');
+ el('main').innerHTML=heading()+({overview,models,agents,nodes,events}[active])();
+}
+
+function modal(title,body){
+ const d=el('dialog'),open=d.open;
+ d.innerHTML='<div class="panel-head"><h2 id="dialogTitle">'+title+'</h2><button class="flat" data-act="close" aria-label="关闭">'+icon('close')+'</button></div><div class="panel-body">'+body+'</div>';
+ if(!open)d.showModal()
+}
+function field(label,id,type='text',attrs=''){return '<label for="'+id+'">'+label+'<input id="'+id+'" name="'+id+'" type="'+type+'" '+attrs+'></label>'}
+function selectField(label,id,opts,selected){return '<label for="'+id+'">'+label+'<select id="'+id+'" name="'+id+'">'+options(opts,selected)+'</select></label>'}
+function footer(label){return '<div id="form-error" class="form-error" role="status"></div><div class="right"><button class="btn" type="submit">'+label+'</button><button type="button" class="btn alt" data-act="close">取消</button></div>'}
+function modelForm(m){
+ const edit=Boolean(m),name=m?.name??'';
+ modal(edit?'调整副本 · '+escapeText(name):'部署模型','<form class="form" data-form="'+(edit?'scale':'model')+'" data-name="'+escapeText(name)+'">'+
+ (edit?'':field('Deployment 名称','name','text','required maxlength="63" pattern="[a-z0-9]([a-z0-9-]*[a-z0-9])?" placeholder="例如 qwen-canary"')+
+ '<div class="form-grid">'+selectField('模型','model',Object.entries(catalog).map(([k,v])=>[k,v.label]),'qwen')+selectField('命名空间','ns',namespaces.map(n=>[n,n]),'inference')+'</div>')+
+ '<div class="form-grid">'+field('期望副本','replicas','number','required min="0" max="32" value="'+(m?.count??1)+'"')+
+ (edit?'<label>每副本 GPU<input value="'+m.gpu+'" disabled></label>':field('每副本 GPU','gpu','number','required min="1" max="8" value="1"'))+'</div>'+
+ '<p class="sub">GPU 以整卡计。调度先保留已运行的副本，无法放置的新副本继续等待。</p>'+footer(edit?'保存副本数':'创建部署')+'</form>')
+}
+function agentForm(){
+ const byKind=k=>data.models.filter(m=>catalog[m.model].kind===k).map(m=>[m.name,m.name+' · '+m.ns]);
+ const gen=byKind('文本生成');
+ if(!gen.length){modal('创建智能体','<p class="blank">需要先部署一个文本生成模型。</p>'+button('部署模型','newModel','add'));return}
+ modal('创建智能体','<form class="form" data-form="agent">'+field('智能体名称','name','text','required maxlength="36" placeholder="例如 交接手册助手"')+
+ selectField('命名空间','ns',namespaces.map(n=>[n,n]),'agents')+selectField('生成服务','model',gen)+
+ selectField('检索服务','embedding',[['','跳过检索'],...byKind('向量检索')],'')+
+ selectField('重排服务','reranker',[['','跳过重排'],...byKind('重排')],'')+'<p class="sub">可以引用不同命名空间内的部署。运行前会检查每个依赖是否至少有一个 Ready 副本。</p>'+footer('创建工作流')+'</form>')
+}
+function formError(msg){el('form-error').textContent=msg}
+function submit(form){
+ const values=Object.fromEntries(new FormData(form).entries()),kind=form.dataset.form;
+ if(kind==='agent'){
+   const name=values.name.trim();
+   if(!name)return formError('请输入非空名称。');
+   if(data.agents.some(a=>a.name===name))return formError('已有同名智能体。');
+   if(values.reranker&&!values.embedding)return formError('请同时选择检索服务，重排需要候选片段。');
+   const id='agent-'+(++data.sequence);
+   data.agents.push({name,id,ns:values.ns,model:values.model,embedding:values.embedding||null,reranker:values.reranker||null});
+   log('AgentCreated',name+' 已保存工作流',values.ns);
+ }else{
+   const count=Number(values.replicas);
+   if(kind==='scale'){
+     const current=agentModel(form.dataset.name);
+     current.count=count;current.placed.splice(count);
+     log('ScalingReplicaSet',current.name+' 期望副本设为 '+count,current.ns)
+   }else{
+     if(agentModel(values.name))return formError('已有同名部署，请使用另一个名称。');
+     const gpu=Number(values.gpu);
+     if(catalog[values.model].kind!=='文本生成'&&gpu!==1)return formError('本演示的检索与重排模板按每副本 1 张卡运行。');
+     if(catalog[values.model].kind==='文本生成'&&![1,2,4,8].includes(gpu))return formError('生成模型请选 1、2、4 或 8 张 GPU，以匹配示例模型的张量并行设置。');
+     data.models.unshift({name:values.name,model:values.model,ns:values.ns,count,gpu,placed:[]});
+     log('DeploymentCreated',values.name+' 已创建，期望 '+count+' 副本',values.ns)
+   }
+   schedule()
+ }
+ el('dialog').close();
+ recordAndRender(kind==='agent'?'智能体已创建':'部署状态已更新');
+}
+function runDetail(id){
+ const r=data.runs.find(x=>x.id===id);
+ modal(escapeText(r.agent)+' · 模拟运行','<div class="row">'+pill(r.success?'运行完成':'运行阻断',r.success?'ok':'warn')+'<span class="sub mono">'+r.id+' · '+formatTime(r.at)+'</span></div><div class="timeline">'+r.steps.map(([l,s])=>'<p><b>'+l+'</b><br><span class="desc">'+escapeText(s)+'</span></p>').join('')+'</div>'+
+ (r.success?'<p class="notes">样本输出　交接前确认未处理告警、负责人和升级联系人。此文本来自预置样例。</p>':'<p class="notes">先在模型部署或 GPU 资源页面恢复依赖，再运行本样本。</p>'))
+}
+function manifest(m){
+ const c=catalog[m.model],args=[...c.args];
+ if(c.kind==='文本生成'&&m.gpu>1)args.push('--tensor-parallel-size',String(m.gpu));
+ return ['apiVersion: apps/v1','kind: Deployment','metadata:','  name: '+m.name,'  namespace: '+m.ns,'spec:','  replicas: '+m.count,'  selector:','    matchLabels:','      app: '+m.name,'  template:','    metadata:','      labels:','        app: '+m.name,'    spec:','      containers:','        - name: model','          image: '+c.image,'          args:',...args.map(x=>'            - '+JSON.stringify(x)),'          ports:','            - containerPort: '+c.port,'          resources:','            limits:','              nvidia.com/gpu: '+m.gpu].join('\n')+'\n'
+}
+function showManifest(name){
+ const m=agentModel(name);
+ modal('Kubernetes Deployment 清单','<p class="desc">示例使用公开模型标识。实际部署前需配置 GPU 设备插件、镜像版本、模型许可和访问凭据。</p><pre class="manifest" id="manifest"></pre>'+button('下载 YAML','download-'+name,'event'));
+ el('manifest').textContent=manifest(m)
+}
+function download(text,name,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+function nodeAction(name){
+ const n=data.nodes.find(x=>x.name===name);
+ if(!n.drained){
+   modal('排空 '+name,'<p class="desc">此操作停止向节点分配新副本，并尝试把该节点上的 '+using(name)+' 张 GPU 所对应的工作负载迁移到其他节点。</p><div style="margin-top:16px" class="right">'+button('确认排空','drain-'+name)+button('取消','close','',true)+'</div>');
+   return;
+ }
+ n.drained=false;log('NodeUncordoned',name+' 恢复调度');schedule();recordAndRender('节点恢复调度')
+}
+function refreshTable(){
+ if(!el('filtered'))return;
+ el('filtered').innerHTML=active==='models'?modelTable():eventTable()
+}
+function control(a){
+ if(a.startsWith('nav-')){active=a.slice(4);search='';scope=statusFilter='all';render();window.scrollTo(0,0);return}
+ if(a.startsWith('scale-'))return modelForm(agentModel(a.slice(6)));
+ if(a.startsWith('yaml-'))return showManifest(a.slice(5));
+ if(a.startsWith('run-'))return runAgent(a.slice(4));
+ if(a.startsWith('detail-'))return runDetail(a.slice(7));
+ if(a.startsWith('node-'))return nodeAction(a.slice(5));
+ if(a.startsWith('download-'))return download(manifest(agentModel(a.slice(9))),a.slice(9)+'.yaml','text/yaml');
+ if(a.startsWith('drain-')){
+   const name=a.slice(6);const n=data.nodes.find(n=>n.name===name);
+   n.drained=true;
+   for(const m of data.models)m.placed=m.placed.filter(p=>p!==name);
+   log('NodeDrained',name+' 停止调度，已尝试迁移副本','集群','Warning');
+   schedule();el('dialog').close();recordAndRender('节点已排空');return
+ }
+ if(a==='newModel')return modelForm();
+ if(a==='newAgent')return agentForm();
+ if(a==='reschedule'){schedule();recordAndRender('调度检查完成')}
+ if(a==='exportEvents')download(JSON.stringify(data.events,null,2),'infra-events.json','application/json');
+ if(a==='close')el('dialog').close();
+ if(a==='reset')modal('恢复样本集群？','<p class="desc">会重置当前浏览器中的部署、智能体、GPU 和运行记录。</p><div style="margin-top:16px" class="right">'+button('恢复样本','resetNow')+button('取消','close','',true)+'</div>');
+ if(a==='resetNow'){data=seed();active='overview';search='';scope=statusFilter='all';el('dialog').close();recordAndRender('已恢复样本')};
+ if(a==='about')modal('架构与资料','<div class="box"><p><b>模型部署</b>　按 Deployment 的期望副本与 GPU 需求模拟放置，记录 Ready 与待调度的差异。</p><p><b>智能体</b>　工作流引用推理、检索和重排部署。样本运行记录依赖检查与各阶段的执行结果。</p><p><b>运行环境</b>　控制台状态保存在当前浏览器。调度、事件、就绪和样本推理均为模拟，YAML 可下载后按实际集群调整。</p><p><a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/" target="_blank" rel="noopener">GPU 设备插件与调度</a></p><p><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" target="_blank" rel="noopener">Deployment 官方文档</a></p><p><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" target="_blank" rel="noopener">kube-scheduler 官方文档</a></p></div>')
+}
+document.addEventListener('click',e=>{
+ const target=e.target.closest('[data-act]');
+ if(target&&!target.disabled){e.preventDefault();control(target.dataset.act)}
+});
+document.addEventListener('submit',e=>{if(e.target.dataset.form){e.preventDefault();submit(e.target)}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;refreshTable()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='scope'){scope=e.target.value;refreshTable()}
+ if(e.target.id==='stateFilter'){statusFilter=e.target.value;refreshTable()}
+});
+render();
+</script></body></html>
