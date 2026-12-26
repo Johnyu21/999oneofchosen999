@@ -370,6 +370,7 @@
 
       const wide = window.matchMedia("(min-width: 901px)");
       const labs = new Map([
+        ["wiki-lab", { file: "./wiki-lab.html", key: "llm.wiki.study.local.1", features: ["知识连线", "16 种方案对照"] }],
         ["ai-infra", { file: "./ai-infra.html", key: "infra.study.local.1", features: ["GPU 调度", "智能体编排"] }],
         ["lepa-lab", { file: "./lepa-lab.html", key: "lepa.study.local.1", features: ["遥感变换", "机械臂操控"] }],
         ["ontology-lab", { file: "./ontology-lab.html", key: "ontology.study.local.1", features: ["连线建图", "推理练习"] }],
@@ -395,6 +396,7 @@
       }
 
       function labDrawing(id) {
+        if (id === "wiki-lab") return `<svg class="lab-engraving" viewBox="0 0 148 118" fill="none" stroke="#426981" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="74" cy="59" r="51" stroke="#a68c59"/><circle cx="74" cy="59" r="46" stroke-dasharray="1 5" stroke-width="2" stroke="#a68c59"/><path d="M68 56 50 90m18-34 21 34M68 56v37" stroke-width="3"/><g transform="rotate(-30 72 50)" stroke-width="2"><path d="M36 47h17v7H36zM49 43l56-8v30l-56-8z" fill="#d6e6ed"/><ellipse cx="105" cy="50" rx="6" ry="16" fill="#dabc7b"/><path d="M61 42v17m34-22v26"/></g><path d="M48 24q0 8 8 9-8 1-8 9 0-8-8-9 8-1 8-9M107 69q0 6 6 7-6 1-6 7 0-6-6-7 6-1 6-7" fill="#c2984a" stroke="#b39760"/></svg>`;
         if (id === "ai-infra") return `<svg viewBox="0 0 148 118" class="lab-engraving" aria-hidden="true" fill="none" stroke-linejoin="round"><circle cx="74" cy="59" r="50" stroke="#a68c59"/><circle cx="74" cy="59" r="44" stroke="#a68c59" stroke-width="2" stroke-dasharray="1 5"/><g stroke="#335d73" stroke-width="1.6"><path d="M74 27v31H40v17m34-17h34v17M74 58v24"/><g fill="#e3f1f6"><path d="M58 25h32v20H58zM28 70h24v18H28zm34 0h24v18H62zm34 0h24v18H96z"/></g><path d="M63 32h22M63 38h10M32 76h16m18 0h16m18 0h16M32 82h8m26 0h8m26 0h8"/></g><circle cx="74" cy="58" r="4" fill="#c59b4f"/></svg>`;
         if (id === "lepa-lab") return `<svg class="lab-engraving" viewBox="0 0 148 118" fill="none" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
             <g stroke="#aa8c55"><circle cx="74" cy="59" r="51"/><circle cx="74" cy="59" r="45" stroke-width="2" stroke-dasharray="1 6"/><path d="M74 0v14m0 90v14M8 59h20m92 0h20M33 18l10 10m62 62 10 10m0-82-10 10M43 90l-10 10"/>
